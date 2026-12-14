@@ -2,6 +2,12 @@
 
 All notable website changes are recorded here and mirrored on the website’s **Changelog** page.
 
+## [V9] — 2026-12-14 · Publishing Identity Fix
+### Fixed
+- Included the signed-in user's Appwrite ID as the required `author_id` field when creating a story, resolving the missing required attribute error.
+### Next
+- Retest publishing, then continue with profile display and image uploads.
+
 ## [V8] — 2026-12-14 · Refinement & Transparency
 ### Added
 - Added a bilingual Changelog page to the website and a matching repository-level changelog.
