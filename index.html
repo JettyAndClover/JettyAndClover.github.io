@@ -135,6 +135,14 @@ body.spring .hero{background:linear-gradient(180deg,#314c67,#69889a 50%,#24435b)
 
 <section class="page view" id="changelogView"><div class="page-inner"><div class="eyebrow" data-en="A RECORD OF SMALL STEPS" data-zh="记录每一次小小的进步">A RECORD OF SMALL STEPS</div><h1 data-en="Changelog" data-zh="更新日志">Changelog</h1><p class="page-lead" data-en="A transparent record of how JETTY & CLOVER grows — one thoughtful update at a time." data-zh="记录 JETTY & CLOVER 如何一点点成长——每一次更新，都值得被留下。">A transparent record of how JETTY & CLOVER grows — one thoughtful update at a time.</p>
 <div class="changelog-list">
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V14</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div>
+<h2 data-en="Consistent Author Names" data-zh="作者名称跨用户一致显示">Consistent Author Names</h2>
+<div class="log-group"><h3 data-en="Fixed" data-zh="修复">Fixed</h3><ul>
+<li data-en="New stories now save the author's Appwrite account name in author_name alongside author_id." data-zh="新故事在保存 author_id 的同时，也会将作者的 Appwrite 账户名称保存到 author_name。">New stories now save the author's Appwrite account name in author_name alongside author_id.</li>
+<li data-en="Story cards and detail pages now prefer the saved author_name for every visitor, so different signed-in users see the same author name." data-zh="故事卡片和详情页对所有访客优先显示已保存的 author_name，不同登录用户看到的作者名称保持一致。">Story cards and detail pages now prefer the saved author_name for every visitor, so different signed-in users see the same author name.</li>
+<li data-en="The V13 author_id identity and per-row permissions remain unchanged." data-zh="保留 V13 的 author_id 身份标识和逐行权限设置。">The V13 author_id identity and per-row permissions remain unchanged.</li>
+</ul></div>
+<div class="log-group"><h3 data-en="Database requirement" data-zh="数据库要求">Database requirement</h3><p data-en="Add an optional String column named author_name to the Posts table before deploying this version. Existing rows without author_name continue to show a fallback label; new stories will store the author's name." data-zh="部署本版本前，请在 Posts 表新增一个非必填 String 字段 author_name。没有该字段值的旧记录会继续显示默认名称；新故事会保存作者名称。">Add an optional String column named author_name to the Posts table before deploying this version. Existing rows without author_name continue to show a fallback label; new stories will store the author's name.</p></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V13</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div>
 <h2 data-en="Publishing Compatibility & Community Polish" data-zh="投稿兼容性修复与社区体验完善">Publishing Compatibility &amp; Community Polish</h2>
 <div class="log-group"><h3 data-en="Fixed" data-zh="修复">Fixed</h3><ul>
@@ -266,7 +274,7 @@ async function loadPosts() {
           <div class="story-content">${escapeHTML(post.content || '')}</div>
         </div>
         <div class="story-meta">
-          <span class="story-author">${escapeHTML((currentUser && post.author_id===currentUser.$id ? (currentUser.name||'Community member') : (post.author_name || (isChinese()?'社区成员':'COMMUNITY MEMBER'))))}</span>
+          <span class="story-author">${escapeHTML((post.author_name || (currentUser && post.author_id===currentUser.$id ? (currentUser.name||'Community member') : (isChinese()?'社区成员':'COMMUNITY MEMBER'))))}</span>
           <time>${escapeHTML(formatStoryDate(post.published_at || post.$createdAt))}</time>
         </div>
       </a>`).join('');
@@ -308,7 +316,7 @@ async function loadStoryDetail(storyId){
         <div class="story-detail-category">${storyCategoryLabel(post.category)}</div>
         <h1 class="story-detail-title">${escapeHTML(post.title||'Untitled story')}</h1>
         <div class="story-detail-meta">
-          <span>${isChinese()?'作者：':'By '}${escapeHTML((currentUser && post.author_id===currentUser.$id ? (currentUser.name||'Community member') : (post.author_name || (isChinese()?'社区成员':'the community'))))}</span>
+          <span>${isChinese()?'作者：':'By '}${escapeHTML((post.author_name || (currentUser && post.author_id===currentUser.$id ? (currentUser.name||'Community member') : (isChinese()?'社区成员':'the community'))))}</span>
           <time>${escapeHTML(formatStoryDate(post.published_at||post.$createdAt))}</time>
         </div>
         <div class="story-detail-content">${escapeHTML(post.content||'')}</div>
@@ -626,7 +634,7 @@ async function publishStory(e){
       databaseId:DATABASE_ID,
       tableId:POSTS_TABLE_ID,
       rowId:ID.unique(),
-      data:{author_id:currentUser.$id,category,title,content,status:'published',published_at:new Date().toISOString()},
+      data:{author_id:currentUser.$id,author_name:(currentUser.name||currentUser.email?.split('@')[0]||'Community member'),category,title,content,status:'published',published_at:new Date().toISOString()},
       permissions:[Permission.read(Role.any()),Permission.update(Role.user(currentUser.$id)),Permission.delete(Role.user(currentUser.$id))]
     });
     document.getElementById('publishForm').reset();
