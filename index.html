@@ -50,6 +50,30 @@ body.spring .hero{background:linear-gradient(180deg,#314c67,#69889a 50%,#24435b)
 <button class="theme-switch tool" id="theme" style="position:fixed;right:16px;bottom:16px;z-index:25;background:#07172ee8">THEME · CHRISTMAS ↻</button>
 <script src="https://sdk.appwrite.io/web/30.1.0/sdk.min.js"></script>
 <script>
+  // ===== APPWRITE INITIALIZATION =====
+
+const { Client, Account, TablesDB, Storage, ID } = Appwrite;
+
+const client = new Client();
+
+client
+    .setEndpoint('https://sgp.cloud.appwrite.io/v1')
+    .setProject('6b1f581d0001a45b4d71');
+
+const account = new Account(client);
+const tablesDB = new TablesDB(client);
+const storage = new Storage(client);
+
+// Make services accessible to other functions
+window.JC_APPWRITE = {
+    client,
+    account,
+    tablesDB,
+    storage,
+    ID
+};
+
+console.log('Clover & Jetty: Appwrite connected.');
 // Animated particle tree: original airy spiral version, retained by request.
 const canvas=document.getElementById('tree'),ctx=canvas.getContext('2d');let W=0,H=0,particles=[],ambient=[],time=0,raf;
 function fit(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.max(1,Math.round(W*d));canvas.height=Math.max(1,Math.round(H*d));ctx.setTransform(d,0,0,d,0,0);particles=[];ambient=[];const top=H*.13,base=H*.82,cx=W*.5,turns=8.2,count=950;for(let i=0;i<count;i++){let t=Math.random(),angle=t*turns*Math.PI*2+(Math.random()-.5)*.3,radius=(.025+t*.39)*Math.min(W,H)*.78,spread=(Math.random()-.5)*(.035+t*.08)*Math.min(W,H);particles.push({x:cx+Math.cos(angle)*radius+spread*.3,y:top+t*(base-top)+(Math.random()-.5)*spread*.3,r:.35+Math.random()*1.2,a:.2+Math.random()*.72,p:Math.random()*6.28,warm:Math.random()<.08});}for(let i=0;i<100;i++)ambient.push({x:Math.random()*W,y:Math.random()*H,r:.3+Math.random()*1.1,p:Math.random()*6.28});}
