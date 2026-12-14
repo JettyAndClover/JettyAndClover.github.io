@@ -135,6 +135,14 @@ body.spring .hero{background:linear-gradient(180deg,#314c67,#69889a 50%,#24435b)
 
 <section class="page view" id="changelogView"><div class="page-inner"><div class="eyebrow" data-en="A RECORD OF SMALL STEPS" data-zh="记录每一次小小的进步">A RECORD OF SMALL STEPS</div><h1 data-en="Changelog" data-zh="更新日志">Changelog</h1><p class="page-lead" data-en="A transparent record of how JETTY & CLOVER grows — one thoughtful update at a time." data-zh="记录 JETTY & CLOVER 如何一点点成长——每一次更新，都值得被留下。">A transparent record of how JETTY & CLOVER grows — one thoughtful update at a time.</p>
 <div class="changelog-list">
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V13</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div>
+<h2 data-en="Publishing Compatibility & Community Polish" data-zh="投稿兼容性修复与社区体验完善">Publishing Compatibility &amp; Community Polish</h2>
+<div class="log-group"><h3 data-en="Fixed" data-zh="修复">Fixed</h3><ul>
+<li data-en="Removed author_name from the create-row payload because that attribute is not present in the current Posts table schema." data-zh="由于当前 Posts 表中不存在 author_name 字段，已从新建记录的数据中移除该字段，修复投稿失败。">Removed author_name from the create-row payload because that attribute is not present in the current Posts table schema.</li>
+<li data-en="Kept author_id as the required author identity field and retained row-level read, update, and delete permissions." data-zh="保留必填作者身份字段 author_id，并继续为故事设置行级读取、修改和删除权限。">Kept author_id as the required author identity field and retained row-level read, update, and delete permissions.</li>
+<li data-en="The current user's account name is used when displaying their own stories; older records remain compatible." data-zh="展示自己的故事时使用当前账户名称，旧记录仍保持兼容。">The current user's account name is used when displaying their own stories; older records remain compatible.</li>
+</ul></div>
+<div class="log-group"><h3 data-en="Compatibility" data-zh="兼容性">Compatibility</h3><p data-en="No new Posts columns are required for publishing. Profile photos and story cover uploads are not enabled until a Storage bucket and matching image fields are configured." data-zh="投稿不需要新增 Posts 字段。头像和故事封面上传需要先配置 Storage Bucket 及对应图片字段，因此本版本不会显示无法使用的上传入口。">No new Posts columns are required for publishing. Profile photos and story cover uploads are not enabled until a Storage bucket and matching image fields are configured.</p></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V12</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div>
 <h2 data-en="My Stories Library" data-zh="我的故事管理">My Stories Library</h2>
 <div class="log-group"><h3 data-en="Added" data-zh="新增">Added</h3><ul>
@@ -151,7 +159,7 @@ body.spring .hero{background:linear-gradient(180deg,#314c67,#69889a 50%,#24435b)
 <li data-en="Members can update their display name and a short biography." data-zh="成员可以修改显示名称并填写简短的个人简介。">Members can update their display name and a short biography.</li>
 <li data-en="New stories save the author's display name so it can appear on story cards and detail pages." data-zh="新发布的故事会保存作者显示名称，并展示在故事卡片和详情页中。">New stories save the author's display name so it can appear on story cards and detail pages.</li>
 </ul></div>
-<div class="log-group"><h3 data-en="Setup required" data-zh="需要配置">Setup required</h3><p data-en="Add a text column named author_name to the Posts table before publishing with this version. Existing posts remain readable and use a community-member fallback label." data-zh="部署前请在 Posts 数据表中新增名为 author_name 的文本列。旧文章仍可正常显示，并使用“社区成员”作为默认作者名称。">Add a text column named author_name to the Posts table before publishing with this version. Existing posts remain readable and use a community-member fallback label.</p></div>
+<div class="log-group"><h3 data-en="Compatibility" data-zh="兼容性说明">Compatibility</h3><p data-en="Publishing uses the existing required author_id field. It does not require an author_name column; the signed-in account name is shown for your own stories, with a community label for other authors unless a display name is already stored." data-zh="投稿只使用现有必填字段 author_id，不再要求新增 author_name 列。自己的故事会显示当前账户名称；其他作者在未保存显示名称时使用社区成员作为默认名称。">Publishing uses the existing required author_id field. It does not require an author_name column; the signed-in account name is shown for your own stories, with a community label for other authors unless a display name is already stored.</p></div>
 <div class="log-group"><h3 data-en="Next" data-zh="下一步">Next</h3><p data-en="Cover-image upload is deferred until the Appwrite Storage bucket ID and its access permissions are confirmed." data-zh="封面图片上传暂缓，待确认 Appwrite Storage 的 Bucket ID 与访问权限后再接入。">Cover-image upload is deferred until the Appwrite Storage bucket ID and its access permissions are confirmed.</p></div>
 </article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V10</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div><h2 data-en="Story Detail Pages" data-zh="故事详情页">Story Detail Pages</h2><div class="log-group"><h3 data-en="Added" data-zh="新增">Added</h3><ul><li data-en="Stories now open in a dedicated detail view with a clear return path to the Stories feed." data-zh="点击故事卡片即可进入独立详情页，并可随时返回故事列表。">Stories now open in a dedicated detail view with a clear return path to the Stories feed.</li><li data-en="Detail pages display the published title, category, author context, publication date, and full story text." data-zh="详情页展示已发布故事的标题、分类、作者说明、发布时间与完整正文。">Detail pages display the published title, category, author context, publication date, and full story text.</li><li data-en="Only published posts are accessible through the public detail route." data-zh="详情页仅允许访问已发布的故事。">Only published posts are accessible through the public detail route.</li></ul></div><div class="log-group"><h3 data-en="Note" data-zh="说明">Note</h3><p data-en="The current publishing form does not collect author display names or cover images, so the detail view uses a community author label and omits a cover image until those fields are added." data-zh="当前投稿表单尚未收集作者昵称或封面图片，因此详情页暂以“社区成员”作为作者说明，并在后续增加相应字段后再展示封面。">The current publishing form does not collect author display names or cover images, so the detail view uses a community author label and omits a cover image until those fields are added.</p></div></article>
@@ -258,7 +266,7 @@ async function loadPosts() {
           <div class="story-content">${escapeHTML(post.content || '')}</div>
         </div>
         <div class="story-meta">
-          <span class="story-author">${escapeHTML(post.author_name || (isChinese()?'社区成员':'COMMUNITY MEMBER'))}</span>
+          <span class="story-author">${escapeHTML((currentUser && post.author_id===currentUser.$id ? (currentUser.name||'Community member') : (post.author_name || (isChinese()?'社区成员':'COMMUNITY MEMBER'))))}</span>
           <time>${escapeHTML(formatStoryDate(post.published_at || post.$createdAt))}</time>
         </div>
       </a>`).join('');
@@ -300,7 +308,7 @@ async function loadStoryDetail(storyId){
         <div class="story-detail-category">${storyCategoryLabel(post.category)}</div>
         <h1 class="story-detail-title">${escapeHTML(post.title||'Untitled story')}</h1>
         <div class="story-detail-meta">
-          <span>${isChinese()?'作者：':'By '}${escapeHTML(post.author_name || (isChinese()?'社区成员':'the community'))}</span>
+          <span>${isChinese()?'作者：':'By '}${escapeHTML((currentUser && post.author_id===currentUser.$id ? (currentUser.name||'Community member') : (post.author_name || (isChinese()?'社区成员':'the community'))))}</span>
           <time>${escapeHTML(formatStoryDate(post.published_at||post.$createdAt))}</time>
         </div>
         <div class="story-detail-content">${escapeHTML(post.content||'')}</div>
@@ -618,7 +626,7 @@ async function publishStory(e){
       databaseId:DATABASE_ID,
       tableId:POSTS_TABLE_ID,
       rowId:ID.unique(),
-      data:{author_id:currentUser.$id,author_name:currentUser.name||'Community member',category,title,content,status:'published',published_at:new Date().toISOString()},
+      data:{author_id:currentUser.$id,category,title,content,status:'published',published_at:new Date().toISOString()},
       permissions:[Permission.read(Role.any()),Permission.update(Role.user(currentUser.$id)),Permission.delete(Role.user(currentUser.$id))]
     });
     document.getElementById('publishForm').reset();
