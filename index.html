@@ -200,16 +200,71 @@ a.story-author{display:inline-flex;align-items:center;gap:8px;max-width:100%;ver
 .comment-row{padding:18px 0;border-top:1px solid #19395618;overflow-wrap:anywhere}.comment-row-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.comment-row-top time{font-size:11px;color:#647481}.comment-content{white-space:pre-wrap;line-height:1.7;color:#24384b;font-size:14px;margin-top:9px}.comment-reply{color:#6f7e89;font-size:11px;margin-top:8px}.comment-row-actions{display:flex;gap:17px;margin-top:8px}.comment-hint{font-size:13px;color:#596d79}
 @media(prefers-reduced-motion:reduce){.clover-bloom .clover-icon,.clover-bloom .clover-spark{animation:none!important}.clover-button,.clover-icon i{transition:none!important}}
 
+/* Theme artwork and a restrained, readable seconds-resolution countdown. */
+[hidden]{display:none!important}
+body.default-theme .hero{background:radial-gradient(ellipse at 80% 30%,#8ea9ba38,transparent 45%),linear-gradient(180deg,#101d34,#294b67 48%,#0a223b)}
+#jettyScene{border-radius:4px;box-shadow:0 28px 75px #020c2252;border:1px solid #b1c8d141;max-height:100%}
+.tree-stage #jettyScene{position:absolute;inset:0;width:100%;height:100%}
+.tree-stage .tree-label,.tree-stage .tree-caption{text-shadow:0 1px 5px #000;pointer-events:none}
+.tree-stage .tree-label{top:11px;right:13px}.tree-stage .tree-caption{bottom:12px}
+body.christmas .hero{background:radial-gradient(ellipse at 78% 34%,#d1a15a38,transparent 42%),linear-gradient(180deg,#21392e,#364a38 55%,#142b28)}
+body.christmas .mountain{background:#183c36}body.christmas .water{background:linear-gradient(#29483b,#152b2d)}
+body.christmas .header,body.christmas footer{background:#20342f}
+body.christmas .content,body.christmas .page{background:linear-gradient(180deg,#e8ece1,#f7f0e3)}
+body.christmas .primary{background:#f7ead0;border-color:#f7ead0;color:#273e32}
+body.christmas .publish-submit,body.christmas .filter.active{background:#30543c;color:#fff6e3;border-color:#30543c}
+body.christmas .collection{background:linear-gradient(115deg,#29483a,#744a3c)}
+body.newyear .hero{background:radial-gradient(ellipse at 80% 38%,#cfa46837,transparent 48%),linear-gradient(180deg,#171d35,#35415d 53%,#19263b)}
+body.newyear .mountain{background:#252d45}body.newyear .water{background:linear-gradient(#333b51,#111c32)}
+body.newyear .header,body.newyear footer{background:#1e253b}
+body.newyear .content,body.newyear .page{background:linear-gradient(180deg,#ecedf0,#f8f1e7)}
+body.newyear .primary{background:#f4dfad;border-color:#f4dfad;color:#263249}
+body.newyear .publish-submit,body.newyear .filter.active{background:#374059;color:#fff3d8;border-color:#374059}
+body.newyear .collection{background:linear-gradient(120deg,#27334e,#655741)}
+.section .collection h2{color:var(--ivory)}
+.holiday-countdown{margin:29px 0 0;padding:15px 0 0;border-top:1px solid #d6e0de35;max-width:390px;color:#eee9de}
+.countdown-title{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#f1e2c5}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:12px 0 7px}
+.countdown-unit{display:flex;flex-direction:column;gap:5px;align-items:flex-start;justify-content:center;border-right:1px solid #d5dedd36;padding-left:15px}
+.countdown-unit:first-child{padding-left:0}.countdown-unit:last-child{border-right:0}
+.countdown-unit strong{font:400 clamp(21px,3.3vw,35px)/1 var(--serif);font-variant-numeric:tabular-nums;color:#fff6e7}
+.countdown-unit span{font-size:9px;letter-spacing:.06em;color:#c5d0d5}
+.countdown-date{font-size:9px;color:#bdc9cf;margin-top:10px}
+body.christmas .countdown-title,body.newyear .countdown-title{color:#ffe2a7}
+#theme{background:#102639f2!important;color:#fff5e9;max-width:calc(100vw - 26px);box-shadow:0 5px 20px #091a2b33}
+body.christmas #theme{background:#284538f2!important}body.newyear #theme{background:#30364de8!important}
+.theme-menu{position:fixed;z-index:26;bottom:64px;right:16px;width:205px;background:#f8f5ed;border:1px solid #a4b4be91;padding:7px;border-radius:8px;box-shadow:0 12px 35px #142c4544}
+.theme-menu button{display:block;width:100%;text-align:left;font:inherit;font-size:12px;color:#273d4e;border:0;border-radius:4px;padding:10px 12px;background:transparent}
+.theme-menu button:hover,.theme-menu button[aria-pressed=true]{background:#e0eae4;color:#285b43}.theme-menu button[aria-pressed=true]{font-weight:650}
+@media(max-width:640px){.holiday-countdown{margin-top:23px}.countdown-unit strong{font-size:28px}.theme-menu{right:13px}}
+/* Community discovery and comment reactions. */
+.home-section-head{align-items:flex-end;flex-wrap:wrap;gap:16px}
+.home-section-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.home-section-controls .filter{white-space:nowrap}
+#homeStoriesNote{font-size:11px;color:#556c76;margin:0 0 12px;line-height:1.6}#homeStoriesNote:empty{display:none}
+#homeStories .story-content,#discoverResults .story-content{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.catalog-state{grid-column:1/-1;padding:30px 18px;border:1px dashed #b4c1c7;text-align:center;color:#536b7c;font-size:13px;line-height:1.6}
+.catalog-state p{margin:0}.catalog-state small{display:block;margin-top:8px}
+.discover-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.discover-tools input,.discover-tools select,.comment-sort select{font:inherit;font-size:13px;padding:11px 12px;border:1px solid #b0bec5;background:#fffdf8;color:#253d52;border-radius:4px}
+.discover-tools input{flex:1;min-width:180px}.discover-tools select{max-width:100%}.discover-tools label,.comment-sort label{font-size:11px;color:#546a78}
+#discoverNote{margin:20px 0 12px;font-size:12px;color:#596f7c}#discoverMore{display:block;margin:20px auto 0}
+#discoverResults{margin-top:14px}
+.comment-sort{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:12px 0 18px}.comment-sort select{padding:7px 9px;font-size:12px}
+.comment-row-actions{align-items:center;flex-wrap:wrap}.comment-clover{padding:5px 8px;gap:5px;font-size:11px}.comment-clover .clover-icon{transform:rotate(-13deg) scale(.8);margin-right:-2px}
+.comment-like-status{font-size:10px;color:#657b6f}.comment-like-status:empty{display:none}
+@media(max-width:640px){.home-section-head{align-items:flex-start}.discover-tools input{min-width:0;flex-basis:100%}}
+
 </style></head>
-<body>
+<body class="default-theme">
 <header class="header"><a class="brand" href="#home"><img src="data:image/png;base64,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" alt="Jetty & Clover"><span>JETTY &amp; CLOVER</span></a><nav class="nav" id="nav"><a href="#home" data-en="Home" data-zh="首页">Home</a><a href="#discover" data-en="Discover" data-zh="发现">Discover</a><a href="#stories" data-en="Stories" data-zh="故事">Stories</a><a href="#profile" data-en="Profile" data-zh="个人资料">Profile</a><a href="#my-stories" data-en="My Stories" data-zh="我的故事">My Stories</a><a href="#collections" data-en="Collections" data-zh="专题">Collections</a><a href="#about" data-en="About" data-zh="关于">About</a><a href="#changelog" data-en="Changelog" data-zh="更新日志">Changelog</a></nav><div class="tools"><button class="auth-trigger" id="accountBtn" type="button">SIGN IN</button><button class="tool" id="lang">中文</button><button class="menu" id="menu" aria-label="Open menu">☰</button></div></header>
 <main>
 <div id="homeView" class="view">
-<section class="hero"><div class="mountain"></div><div class="water"></div><div class="horizon"></div><div class="hero-inner"><div class="copy"><div class="kicker" data-en="A PLACE TO PAUSE & SHARE" data-zh="一个停留与分享的地方">A PLACE TO PAUSE &amp; SHARE</div><h1>JETTY <span class="amp">&amp;</span> CLOVER</h1><p class="tagline" data-en="Where little moments find their place." data-zh="让每一个小小的瞬间，都有自己的归处。">Where little moments find their place.</p><p class="intro" data-en="A walk, a journey, a photograph, or an ordinary afternoon. A little space to share the moments that make life feel like life." data-zh="一次散步、一段旅程、一张照片，或一个平凡的下午。把值得珍藏的瞬间分享在这里，让生活与更多人相遇。">A walk, a journey, a photograph, or an ordinary afternoon. A little space to share the moments that make life feel like life.</p><div class="actions"><a class="btn primary" href="#stories" data-en="EXPLORE STORIES" data-zh="探索故事">EXPLORE STORIES</a><a class="btn outline" href="#discover" data-en="DISCOVER" data-zh="去发现">DISCOVER</a></div><div class="footnote" data-en="LIFE · TRAVEL · PHOTOGRAPHY · EVERYDAY" data-zh="生活 · 旅行 · 摄影 · 日常">LIFE · TRAVEL · PHOTOGRAPHY · EVERYDAY</div></div><div class="tree-stage"><div class="tree-label">WINTER LIGHTS · 01</div><canvas id="tree" aria-label="Animated particle Christmas tree"></canvas><div class="tree-caption">A LITTLE LIGHT IN THE WINTER NIGHT</div></div></div></section>
-<section class="content" id="discover"><div class="categories"><a class="category" href="#discover"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6l1.5-3h5L16 6M12 10a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 10Z"/></svg></span><span><div class="cat-title" data-en="Photography" data-zh="摄影">Photography</div><div class="cat-sub" data-en="Light & moments" data-zh="记录光影">Light &amp; moments</div></span></a><a class="category" href="#discover"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17.5 8.5 6l4.2 7 2.4-4 5.9 8.5H3Z"/><path d="M8.5 6l2.2 3.7"/></svg></span><span><div class="cat-title" data-en="Travel" data-zh="旅行">Travel</div><div class="cat-sub" data-en="Places & paths" data-zh="在路上">Places &amp; paths</div></span></a><a class="category" href="#discover"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V5.5L12 3l8 2.5V20M8 20v-5h8v5M8 8h.01M12 8h.01M16 8h.01M8 11h.01M12 11h.01M16 11h.01"/></svg></span><span><div class="cat-title" data-en="Campus" data-zh="校园">Campus</div><div class="cat-sub" data-en="Campus days" data-zh="校园日常">Campus days</div></span></a><a class="category" href="#discover"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21c-4.5-3.4-7-7-7-10.4A7 7 0 0 1 19 8c0 5.3-4.1 10.1-7 13Z"/><path d="M12 17c0-4 1.6-6.4 4.5-8"/></svg></span><span><div class="cat-title" data-en="Everyday" data-zh="日常">Everyday</div><div class="cat-sub" data-en="Little things" data-zh="生活片段">Little things</div></span></a></div>
-<section class="section" id="stories"><div class="section-head"><div><div class="section-kicker" data-en="A PLACE FOR YOUR STORIES" data-zh="为每个人的故事留一个位置">A PLACE FOR YOUR STORIES</div><h2 data-en="Stories from the community" data-zh="社区故事">Stories from the community</h2></div><div class="section-desc" data-en="No stock photos, no invented posts. This space will fill with real moments when the community begins to share." data-zh="不使用图库照片，也不虚构投稿。等社区开始分享，这里自然会出现真实的生活瞬间。">No stock photos, no invented posts. This space will fill with real moments when the community begins to share.</div></div><div class="text-grid"><article class="text-card"><div class="index">01 / DAILY LIFE</div><div><h3 data-en="Everyday moments" data-zh="日常片段">Everyday moments</h3><p data-en="Small discoveries, familiar routines, and the details that make a day your own." data-zh="日常里的小发现、熟悉的生活节奏，以及让每一天独一无二的细节。">Small discoveries, familiar routines, and the details that make a day your own.</p></div><div class="card-bottom">DAILY LIFE</div></article><article class="text-card"><div class="index">02 / JOURNEYS</div><div><h3 data-en="Places along the way" data-zh="沿途的风景">Places along the way</h3><p data-en="Travel notes, new places, and the stories we bring home." data-zh="旅行见闻、陌生的地方，以及那些被带回日常的故事。">Travel notes, new places, and the stories we bring home.</p></div><div class="card-bottom">TRAVEL</div></article><article class="text-card"><div class="index">03 / PERSPECTIVES</div><div><h3 data-en="A way of seeing" data-zh="观察生活的方式">A way of seeing</h3><p data-en="Photography, observations, and fragments of life worth keeping." data-zh="摄影、观察，以及生活中值得珍藏的片段。">Photography, observations, and fragments of life worth keeping.</p></div><div class="card-bottom">PHOTOGRAPHY & NOTES</div></article></div>
+<section class="hero"><div class="mountain"></div><div class="water"></div><div class="horizon"></div><div class="hero-inner"><div class="copy"><div class="kicker" data-en="A PLACE TO PAUSE & SHARE" data-zh="一个停留与分享的地方">A PLACE TO PAUSE &amp; SHARE</div><h1>JETTY <span class="amp">&amp;</span> CLOVER</h1><p class="tagline" data-en="Where little moments find their place." data-zh="让每一个小小的瞬间，都有自己的归处。">Where little moments find their place.</p><p class="intro" data-en="A walk, a journey, a photograph, or an ordinary afternoon. A little space to share the moments that make life feel like life." data-zh="一次散步、一段旅程、一张照片，或一个平凡的下午。把值得珍藏的瞬间分享在这里，让生活与更多人相遇。">A walk, a journey, a photograph, or an ordinary afternoon. A little space to share the moments that make life feel like life.</p><div class="actions"><a class="btn primary" href="#stories" data-en="EXPLORE STORIES" data-zh="探索故事">EXPLORE STORIES</a><a class="btn outline" href="#discover" data-en="DISCOVER" data-zh="去发现">DISCOVER</a></div><section class="holiday-countdown" id="holidayCountdown" aria-label="Holiday countdown"><div class="countdown-title" data-countdown-title>Christmas countdown</div><div class="countdown-grid" data-countdown-digits><div class="countdown-unit"><strong data-countdown-value>--</strong><span data-en="Days" data-zh="天">Days</span></div><div class="countdown-unit"><strong data-countdown-value>--</strong><span data-en="Hours" data-zh="小时">Hours</span></div><div class="countdown-unit"><strong data-countdown-value>--</strong><span data-en="Minutes" data-zh="分钟">Minutes</span></div><div class="countdown-unit"><strong data-countdown-value>--</strong><span data-en="Seconds" data-zh="秒">Seconds</span></div></div><div class="countdown-date" data-countdown-date></div></section></div><div class="tree-stage"><div class="tree-label" id="sceneLabel">BLUE HOUR · JETTY</div><canvas id="jettyScene" aria-label="Illustration of a quiet jetty at Icelandic blue hour"></canvas><canvas id="tree" aria-label="Animated particle Christmas tree" hidden></canvas><div class="tree-caption" id="sceneCaption">A QUIET PLACE TO PAUSE</div></div></div></section>
+<section class="content" id="discover"><div class="categories"><a class="category" href="#discover/photo"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6l1.5-3h5L16 6M12 10a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 10Z"/></svg></span><span><div class="cat-title" data-en="Photography" data-zh="摄影">Photography</div><div class="cat-sub" data-en="Light & moments" data-zh="记录光影">Light &amp; moments</div></span></a><a class="category" href="#discover/travel"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17.5 8.5 6l4.2 7 2.4-4 5.9 8.5H3Z"/><path d="M8.5 6l2.2 3.7"/></svg></span><span><div class="cat-title" data-en="Travel" data-zh="旅行">Travel</div><div class="cat-sub" data-en="Places & paths" data-zh="在路上">Places &amp; paths</div></span></a><a class="category" href="#discover/campus"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V5.5L12 3l8 2.5V20M8 20v-5h8v5M8 8h.01M12 8h.01M16 8h.01M8 11h.01M12 11h.01M16 11h.01"/></svg></span><span><div class="cat-title" data-en="Campus" data-zh="校园">Campus</div><div class="cat-sub" data-en="Campus days" data-zh="校园日常">Campus days</div></span></a><a class="category" href="#discover/daily"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21c-4.5-3.4-7-7-7-10.4A7 7 0 0 1 19 8c0 5.3-4.1 10.1-7 13Z"/><path d="M12 17c0-4 1.6-6.4 4.5-8"/></svg></span><span><div class="cat-title" data-en="Everyday" data-zh="日常">Everyday</div><div class="cat-sub" data-en="Little things" data-zh="生活片段">Little things</div></span></a></div>
+<section class="section" id="stories"><div class="section-head home-section-head"><div><h2 data-en="Stories from the community" data-zh="社区故事">Stories from the community</h2></div><div class="home-section-controls"><button class="filter active" type="button" data-home-mode="hot" aria-pressed="true" data-en="In Bloom" data-zh="正在绽放">In Bloom</button><button class="filter" type="button" data-home-mode="new" aria-pressed="false" data-en="Just Shared" data-zh="最新分享">Just Shared</button><button class="comment-text-button" id="homeRefresh" type="button" data-en="Refresh" data-zh="刷新">Refresh</button></div></div><p id="homeStoriesNote" role="status"></p><div id="homeStories" class="text-grid" aria-live="polite"></div>
 <div class="collection" id="collections"><div><div class="eyebrow" data-en="SEASONAL COLLECTION" data-zh="季节专题">SEASONAL COLLECTION</div><h2 data-en="A Blue Hour Winter" data-zh="蓝调冬日">A Blue Hour Winter</h2><p data-en="A seasonal corner for winter light, small traditions, and the warmth we find along the way." data-zh="为冬日光线、小小的节日仪式，以及一路遇见的温暖留一个角落。">A seasonal corner for winter light, small traditions, and the warmth we find along the way.</p></div><a href="#collections" data-en="EXPLORE COLLECTION ↗" data-zh="探索专题 ↗">EXPLORE COLLECTION ↗</a></div></section></section></div>
-<section class="page view" id="discoverView"><div class="page-inner"><div class="eyebrow" data-en="EXPLORE BY INTEREST" data-zh="按兴趣探索">EXPLORE BY INTEREST</div><h1 data-en="Discover" data-zh="发现">Discover</h1><p class="page-lead" data-en="Browse the many ways people experience everyday life. Choose a topic to explore; as the community grows, real posts will appear here." data-zh="从不同角度发现生活。选择你感兴趣的主题；随着社区成长，真实的分享会逐渐出现在这里。">Browse the many ways people experience everyday life. Choose a topic to explore; as the community grows, real posts will appear here.</p><div class="filters"><button class="filter active" data-filter="all" data-en="All topics" data-zh="全部主题">All topics</button><button class="filter" data-filter="daily" data-en="Daily life" data-zh="日常">Daily life</button><button class="filter" data-filter="travel" data-en="Travel" data-zh="旅行">Travel</button><button class="filter" data-filter="photo" data-en="Photography" data-zh="摄影">Photography</button><button class="filter" data-filter="campus" data-en="Campus" data-zh="校园">Campus</button></div><div class="empty"><div class="empty-mark">✳</div><h2 data-en="A little room for what comes next." data-zh="这里为未来的分享留着位置。">A little room for what comes next.</h2><p data-en="There are no community posts yet. When people start sharing, stories in this topic will be gathered here." data-zh="目前还没有社区投稿。等大家开始分享，这里就会汇集对应主题的故事。">There are no community posts yet. When people start sharing, stories in this topic will be gathered here.</p></div></div></section>
+<section class="page view" id="discoverView"><div class="page-inner"><div class="eyebrow" data-en="EXPLORE BY INTEREST" data-zh="按兴趣探索">EXPLORE BY INTEREST</div><h1 data-en="Discover" data-zh="发现">Discover</h1><p class="page-lead" data-en="Find shared moments by topic, author or keyword." data-zh="通过分类、作者或关键词发现真实故事。">Find shared moments by topic, author or keyword.</p><div class="filters"><button class="filter active" data-filter="all" data-en="All topics" data-zh="全部主题">All topics</button><button class="filter" data-filter="daily" data-en="Daily life" data-zh="日常">Daily life</button><button class="filter" data-filter="travel" data-en="Travel" data-zh="旅行">Travel</button><button class="filter" data-filter="photo" data-en="Photography" data-zh="摄影">Photography</button><button class="filter" data-filter="campus" data-en="Campus" data-zh="校园">Campus</button></div><div class="discover-tools"><input id="discoverSearch" type="search" maxlength="120" aria-label="Search stories" placeholder="Search titles, stories or authors…"><label for="discoverOrder" data-en="Sort" data-zh="排序">Sort</label><select id="discoverOrder"><option value="new" data-en="Newest" data-zh="最新">Newest</option><option value="hot" data-en="In Bloom" data-zh="正在绽放">In Bloom</option><option value="old" data-en="Oldest" data-zh="最早">Oldest</option></select><button type="button" class="comment-text-button" id="discoverRefresh" data-en="Refresh" data-zh="刷新">Refresh</button></div><p id="discoverNote" role="status"></p><div class="text-grid" id="discoverResults" aria-live="polite"></div><button class="filter" type="button" id="discoverMore" hidden data-en="Load more" data-zh="加载更多">Load more</button></div></section>
 <section class="page view" id="storiesView"><div class="page-inner"><div class="eyebrow" data-en="FROM EVERYDAY LIFE" data-zh="来自日常生活">FROM EVERYDAY LIFE</div><h1 data-en="Stories" data-zh="故事">Stories</h1><p class="page-lead" data-en="A shared journal of journeys, photographs, campus days, and ordinary moments. Every story belongs to the person who lived it." data-zh="一本由旅行、照片、校园日常与普通时刻组成的共同日记。每个故事，都属于亲身经历它的人。">A shared journal of journeys, photographs, campus days, and ordinary moments. Every story belongs to the person who lived it.</p><div id="publishArea"></div><div id="postsFeed" class="text-grid" aria-live="polite">
 <div class="empty"><div class="empty-mark">✧</div><h2 data-en="Loading stories..." data-zh="正在加载故事……">Loading stories...</h2><p data-en="Gathering moments from the community." data-zh="正在收集社区分享的瞬间。">Gathering moments from the community.</p></div>
 </div></div></section>
@@ -238,7 +293,15 @@ a.story-author{display:inline-flex;align-items:center;gap:8px;max-width:100%;ver
 
 <section class="page view" id="changelogView"><div class="page-inner"><div class="eyebrow" data-en="A RECORD OF SMALL STEPS" data-zh="记录每一次小小的进步">A RECORD OF SMALL STEPS</div><h1 data-en="Changelog" data-zh="更新日志">Changelog</h1><p class="page-lead" data-en="A transparent record of how JETTY & CLOVER grows — one thoughtful update at a time." data-zh="记录 JETTY & CLOVER 如何一点点成长——每一次更新，都值得被留下。">A transparent record of how JETTY & CLOVER grows — one thoughtful update at a time.</p>
 <div class="changelog-list">
-<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.4</span><time datetime="2026-12-15">2026.12.15</time><span class="status">LATEST</span></div><h2 data-en="Community interaction management" data-zh="社区互动管理">Community interaction management</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Authors can edit or remove their own comments. Story deletion also attempts to clean up associated Clovers and comments." data-zh="评论作者可编辑或删除自己的留言；删除故事时尝试清理对应四叶草与留言。">Authors can edit or remove their own comments. Story deletion also attempts to clean up associated Clovers and comments.</p><p data-en="All interaction mutations go through the existing authenticated Function; no additional bucket or Function is required." data-zh="互动写操作经现有 Function 验证身份执行，无需新增 Bucket 或 Function。">All interaction mutations go through the existing authenticated Function; no additional bucket or Function is required.</p></div><div class="log-group"><h3 data-en="Next &amp; verification" data-zh="下一步与验收">Next &amp; verification</h3><p data-en="Verify persistence, duplicate prevention, two-account permissions and story-deletion cleanup. Next: make more homepage modules functional." data-zh="验收数据持久化、防重复点亮、双账号权限及删除故事后的清理。下一步：继续实现首页模块功能。">Verify persistence, duplicate prevention, two-account permissions and story-deletion cleanup. Next: make more homepage modules functional.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.7.5</span><time datetime="2026-12-15">2026.12.15</time><span class="status">LATEST</span></div><h2 data-en="Blue Hour &amp; festive themes" data-zh="蓝调冰岛与节日主题">Blue Hour &amp; festive themes</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="The default Blue Hour theme features a self-contained illustrated Nordic jetty in place of the seasonal tree. The original particle Christmas tree remains in selectable Christmas and New Year themes. Spring remains available." data-zh="默认蓝调冰岛主题在原季节树位置呈现独立绘制的北欧栈桥；圣诞暖夜和新年微光保留原粒子圣诞树，可自由切换，春日主题继续保留。">The default Blue Hour theme features a self-contained illustrated Nordic jetty in place of the seasonal tree. The original particle Christmas tree remains in selectable Christmas and New Year themes. Spring remains available.</p><p data-en="A seconds-resolution Christmas / New Year countdown uses UTC+8 midnight. Theme selection is saved locally, and all four themes remain available through the theme menu." data-zh="首页加入圣诞与新年秒级倒计时，采用 UTC+8 零点；主题选择保存在本机，四款主题均可通过主题菜单切换。">A seconds-resolution Christmas / New Year countdown uses UTC+8 midnight. Theme selection is saved locally, and all four themes remain available through the theme menu.</p></div><div class="log-group"><h3 data-en="Next &amp; verification" data-zh="下一步与验收">Next &amp; verification</h3><p data-en="Verify the comment_id column migration, real reactions, seven-day ranking, navigation, search, countdown and theme switching. Next: public themed and personal collections." data-zh="验收 comment_id 字段迁移、真实互动、七日热度、分类导航、搜索、倒计时与主题切换；下一步：公开主题合集与个人收藏。">Verify the comment_id column migration, real reactions, seven-day ranking, navigation, search, countdown and theme switching. Next: public themed and personal collections.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.7.4</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Real stories on Home" data-zh="首页真实动态">Real stories on Home</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="In Bloom and Just Shared replace the three static placeholder cards with up to three real published stories, including images, author links and interactions." data-zh="正在绽放与最新分享以至多三篇真实已发布故事取代三个静态卡片，保留配图、作者主页及互动。">In Bloom and Just Shared replace the three static placeholder cards with up to three real published stories, including images, author links and interactions.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.7.3</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Discover search and sorting" data-zh="发现搜索与排序">Discover search and sorting</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Search story titles, text and public author names; sort newest, In Bloom or oldest and load more results." data-zh="可搜索故事标题、正文与公开作者名；支持最新、正在绽放、最早排序及加载更多。">Search story titles, text and public author names; sort newest, In Bloom or oldest and load more results.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.7.2</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Live topic discovery" data-zh="真实分类探索">Live topic discovery</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Discover displays published stories matching the selected topic." data-zh="发现页面显示符合选定主题的真实已发布故事。">Discover displays published stories matching the selected topic.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.7.1</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Purposeful homepage shortcuts" data-zh="首页快捷分类">Purposeful homepage shortcuts</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Photography, Travel, Campus and Everyday open their corresponding Discover topic directly." data-zh="摄影、旅行、校园与日常入口直接打开对应发现分类。">Photography, Travel, Campus and Everyday open their corresponding Discover topic directly.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.7</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="In Bloom" data-zh="正在绽放">In Bloom</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Rank published stories by reactions from distinct non-author accounts in the previous seven days: one point per story Clover, two per distinct commenter; comment Clovers do not inflate story score." data-zh="按最近七天不同非作者账户的真实互动对已发布故事热度排序：一枚故事四叶草一分，一位有效留言者两分；评论四叶草不重复增加故事热度。">Rank published stories by reactions from distinct non-author accounts in the previous seven days: one point per story Clover, two per distinct commenter; comment Clovers do not inflate story score.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.6</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Comment sorting and cleanup" data-zh="留言排序与清理">Comment sorting and cleanup</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Comments can be sorted by most lit, newest or oldest; deleting a comment attempts to clean up its individual reactions while preserving replies." data-zh="留言支持最多点亮、最新、最早排序；删除留言时尝试清理相关四叶草并保留回复。">Comments can be sorted by most lit, newest or oldest; deleting a comment attempts to clean up its individual reactions while preserving replies.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.5</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Comment Clovers" data-zh="留言四叶草">Comment Clovers</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Light or unlight comments using a compact signature Clover. Store comment_id separately in the existing likes table, preserving story reactions and authenticated server-side writes." data-zh="使用轻量专属四叶草点亮或取消点亮留言；在既有 likes 表中通过 comment_id 区分留言点赞，保留故事点赞与服务端认证写入。">Light or unlight comments using a compact signature Clover. Store comment_id separately in the existing likes table, preserving story reactions and authenticated server-side writes.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.4</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Community interaction management" data-zh="社区互动管理">Community interaction management</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Authors can edit or remove their own comments. Story deletion also attempts to clean up associated Clovers and comments." data-zh="评论作者可编辑或删除自己的留言；删除故事时尝试清理对应四叶草与留言。">Authors can edit or remove their own comments. Story deletion also attempts to clean up associated Clovers and comments.</p><p data-en="All interaction mutations go through the existing authenticated Function; no additional bucket or Function is required." data-zh="互动写操作经现有 Function 验证身份执行，无需新增 Bucket 或 Function。">All interaction mutations go through the existing authenticated Function; no additional bucket or Function is required.</p></div><div class="log-group"><h3 data-en="Next &amp; verification" data-zh="下一步与验收">Next &amp; verification</h3><p data-en="Verify persistence, duplicate prevention, two-account permissions and story-deletion cleanup. Next: make more homepage modules functional." data-zh="验收数据持久化、防重复点亮、双账号权限及删除故事后的清理。下一步：继续实现首页模块功能。">Verify persistence, duplicate prevention, two-account permissions and story-deletion cleanup. Next: make more homepage modules functional.</p></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.3</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Conversation &amp; identity" data-zh="留言与身份">Conversation &amp; identity</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Comments show public profile names, avatars, author links and timestamps to the second; replies reference the original comment." data-zh="留言显示公开名称、头像、作者主页链接和精确到秒的时间；回复引用原留言。">Comments show public profile names, avatars, author links and timestamps to the second; replies reference the original comment.</p></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.2</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Real conversations" data-zh="真实留言">Real conversations</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Published stories have a comment section with a persistent comment count, sign-in prompt, reply composer and retry states." data-zh="已发布故事拥有真实留言区、持久化评论数量、登录引导、回复及重试状态。">Published stories have a comment section with a persistent comment count, sign-in prompt, reply composer and retry states.</p></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.1</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Light a Clover" data-zh="点亮四叶草">Light a Clover</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="A signature four-leaf Clover replaces the generic Like: an emerald fill, warm gold glow and a brief bloom after a confirmed reaction; tap again to unlight." data-zh="以专属四叶草代替普通点赞：翡翠绿叶片、淡金微光，并在数据库确认后短暂绽放；再次点击可取消点亮。">A signature four-leaf Clover replaces the generic Like: an emerald fill, warm gold glow and a brief bloom after a confirmed reaction; tap again to unlight.</p><p data-en="Clover counts and your reaction state persist on story cards, member pages and story details." data-zh="故事卡片、成员主页与故事详情显示真实四叶草数量及当前账户点亮状态。">Clover counts and your reaction state persist on story cards, member pages and story details.</p></div></article>
@@ -335,7 +398,7 @@ a.story-author{display:inline-flex;align-items:center;gap:8px;max-width:100%;ver
   </div>
 </div>
 
-<button class="theme-switch tool" id="theme" style="position:fixed;right:16px;bottom:16px;z-index:25;background:#07172ee8">THEME · CHRISTMAS ↻</button>
+<button class="theme-switch tool" id="theme" type="button" aria-expanded="false" aria-controls="themeMenu" style="position:fixed;right:16px;bottom:16px;z-index:25">THEME · BLUE HOUR ▾</button><div class="theme-menu" id="themeMenu" hidden><button type="button" data-theme-choice="blue">Blue Hour · Iceland</button><button type="button" data-theme-choice="christmas">Christmas</button><button type="button" data-theme-choice="newyear">New Year</button><button type="button" data-theme-choice="spring">Spring</button></div>
 <dialog id="photoViewer" aria-label="Story photo viewer"><button type="button" data-view-close data-en="Close" data-zh="关闭">Close</button><img alt=""><div class="viewer-tools"><button type="button" data-view-prev aria-label="Previous">←</button><span data-photo-count aria-live="polite"></span><button type="button" data-view-next aria-label="Next">→</button></div></dialog>
 <script src="https://sdk.appwrite.io/web/30.1.0/sdk.min.js"></script>
 <script>
@@ -544,13 +607,14 @@ async function loadStoryDetail(storyId,focusComments=false){
 const canvas=document.getElementById('tree'),ctx=canvas.getContext('2d');let W=0,H=0,particles=[],ambient=[],time=0,raf;
 function fit(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.max(1,Math.round(W*d));canvas.height=Math.max(1,Math.round(H*d));ctx.setTransform(d,0,0,d,0,0);particles=[];ambient=[];const top=H*.13,base=H*.82,cx=W*.5,turns=8.2,count=950;for(let i=0;i<count;i++){let t=Math.random(),angle=t*turns*Math.PI*2+(Math.random()-.5)*.3,radius=(.025+t*.39)*Math.min(W,H)*.78,spread=(Math.random()-.5)*(.035+t*.08)*Math.min(W,H);particles.push({x:cx+Math.cos(angle)*radius+spread*.3,y:top+t*(base-top)+(Math.random()-.5)*spread*.3,r:.35+Math.random()*1.2,a:.2+Math.random()*.72,p:Math.random()*6.28,warm:Math.random()<.08});}for(let i=0;i<100;i++)ambient.push({x:Math.random()*W,y:Math.random()*H,r:.3+Math.random()*1.1,p:Math.random()*6.28});}
 function frame(){if(!W||!H)return;ctx.clearRect(0,0,W,H);time+=.012;ambient.forEach(s=>{let a=.12+.42*(.5+.5*Math.sin(time+s.p));ctx.fillStyle=`rgba(232,241,248,${a})`;ctx.shadowBlur=4;ctx.shadowColor='#d9eafa';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});particles.forEach(p=>{let a=p.a*(.42+.58*(.5+.5*Math.sin(time*1.6+p.p)));ctx.fillStyle=p.warm?`rgba(255,224,183,${a})`:`rgba(225,239,249,${a})`;ctx.shadowBlur=p.r>1?7:3;ctx.shadowColor=p.warm?'#ffe0b7':'#c9e3f7';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});ctx.save();ctx.translate(W*.5,H*.075);ctx.fillStyle='#fff8e8';ctx.shadowColor='#fff0c8';ctx.shadowBlur=18;ctx.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4-Math.PI/2,r=i%2===0?5:1.8;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore();ctx.shadowBlur=0;raf=requestAnimationFrame(frame)}
-function startTree(){cancelAnimationFrame(raf);fit();frame()}window.addEventListener('resize',startTree);startTree();
+function startTree(){cancelAnimationFrame(raf);fit();frame()}
 const views={member:'memberView',home:'homeView',discover:'discoverView',stories:'storiesView',story:'storyDetailView',profile:'profileView','my-stories':'myStoriesView',collections:'collectionsView',about:'aboutView',changelog:'changelogView'};function route(){
   closePhotoViewer();
   let raw; try{raw=decodeURIComponent(location.hash.slice(1)||'home');}catch(_){location.hash='#home';return;}
   const isStory=raw.startsWith('story/');
   const isMember=raw.startsWith('member/');
-  const key=isMember?'member':isStory?'story':raw;
+  const isDiscover=raw==='discover'||raw.startsWith('discover/');
+  const key=isMember?'member':isStory?'story':isDiscover?'discover':raw;
   const storyParts=isStory?raw.slice(6).split('/'):[];
   const storyId=storyParts[0]||'';
   const focusComments=storyParts[1]==='comments';
@@ -562,18 +626,18 @@ const views={member:'memberView',home:'homeView',discover:'discoverView',stories
   document.getElementById('homeView').style.display=key==='home'?'block':'none';
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+key));
   document.getElementById('nav').classList.remove('open');
-  document.getElementById('theme').hidden=key!=='home';
+  closeThemeMenu();cancelAnimationFrame(raf);
   if(key==='member')loadMember(raw.slice(7));
-  if(key==='home')startTree();
+  if(key==='home'){showHeroArt();void loadHome();}
+  if(key==='discover')enterDiscover(raw.split('/')[1]||'all');
   if(key==='stories')loadPosts();
   if(key==='profile')renderProfile();
   if(key==='my-stories')loadMyStories();
   if(isStory)loadStoryDetail(storyId,focusComments);
   window.scrollTo(0,0);
 }window.addEventListener('hashchange',route);
-let lang='en';document.getElementById('lang').onclick=()=>{lang=lang==='en'?'zh':'en';document.documentElement.lang=lang==='en'?'en':'zh-CN';document.getElementById('lang').textContent=lang==='en'?'中文':'EN';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);renderAuthState();updateAuthModal();if(location.hash==='#stories')loadPosts();if(location.hash==='#profile')renderProfile();if(location.hash==='#my-stories')loadMyStories();else if(/^#(story|member)\//.test(location.hash))route()};
-let theme=0;const themes=['CHRISTMAS','BLUE HOUR','SPRING'];document.getElementById('theme').onclick=()=>{theme=(theme+1)%themes.length;document.body.classList.remove('christmas','spring','default-theme');if(theme===0)document.body.classList.add('christmas');if(theme===2)document.body.classList.add('spring');document.getElementById('theme').textContent='THEME · '+themes[theme]+' ↻'};
-document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+let lang='en';document.getElementById('lang').onclick=()=>{lang=lang==='en'?'zh':'en';document.documentElement.lang=lang==='en'?'en':'zh-CN';document.getElementById('lang').textContent=lang==='en'?'中文':'EN';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);renderAuthState();updateAuthModal();setTheme(selectedTheme,false);if(homeActive())void loadHome();if(discoverActive())enterDiscover(discoverTopic);if(location.hash==='#stories')loadPosts();if(location.hash==='#profile')renderProfile();if(location.hash==='#my-stories')loadMyStories();else if(/^#(story|member)\//.test(location.hash))route()};
+document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
 
 
 // ===== Authentication and publishing =====
@@ -1322,7 +1386,7 @@ async function saveMyStory(event){
     if(!sessionIs(version,uid))return;
     disposePhotoDraft(draft);editPhotos=null;
     document.getElementById('myStoryEditor').innerHTML='';
-    window.JC_POSTS_CACHE=[];
+    window.JC_POSTS_CACHE=[];invalidateCatalog();
     if(result.cleanupWarning)alert(isChinese()?'故事已保存，但部分旧图片可能未删除，请检查 Storage。':'Story saved. Some old photos may remain in Storage.');
     await loadMyStories();
   }catch(error){
@@ -1341,7 +1405,7 @@ async function deleteMyStory(storyId,button){
     const result=await runStoryAction({action:'deleteStory',postId:storyId});
     if(!sessionIs(version,uid))return;
     if(editPhotos?.postId===storyId){disposePhotoDraft(editPhotos);editPhotos=null;document.getElementById('myStoryEditor').innerHTML=''}
-    window.JC_POSTS_CACHE=[];
+    window.JC_POSTS_CACHE=[];invalidateCatalog();
     if(result.cleanupWarning)alert(zh?'故事已删除，但部分图片或互动记录可能未清理，请检查 Storage 和相关表。':'Story deleted. Some old files or interactions may remain; check Storage and related tables.');
     await loadMyStories();if(location.hash==='#stories')await loadPosts();
   }catch(error){if(sessionIs(version,uid)){alert(zh?'删除未确认。请刷新核对故事是否仍然存在。':'Deletion not confirmed. Refresh to check whether the story still exists.');button.disabled=false;}}
@@ -1364,7 +1428,7 @@ async function publishStory(e){
     draft.retryBody=body;
     const result=await runStoryAction(body);
     if(!sessionIs(version,uid))return;
-    disposePhotoDraft(draft);publishPhotos=newPhotoDraft();
+    disposePhotoDraft(draft);publishPhotos=newPhotoDraft();invalidateCatalog();
     document.getElementById('publishForm')?.reset();
     renderPublishArea();
     const activeNote=document.getElementById('publishMessage');if(activeNote)setMessage(activeNote,isChinese()?'发布成功，故事已加入社区。':'Published — your story is now part of the community.','success');
@@ -1381,9 +1445,10 @@ const LIKE_TABLE_ID='6b1f6493002e1ba93785', COMMENT_TABLE_ID='6b1f63a300265e84fd
 const tr=(en,zh)=>isChinese()?zh:en;
 const engageState=new Map(),engageToken=new Map(),likeBusy=new Set(),likeNotices=new Map(),commentDrafts=new Map();
 let commentRun=0;
+const commentLikes=new Map(),commentLikeBusy=new Set(),commentSort=new Map(),commentLikeNotices=new Map(),commentLikeRevision=new Map();
 const emptyEngage=()=>({likes:null,comments:null,liked:null});
 function resetEngagement(){
-  engageState.clear();engageToken.clear();likeBusy.clear();likeNotices.clear();commentDrafts.clear();commentRun++;
+  engageState.clear();engageToken.clear();likeBusy.clear();likeNotices.clear();commentDrafts.clear();commentLikes.clear();commentLikeBusy.clear();commentLikeNotices.clear();commentSort.clear();commentLikeRevision.clear();commentRun++;
   document.querySelectorAll('[data-engagement]').forEach(el=>{el.innerHTML=engagementInner(el.dataset.engagement)});
 }
 async function interactionRows(tableId,ids){
@@ -1413,7 +1478,7 @@ async function refreshEngagement(posts){
   if(!sessionIs(version,uid))return;
   for(const id of ids){
     if(engageToken.get(id)!==tokens.get(id)||likeBusy.has(id))continue;
-    const localLikes=likes.status==='fulfilled'?likes.value.filter(r=>r.post_id===id):null;
+    const localLikes=likes.status==='fulfilled'?likes.value.filter(r=>r.post_id===id&&r.comment_id==null):null;
     const localComments=comments.status==='fulfilled'?comments.value.filter(r=>r.post_id===id):null;
     engageState.set(id,{likes:localLikes?localLikes.length:null,comments:localComments?localComments.length:null,liked:localLikes?localLikes.some(r=>r.author_id===uid):null});
     updateEngagementDOM(id);
@@ -1466,7 +1531,7 @@ async function toggleClover(id){
     // The glow is a receipt of a successful database write, never a fake reaction.
     engageState.set(id,{...engageState.get(id),liked:desired,likes:Number.isSafeInteger(result.count)?result.count:null});
     likeBusy.delete(id);engageToken.set(id,(engageToken.get(id)||0)+1);
-    updateEngagementDOM(id,desired);
+    updateEngagementDOM(id,desired);invalidateCatalog();
     if(!Number.isSafeInteger(result.count))await refreshEngagement([id]);
   }catch(e){
     if(!sessionIs(version,uid))return;
@@ -1481,7 +1546,7 @@ async function toggleClover(id){
 const newCommentDraft=()=>({text:'',parentId:null,parentName:'',editId:null,updatedAt:null,busy:false,retry:null,notice:null});
 function draftFor(id){if(!commentDrafts.has(id))commentDrafts.set(id,newCommentDraft());return commentDrafts.get(id)}
 function commentSection(id){
-  return `<section class="comment-panel" id="storyComments" data-comment-post="${escapeHTML(id)}"><header><h2>${tr('Conversation','故事留言')}</h2><button class="comment-text-button" type="button" data-comment-refresh>${tr('Refresh','刷新')}</button></header><div id="commentComposer"></div><div id="commentList" aria-live="polite">${tr('Loading comments…','正在加载留言……')}</div></section>`;
+  return `<section class="comment-panel" id="storyComments" data-comment-post="${escapeHTML(id)}"><header><h2>${tr('Conversation','故事留言')}</h2><button class="comment-text-button" type="button" data-comment-refresh>${tr('Refresh','刷新')}</button></header><div id="commentComposer"></div><div class="comment-sort"><label for="commentSortSelect">${tr('Sort comments','留言排序')}</label><select id="commentSortSelect"><option value="hot" ${(commentSort.get(id)||'hot')==='hot'?'selected':''}>${tr('Most lit','最多点亮')}</option><option value="new" ${commentSort.get(id)==='new'?'selected':''}>${tr('Newest','最新')}</option><option value="old" ${commentSort.get(id)==='old'?'selected':''}>${tr('Oldest','最早')}</option></select></div><div id="commentList" aria-live="polite">${tr('Loading comments…','正在加载留言……')}</div></section>`;
 }
 function activeComments(id){const panel=document.getElementById('storyComments');try{return panel?.dataset.commentPost===id&&location.hash.startsWith('#story/')&&decodeURIComponent(location.hash.slice(7)).split('/')[0]===id}catch(_){return false}}
 function renderCommentComposer(id){
@@ -1498,30 +1563,83 @@ function renderCommentComposer(id){
     <p class="engage-notice" role="status">${d.notice?escapeHTML(tr(...d.notice)):''}</p></form>`;
 }
 function commentName(row,names){return names.get(row.author_id)?.name||(tr('Community member','社区成员'))}
-async function loadComments(id){
-  const run=++commentRun,version=sessionVersion,uid=currentUser?.$id;
+function commentLikeView(row){
+  const id=row.$id,state=commentLikes.get(id)||{count:null,liked:null},lit=state.liked===true;
+  return `<button type="button" class="clover-button comment-clover${lit?' is-lit':''}" data-comment-clover="${escapeHTML(id)}" aria-pressed="${lit}" aria-label="${lit?tr('Unlight comment Clover','取消点亮留言'):tr('Light comment Clover','点亮留言')}" ${authLoading||commentLikeBusy.has(id)?'disabled':''}>${cloverIcon()}<span class="engage-count">${state.count??'—'}</span></button><span class="comment-like-status" role="status">${escapeHTML(commentLikeNotices.has(id)?tr(...commentLikeNotices.get(id)):'')}</span>`;
+}
+function commentOrder(rows,sort){
+  return [...rows].sort((a,b)=>{
+    const date=new Date(a.$createdAt)-new Date(b.$createdAt);
+    if(sort==='hot')return (commentLikes.get(b.$id)?.count??-1)-(commentLikes.get(a.$id)?.count??-1)||-date||a.$id.localeCompare(b.$id);
+    return (sort==='new'?-date:date)||a.$id.localeCompare(b.$id);
+  });
+}
+function paintComments(id,bloomId=null){
   if(!activeComments(id))return;
-  const box=document.getElementById('commentList');
+  const box=document.getElementById('commentList'),map=box._commentRows,names=box._commentNames;
+  if(!map||!names)return;
+  const rows=commentOrder([...map.values()],commentSort.get(id)||'hot');
+  const focused=document.activeElement?.dataset?.commentClover;
+  box.innerHTML=rows.length?rows.map(row=>{
+    const mine=currentUser?.$id===row.author_id,parent=map.get(row.parent_comment_id),rowId=escapeHTML(row.$id);
+    const reply=row.parent_comment_id?`<div class="comment-reply">${escapeHTML(parent?tr('Reply to ','回复 ')+commentName(parent,names):tr('Reply to a removed comment','回复的留言已删除'))}</div>`:'';
+    return `<article class="comment-row"><div class="comment-row-top">${byline(row,names)}<time>${escapeHTML(formatStoryDate(row.$createdAt))}</time></div>${reply}<div class="comment-content">${escapeHTML(row.content||'')}</div><div class="comment-row-actions">${commentLikeView(row)}
+      <button class="comment-text-button" data-reply-comment="${rowId}" type="button">${tr('Reply','回复')}</button>
+      ${mine?`<button class="comment-text-button" data-edit-comment="${rowId}" type="button">${tr('Edit','编辑')}</button><button class="comment-text-button danger" data-delete-comment="${rowId}" type="button">${tr('Delete','删除')}</button>`:''}</div></article>`;
+  }).join(''):`<p class="comment-hint">${tr('No comments yet. Start the conversation.','还没有留言，欢迎分享你的想法。')}</p>`;
+  for(const btn of box.querySelectorAll('[data-comment-clover]')){
+    if(btn.dataset.commentClover===bloomId){btn.classList.add('clover-bloom');setTimeout(()=>btn.classList.remove('clover-bloom'),850)}
+    if(btn.dataset.commentClover===focused&&!btn.disabled)btn.focus({preventScroll:true});
+  }
+}
+async function loadComments(id){
+  const run=++commentRun,version=sessionVersion,uid=currentUser?.$id,startedRevisions=new Map(commentLikeRevision);
+  if(!activeComments(id))return;
+  const box=document.getElementById('commentList');box._commentRows=null;box._commentNames=null;
   box.textContent=tr('Loading comments…','正在加载留言……');
   try{
-    const rows=(await interactionRows(COMMENT_TABLE_ID,[id])).sort((a,b)=>new Date(a.$createdAt)-new Date(b.$createdAt)||a.$id.localeCompare(b.$id));
+    const [rows,likes]=await Promise.all([interactionRows(COMMENT_TABLE_ID,[id]),interactionRows(LIKE_TABLE_ID,[id]).catch(()=>null)]);
     const names=await authorNames(rows);
     if(run!==commentRun||!sessionIs(version,uid)||!activeComments(id))return;
     const map=new Map(rows.map(r=>[r.$id,r]));
-    box.innerHTML=rows.length?rows.map(row=>{
-      const mine=currentUser?.$id===row.author_id, name=commentName(row,names),parent=map.get(row.parent_comment_id);
-      const rowId=escapeHTML(row.$id);
-      const reply=row.parent_comment_id?`<div class="comment-reply">${escapeHTML(parent?tr('Reply to ','回复 ')+commentName(parent,names):tr('Reply to a removed comment','回复的留言已删除'))}</div>`:'';
-      return `<article class="comment-row"><div class="comment-row-top">${byline(row,names)}<time>${escapeHTML(formatStoryDate(row.$createdAt))}</time></div>${reply}<div class="comment-content">${escapeHTML(row.content||'')}</div><div class="comment-row-actions">
-        <button class="comment-text-button" data-reply-comment="${rowId}" type="button">${tr('Reply','回复')}</button>
-        ${mine?`<button class="comment-text-button" data-edit-comment="${rowId}" type="button">${tr('Edit','编辑')}</button><button class="comment-text-button danger" data-delete-comment="${rowId}" type="button">${tr('Delete','删除')}</button>`:''}</div></article>`;
-    }).join(''):`<p class="comment-hint">${tr('No comments yet. Start the conversation.','还没有留言，欢迎分享你的想法。')}</p>`;
+    for(const row of rows){
+      if(commentLikeBusy.has(row.$id)||(commentLikeRevision.get(row.$id)||0)!==(startedRevisions.get(row.$id)||0))continue;
+      const reactions=likes?.filter(l=>l.comment_id===row.$id);
+      commentLikes.set(row.$id,{count:reactions?reactions.length:null,liked:reactions?reactions.some(l=>l.author_id===uid):null});
+    }
     box._commentRows=map;box._commentNames=names;
+    paintComments(id);
     const prev=engageState.get(id)||emptyEngage();engageState.set(id,{...prev,comments:rows.length});updateEngagementDOM(id);
   }catch(e){
     if(run===commentRun&&sessionIs(version,uid)&&activeComments(id))box.textContent=tr('Comments could not be loaded. Use Refresh to retry.','留言加载失败，请点击刷新重试。');
   }
 }
+async function toggleCommentClover(post,id){
+  if(authLoading||!activeComments(post)||commentLikeBusy.has(id))return;
+  if(!currentUser){openAuth('login');return}
+  const version=sessionVersion,uid=currentUser.$id;
+  const row=document.getElementById('commentList')?._commentRows?.get(id);
+  if(!row||row.post_id!==post)return;
+  let state=commentLikes.get(id);
+  if(typeof state?.liked!=='boolean'){await loadComments(post);return}
+  const liked=!state.liked;commentLikeRevision.set(id,(commentLikeRevision.get(id)||0)+1);commentLikeBusy.add(id);commentLikeNotices.delete(id);paintComments(post);
+  try{
+    const result=await runStoryAction({action:'setCommentLike',postId:post,commentId:id,liked});
+    if(!sessionIs(version,uid))return;
+    if(result.commentId!==id||result.postId!==post||result.liked!==liked)throw Error('Unexpected reaction response');
+    commentLikes.set(id,{liked,count:Number.isSafeInteger(result.count)?result.count:null});
+    commentLikeBusy.delete(id);commentLikeRevision.set(id,(commentLikeRevision.get(id)||0)+1);paintComments(post,liked?id:null);
+    if(!Number.isSafeInteger(result.count))await loadComments(post);
+  }catch(e){
+    if(!sessionIs(version,uid))return;
+    commentLikeBusy.delete(id);commentLikeRevision.set(id,(commentLikeRevision.get(id)||0)+1);commentLikeNotices.set(id,['Not confirmed. Check and retry.','操作未确认，请核对后重试。']);await loadComments(post);
+  }
+}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='commentSortSelect')return;
+  const id=document.getElementById('storyComments')?.dataset.commentPost;
+  if(id&&['hot','new','old'].includes(e.target.value)){commentSort.set(id,e.target.value);paintComments(id)}
+});
 async function saveComment(id){
   if(!activeComments(id)||!currentUser)return;
   const d=draftFor(id);if(d.busy)return;
@@ -1532,7 +1650,7 @@ async function saveComment(id){
   try{
     const r=await runStoryAction(body);
     if(!sessionIs(version,uid))return;
-    const next=newCommentDraft();next.notice=[d.editId?'Comment updated.':'Comment posted.',d.editId?'留言已更新。':'留言已发布。'];commentDrafts.set(id,next);
+    const next=newCommentDraft();next.notice=[d.editId?'Comment updated.':'Comment posted.',d.editId?'留言已更新。':'留言已发布。'];commentDrafts.set(id,next);invalidateCatalog();
     if(Number.isSafeInteger(r.count)){engageState.set(id,{...(engageState.get(id)||emptyEngage()),comments:r.count});updateEngagementDOM(id)}
     renderCommentComposer(id);await Promise.all([loadComments(id),refreshEngagement([id])]);
   }catch(e){
@@ -1546,10 +1664,10 @@ async function deleteComment(id,row,button){
   const version=sessionVersion,uid=currentUser.$id;
   d.busy=true;button.disabled=true;renderCommentComposer(id);
   try{
-    await runStoryAction({action:'deleteComment',postId:id,commentId:row.$id});
+    const result=await runStoryAction({action:'deleteComment',postId:id,commentId:row.$id});
     if(!sessionIs(version,uid))return;
-    if(d.editId===row.$id)commentDrafts.set(id,newCommentDraft());
-    draftFor(id).notice=['Comment removed.','留言已删除。'];
+    invalidateCatalog();if(d.editId===row.$id)commentDrafts.set(id,newCommentDraft());
+    draftFor(id).notice=result.cleanupWarning?['Comment removed; some reactions may need cleanup.','留言已删除，部分互动记录可能需要清理。']:['Comment removed.','留言已删除。'];
   }catch(e){if(sessionIs(version,uid))d.notice=['Deletion not confirmed. Refresh to check.','删除未确认，请刷新核对。']}
   finally{if(sessionIs(version,uid)){draftFor(id).busy=false;renderCommentComposer(id);await Promise.all([loadComments(id),refreshEngagement([id])])}}
 }
@@ -1564,6 +1682,7 @@ document.addEventListener('click',e=>{
   const btn=e.target.closest?.('button'),panel=btn?.closest('#storyComments');
   if(!panel)return;
   const id=panel.dataset.commentPost,d=draftFor(id);
+  if(btn.dataset.commentClover){void toggleCommentClover(id,btn.dataset.commentClover);return}
   if(btn.hasAttribute('data-comment-refresh')){void loadComments(id);return}
   if(btn.hasAttribute('data-comment-signin')){openAuth('login');return}
   if(d.busy)return;
@@ -1586,12 +1705,222 @@ document.addEventListener('click',e=>{
   commentDrafts.set(id,next);renderCommentComposer(id);document.getElementById('commentText')?.focus();
 });
 function refreshSessionEngagement(){
-  const visible=[...document.querySelectorAll('.view.active [data-engagement], #storiesView.active [data-engagement], #memberView.active [data-engagement], #storyDetailView.active [data-engagement], #myStoriesView.active [data-engagement]')].map(el=>el.dataset.engagement);
+  const visible=[...document.querySelectorAll('#homeView[style*="block"] [data-engagement], .view.active [data-engagement], #storiesView.active [data-engagement], #memberView.active [data-engagement], #storyDetailView.active [data-engagement], #myStoriesView.active [data-engagement]')].map(el=>el.dataset.engagement);
   for(const id of visible)updateEngagementDOM(id);
   void refreshEngagement(visible);
   const panel=document.getElementById('storyComments'),id=panel?.dataset.commentPost;
   if(id&&activeComments(id)){renderCommentComposer(id);void loadComments(id)}
 }
+
+// Public catalog, Discover and the seven-day In Bloom selection.
+const topics=new Set(['all','photo','travel','campus','daily']);
+const WEEK_MS=7*86400000;
+let catalog=null,catalogAt=0,catalogPromise=null,catalogEpoch=0,homeRun=0,discoverRun=0,homeMode='hot',discoverTopic='all',discoverOrder='new',discoverLimit=12;
+function invalidateCatalog(){catalog=null;catalogAt=0;catalogEpoch++;catalogPromise=null}
+function recentInteraction(r,now){const t=Date.parse(r.$createdAt);return Number.isFinite(t)&&t>=now-WEEK_MS&&t<=now}
+function bloomScores(posts,likes,comments,now=Date.now()){
+  const data=new Map(posts.map(p=>[p.$id,{owner:p.author_id,likes:new Set(),comments:new Set()}]));
+  for(const r of likes){const x=data.get(r.post_id);if(x&&r.comment_id==null&&r.author_id!==x.owner&&memberIdOK(r.author_id)&&recentInteraction(r,now))x.likes.add(r.author_id)}
+  for(const r of comments){const x=data.get(r.post_id);if(x&&r.author_id!==x.owner&&memberIdOK(r.author_id)&&recentInteraction(r,now))x.comments.add(r.author_id)}
+  return new Map([...data].map(([id,x])=>[id,x.likes.size+2*x.comments.size]));
+}
+const bloomSort=(data,a,b)=>(data.scores?.get(b.$id)||0)-(data.scores?.get(a.$id)||0)||newest(a,b)||a.$id.localeCompare(b.$id);
+async function loadCatalog(force=false){
+  if(force)invalidateCatalog();
+  if(catalog&&Date.now()-catalogAt<20000)return catalog;
+  if(catalogPromise)return catalogPromise;
+  const epoch=catalogEpoch;
+  const promise=(async()=>{
+    const posts=(await storyPages()).filter(publicStory),ids=posts.map(p=>p.$id);
+    const [names,likes,comments]=await Promise.all([authorNames(posts),interactionRows(LIKE_TABLE_ID,ids).catch(()=>null),interactionRows(COMMENT_TABLE_ID,ids).catch(()=>null)]);
+    const result={posts,names,scores:likes&&comments?bloomScores(posts,likes,comments):null};
+    if(epoch===catalogEpoch){catalog=result;catalogAt=Date.now()}
+    return result;
+  })();
+  catalogPromise=promise;
+  try{return await promise}finally{if(catalogPromise===promise)catalogPromise=null}
+}
+function catalogState(msg,sub=''){return `<div class="catalog-state"><p>${escapeHTML(msg)}</p>${sub?`<small>${escapeHTML(sub)}</small>`:''}</div>`}
+function homeActive(){return !location.hash||location.hash==='#home'}
+async function loadHome(force=false){
+  if(!homeActive())return;
+  const run=++homeRun,target=document.getElementById('homeStories'),note=document.getElementById('homeStoriesNote');
+  if(!target)return;
+  target.innerHTML=catalogState(tr('Gathering community stories…','正在收集社区故事……'));note.textContent='';
+  try{
+    const data=await loadCatalog(force);
+    if(run!==homeRun||!homeActive())return;
+    const hot=data.scores?[...data.posts].filter(p=>(data.scores.get(p.$id)||0)>0).sort((a,b)=>bloomSort(data,a,b)):[];
+    const actual=homeMode==='hot'&&hot.length?'hot':'new';
+    document.querySelectorAll('[data-home-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.homeMode===actual);b.setAttribute('aria-pressed',String(b.dataset.homeMode===actual))});
+    const chosen=(actual==='hot'?hot:data.posts).slice(0,3);
+    if(!data.scores&&homeMode==='hot')note.textContent=tr('Ranking temporarily unavailable; showing recent stories.','热度暂时无法读取，正在展示最新故事。');
+    else if(!hot.length&&homeMode==='hot')note.textContent=tr('As Clovers and conversations grow, stories will bloom here.','当社区产生更多四叶草与交流时，故事将在这里绽放。');
+    if(!chosen.length){target.innerHTML=catalogState(tr('The first story is yet to be told.','第一个故事，等待被写下。'));return}
+    const photos=await getPhotoLists(chosen);
+    if(run!==homeRun||!homeActive())return;
+    target.innerHTML=chosen.map(p=>storyCard(p,data.names,photos.map.get(p.$id))).join('')+mediaFailure(photos);
+    void refreshEngagement(chosen);
+  }catch(e){if(run===homeRun&&homeActive())target.innerHTML=catalogState(tr('Could not load stories. Use Refresh to retry.','故事加载失败，请点击刷新重试。'))}
+}
+function discoverActive(){return location.hash==='#discover'||location.hash.startsWith('#discover/')}
+function catalogMatches(p,names,topic,query){
+  if(topic!=='all'&&p.category!==topic)return false;
+  if(!query)return true;
+  return [p.title,p.content,names.get(p.author_id)?.name,p.author_name].some(v=>String(v??'').normalize('NFKC').toLocaleLowerCase().includes(query));
+}
+async function renderDiscover(force=false){
+  if(!discoverActive())return;
+  const run=++discoverRun,target=document.getElementById('discoverResults'),note=document.getElementById('discoverNote'),more=document.getElementById('discoverMore');
+  if(!target)return;
+  target.innerHTML=catalogState(tr('Gathering community stories…','正在收集社区故事……'));note.textContent='';more.hidden=true;
+  const query=document.getElementById('discoverSearch').value.trim().normalize('NFKC').toLocaleLowerCase();
+  try{
+    const data=await loadCatalog(force);
+    if(run!==discoverRun||!discoverActive())return;
+    let rows=data.posts.filter(p=>catalogMatches(p,data.names,discoverTopic,query));
+    if(discoverOrder==='hot'&&data.scores)rows.sort((a,b)=>bloomSort(data,a,b));
+    if(discoverOrder==='old')rows.sort((a,b)=>newest(b,a));
+    const chosen=rows.slice(0,discoverLimit);
+    const photos=await getPhotoLists(chosen);
+    if(run!==discoverRun||!discoverActive())return;
+    const rankNote=discoverOrder==='hot'&&(!data.scores||!rows.some(p=>(data.scores?.get(p.$id)||0)>0))?tr(' · Recent stories shown until ranking is available.',' · 热度数据不足，暂按最新展示。'):'';
+    note.textContent=tr(`${rows.length} ${rows.length===1?'story':'stories'}`,`共 ${rows.length} 篇故事`)+rankNote;
+    target.innerHTML=chosen.length?chosen.map(p=>storyCard(p,data.names,photos.map.get(p.$id))).join('')+mediaFailure(photos):catalogState(tr('No matching stories.','没有符合条件的故事。'),tr('Try a different topic or search.','试试其他分类或关键词。'));
+    more.hidden=chosen.length>=rows.length;
+    void refreshEngagement(chosen);
+  }catch(e){if(run===discoverRun&&discoverActive())target.innerHTML=catalogState(tr('Could not load stories. Use Refresh to retry.','故事加载失败，请点击刷新重试。'))}
+}
+function enterDiscover(topic){
+  discoverTopic=topics.has(topic)?topic:'all';discoverLimit=12;
+  for(const b of document.querySelectorAll('#discoverView [data-filter]')){const active=b.dataset.filter===discoverTopic;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))}
+  document.getElementById('discoverOrder').value=discoverOrder;
+  document.getElementById('discoverSearch').placeholder=tr('Search titles, stories or authors…','搜索标题、正文或作者……');
+  void renderDiscover();
+}
+let searchTimer;
+document.getElementById('discoverSearch').addEventListener('input',()=>{clearTimeout(searchTimer);discoverLimit=12;searchTimer=setTimeout(()=>void renderDiscover(),160)});
+document.getElementById('discoverOrder').addEventListener('change',e=>{discoverOrder=e.target.value;discoverLimit=12;void renderDiscover()});
+document.getElementById('discoverMore').addEventListener('click',()=>{discoverLimit+=12;void renderDiscover()});
+document.getElementById('discoverRefresh').addEventListener('click',()=>{discoverLimit=12;void renderDiscover(true)});
+document.getElementById('homeRefresh').addEventListener('click',()=>void loadHome(true));
+document.querySelectorAll('[data-home-mode]').forEach(b=>b.addEventListener('click',()=>{homeMode=b.dataset.homeMode;void loadHome()}));
+document.querySelectorAll('#discoverView [data-filter]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.filter,hash=id==='all'?'#discover':'#discover/'+id;if(location.hash===hash)enterDiscover(id);else location.hash=hash}));
+
+// A second signature: a quiet Nordic jetty, drawn in the same self-contained canvas medium.
+const ART_THEMES={blue:['Blue Hour · Iceland','蓝调冰岛'],christmas:['Christmas','圣诞暖夜'],newyear:['New Year','新年微光'],spring:['Spring','春日']};
+let selectedTheme='blue';
+try{const stored=localStorage.getItem('jc-theme-v15');if(Object.hasOwn(ART_THEMES,stored))selectedTheme=stored}catch(_){}
+function drawJetty(){
+  const art=document.getElementById('jettyScene'),bounds=art.getBoundingClientRect();if(!bounds.width||!bounds.height)return;
+  const d=Math.min(devicePixelRatio||1,2),w=bounds.width,h=bounds.height;
+  art.width=Math.round(w*d);art.height=Math.round(h*d);
+  const c=art.getContext('2d');c.setTransform(d,0,0,d,0,0);
+  let seed=78119;const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296),horizon=h*.48;
+  const grad=(x,y,x2,y2,stops)=>{const g=c.createLinearGradient(x,y,x2,y2);stops.forEach(([i,color])=>g.addColorStop(i,color));return g};
+  const poly=(points,fill)=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill()};
+  const line=(x,y,x2,y2,color,width=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke()};
+  c.fillStyle=grad(0,0,0,h,[[0,'#0b1d36'],[.28,'#365573'],[.47,'#9ab7c8'],[.51,'#48677e'],[1,'#10273e']]);c.fillRect(0,0,w,h);
+  let glow=c.createRadialGradient(w*.66,h*.42,0,w*.66,h*.42,h*.42);glow.addColorStop(0,'#dce4df70');glow.addColorStop(.38,'#a5b7d344');glow.addColorStop(1,'#7891b000');c.fillStyle=glow;c.fillRect(0,0,w,h);
+  // Distant cloud bands and tiny stars, softly integrated into the blue-hour sky.
+  for(let i=0;i<160;i++){const y=h*(.07+rand()*.36),x=rand()*w,l=w*(.025+rand()*.27);line(x,y,x+l,y,'rgba(200,223,237,'+(rand()*.035)+')',.6+rand()*1.8)}
+  for(let i=0;i<28;i++){const x=rand()*w,y=rand()*h*.24,r=.4+rand()*.55;c.fillStyle='rgba(232,244,255,'+(rand()*.48)+')';c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+  function mountain(profile,color,snow){
+    const pts=profile.map(([x,y])=>[x*w,y*h]),rough=[];
+    for(let i=0;i<pts.length-1;i++){const [a,b]=pts[i],[x,y]=pts[i+1];rough.push([a,b]);for(let k=1;k<6;k++){const t=k/6;rough.push([a+(x-a)*t,b+(y-b)*t+(rand()-.5)*h*.012])}}
+    rough.push(pts.at(-1));poly([...rough,[w,horizon+5],[0,horizon+5]],color);
+    for(let i=0;i<rough.length-1;i++){
+      const [x,y]=rough[i],[x2,y2]=rough[i+1],depth=h*(.008+rand()*.043);
+      poly([[x,y],[x2,y2],[x2+w*.012,y2+depth],[x+w*.014,y+depth*.7]],snow);
+    }
+  }
+  mountain([[0,.42],[.09,.37],[.17,.4],[.28,.24],[.34,.3],[.40,.26],[.46,.38],[.55,.34],[.63,.39],[.75,.23],[.82,.34],[.89,.29],[1,.4]],'#53728a','#c0d2dd7c');
+  mountain([[0,.34],[.09,.31],[.15,.36],[.23,.29],[.32,.43],[.41,.45],[.55,.43],[.65,.46],[.77,.40],[.86,.25],[.93,.31],[1,.26]],'#29475f','#9cb5c995');
+  c.fillStyle=grad(0,horizon-h*.025,0,horizon+h*.025,[[0,'#a7bfd100'],[.55,'#b8cbd45f'],[1,'#b8cbd400']]);c.fillRect(0,horizon-h*.025,w,h*.05);
+  c.fillStyle=grad(0,horizon,0,h,[[0,'#8aabbd38'],[.25,'#385c75aa'],[1,'#0c233c']]);c.fillRect(0,horizon,w,h-horizon);
+  for(let i=0;i<420;i++){
+    const y=horizon+rand()*(h-horizon),depth=(y-horizon)/(h-horizon),x=rand()*w,len=w*(.012+depth*.12)*rand();
+    line(x,y,x+len,y,'rgba(170,208,224,'+(.025+rand()*.18*(1-depth*.6))+')',.35+depth*.7);
+  }
+  // Perspective pier: layered timbers, visible plank edges, paired posts and a quiet lamp.
+  const center=t=>w*(.52-.045*t),half=t=>w*(.038+.295*Math.pow(t,1.13)),py=t=>h*(.515+.50*t);
+  const point=(t,side)=>[center(t)+side*half(t),py(t)];
+  poly([point(0,-1),point(0,1),point(1,1),point(1,-1)],'#102131');
+  const planks=31;
+  for(let i=0;i<planks;i++){
+    const a=Math.pow(i/planks,1.45),b=Math.pow((i+1)/planks,1.45),tint=55+Math.floor(rand()*29);
+    const left=point(a,-1),right=point(a,1),left2=point(b,-1),right2=point(b,1);
+    poly([left,right,right2,left2],`rgb(${tint+12},${tint+12},${tint+10})`);
+    line(...left2,...right2,'rgba(9,23,37,.72)',.55+1.15*b);
+    if(i%3===0)line(left[0]+half(a)*.15,left[1]+1,right[0]-half(a)*.36,right[1]+1,'#b0bec32b',.7);
+  }
+  for(const side of [-1,1]){
+    line(...point(0,side),...point(1,side),'#abc3d164',1.8);
+    for(const t of [.025,.14,.33,.58,.88]){
+      const [x,y]=point(t,side),height=h*(.036+.13*t),thick=1.7+6*t;
+      line(x,y+6*t,x,y-height,'#14293a',thick+1);line(x-1,y,x-1,y-height,'#9bb9c67a',Math.max(.7,thick*.25));
+      line(x-thick*.65,y-height,x+thick*.65,y-height,'#d4dfdf73',Math.max(.6,thick*.5));
+    }
+  }
+  // A single lantern is a warm counterpoint to the cool fjord.
+  const [lx,ly]=point(.04,1);const top=ly-h*.108;
+  line(lx,ly,lx,top,'#142b3f',2.7);line(lx,top,lx-5,top,'#283d4d',2);
+  const lamp=c.createRadialGradient(lx-5,top+2,0,lx-5,top+2,h*.047);lamp.addColorStop(0,'#fff6cbdc');lamp.addColorStop(.16,'#ffe3a68a');lamp.addColorStop(1,'#ffe3a600');c.fillStyle=lamp;c.fillRect(lx-h*.06,top-h*.06,h*.12,h*.12);c.fillStyle='#fff2cc';c.fillRect(lx-7,top-1,4,5);
+  // Subtle vignette, fading the art into the existing atmosphere.
+  const shade=c.createRadialGradient(w*.52,h*.49,h*.24,w*.52,h*.49,h*.68);shade.addColorStop(0,'#081b2e00');shade.addColorStop(1,'#061323a6');c.fillStyle=shade;c.fillRect(0,0,w,h);
+}
+function holidayCountdown(now,theme){
+  const offset=8*3600000,local=new Date(now+offset),year=local.getUTCFullYear(),month=local.getUTCMonth(),day=local.getUTCDate();
+  const christmas=Date.UTC(year,11,25)-offset,nextYear=Date.UTC(year+1,0,1)-offset;
+  const isNewDay=month===0&&day===1,isChristmas=month===11&&day===25;
+  if(isNewDay)return {event:'newyear',greeting:true,target:Date.UTC(year,0,1)-offset,year,seconds:0};
+  const event=theme==='newyear'||now>=christmas?'newyear':'christmas';
+  const target=event==='newyear'?nextYear:christmas;
+  const seconds=Math.max(0,Math.ceil((target-now)/1000));
+  return {event,target,year:event==='newyear'?year+1:year,seconds,greeting:false,christmasDay:isChristmas};
+}
+function countdownParts(seconds){return [Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0'))}
+function updateCountdown(){
+  const root=document.getElementById('holidayCountdown');if(!root)return;
+  const state=holidayCountdown(Date.now(),selectedTheme);
+  const title=state.greeting?tr('Happy New Year!','新年快乐！'):state.christmasDay?tr('Merry Christmas · New Year countdown','圣诞快乐 · 新年倒计时'):state.event==='christmas'?tr('Christmas countdown','圣诞倒计时'):tr('New Year countdown','新年倒计时');
+  const label=root.querySelector('[data-countdown-title]');if(label.textContent!==title)label.textContent=title;
+  root.querySelector('[data-countdown-digits]').hidden=state.greeting;
+  const parts=countdownParts(state.seconds);
+  [...root.querySelectorAll('[data-countdown-value]')].forEach((el,i)=>{if(el.textContent!==parts[i])el.textContent=parts[i]});
+  const date=state.greeting?tr('A little warmth for the year ahead.','愿新的一年，温暖常伴。'):(state.event==='christmas'?tr('Dec 25','12月25日'):tr('Jan 1','1月1日'))+` ${state.year} · 00:00 UTC+8`;
+  const note=root.querySelector('[data-countdown-date]');if(note.textContent!==date)note.textContent=date;
+}
+function showHeroArt(){
+  cancelAnimationFrame(raf);
+  if(!homeActive()||document.hidden)return;
+  const festive=selectedTheme==='christmas'||selectedTheme==='newyear';
+  if(festive){startTree();if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)cancelAnimationFrame(raf)}
+  else drawJetty();
+}
+function setTheme(name,persist=true){
+  if(!Object.hasOwn(ART_THEMES,name))name='blue';
+  selectedTheme=name;document.body.classList.remove('christmas','newyear','spring','default-theme');document.body.classList.add(name==='blue'?'default-theme':name);
+  const festive=name==='christmas'||name==='newyear',tree=document.getElementById('tree'),jetty=document.getElementById('jettyScene');
+  tree.hidden=!festive;jetty.hidden=festive;
+  const label=document.getElementById('sceneLabel'),caption=document.getElementById('sceneCaption');
+  label.textContent=festive?(name==='newyear'?tr('NEW YEAR · LIGHTS','新年 · 微光'):tr('CHRISTMAS · LIGHTS','圣诞 · 灯光')):tr('BLUE HOUR · JETTY','蓝调时刻 · 栈桥');
+  caption.textContent=festive?tr('A LITTLE LIGHT IN THE WINTER NIGHT','冬夜里的微光'):tr('A QUIET PLACE TO PAUSE','一个安静的停留之地');
+  const button=document.getElementById('theme');button.textContent=tr('THEME · ','主题 · ')+tr(...ART_THEMES[name])+' ▾';
+  document.querySelectorAll('[data-theme-choice]').forEach(b=>{const n=b.dataset.themeChoice;b.textContent=tr(...ART_THEMES[n]);b.setAttribute('aria-pressed',String(n===name))});
+  if(persist)try{localStorage.setItem('jc-theme-v15',name)}catch(_){}
+  updateCountdown();showHeroArt();
+}
+const themeButton=document.getElementById('theme'),themeMenu=document.getElementById('themeMenu');
+function closeThemeMenu(){themeMenu.hidden=true;themeButton.setAttribute('aria-expanded','false')}
+themeButton.addEventListener('click',()=>{themeMenu.hidden=!themeMenu.hidden;themeButton.setAttribute('aria-expanded',String(!themeMenu.hidden));if(!themeMenu.hidden)themeMenu.querySelector('[aria-pressed="true"]')?.focus()});
+themeMenu.addEventListener('click',e=>{const b=e.target.closest('[data-theme-choice]');if(b){setTheme(b.dataset.themeChoice);closeThemeMenu();themeButton.focus()}});
+document.addEventListener('click',e=>{if(!themeMenu.hidden&&!themeMenu.contains(e.target)&&!themeButton.contains(e.target))closeThemeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!themeMenu.hidden){closeThemeMenu();themeButton.focus()}});
+window.addEventListener('resize',showHeroArt);
+document.addEventListener('visibilitychange',()=>{updateCountdown();showHeroArt()});
+setTheme(selectedTheme,false);
+setInterval(updateCountdown,250);
 
 route();
 refreshCurrentUser();

@@ -3,6 +3,69 @@
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
 
+## V15.1.7.5 — 2026-12-15 · Blue Hour & festive themes / 蓝调冰岛与节日主题
+
+### Changes / 本次更新
+
+- The default Blue Hour theme features a self-contained illustrated Nordic jetty in place of the seasonal tree. The original particle Christmas tree remains in selectable Christmas and New Year themes. Spring remains available.
+  - 默认蓝调冰岛主题在原季节树位置呈现独立绘制的北欧栈桥；圣诞暖夜和新年微光保留原粒子圣诞树，可自由切换，春日主题继续保留。
+- A seconds-resolution Christmas / New Year countdown uses UTC+8 midnight. Theme selection is saved locally, and all four themes remain available through the theme menu.
+  - 首页加入圣诞与新年秒级倒计时，采用 UTC+8 零点；主题选择保存在本机，四款主题均可通过主题菜单切换。
+
+### Next & verification / 下一步与验收
+
+- Verify the comment_id column migration, real reactions, seven-day ranking, navigation, search, countdown and theme switching. Next: public themed and personal collections.
+  - 验收 comment_id 字段迁移、真实互动、七日热度、分类导航、搜索、倒计时与主题切换；下一步：公开主题合集与个人收藏。
+
+## V15.1.7.4 — 2026-12-15 · Real stories on Home / 首页真实动态
+
+### Changes / 本次更新
+
+- In Bloom and Just Shared replace the three static placeholder cards with up to three real published stories, including images, author links and interactions.
+  - 正在绽放与最新分享以至多三篇真实已发布故事取代三个静态卡片，保留配图、作者主页及互动。
+
+## V15.1.7.3 — 2026-12-15 · Discover search and sorting / 发现搜索与排序
+
+### Changes / 本次更新
+
+- Search story titles, text and public author names; sort newest, In Bloom or oldest and load more results.
+  - 可搜索故事标题、正文与公开作者名；支持最新、正在绽放、最早排序及加载更多。
+
+## V15.1.7.2 — 2026-12-15 · Live topic discovery / 真实分类探索
+
+### Changes / 本次更新
+
+- Discover displays published stories matching the selected topic.
+  - 发现页面显示符合选定主题的真实已发布故事。
+
+## V15.1.7.1 — 2026-12-15 · Purposeful homepage shortcuts / 首页快捷分类
+
+### Changes / 本次更新
+
+- Photography, Travel, Campus and Everyday open their corresponding Discover topic directly.
+  - 摄影、旅行、校园与日常入口直接打开对应发现分类。
+
+## V15.1.6.7 — 2026-12-15 · In Bloom / 正在绽放
+
+### Changes / 本次更新
+
+- Rank published stories by reactions from distinct non-author accounts in the previous seven days: one point per story Clover, two per distinct commenter; comment Clovers do not inflate story score.
+  - 按最近七天不同非作者账户的真实互动对已发布故事热度排序：一枚故事四叶草一分，一位有效留言者两分；评论四叶草不重复增加故事热度。
+
+## V15.1.6.6 — 2026-12-15 · Comment sorting and cleanup / 留言排序与清理
+
+### Changes / 本次更新
+
+- Comments can be sorted by most lit, newest or oldest; deleting a comment attempts to clean up its individual reactions while preserving replies.
+  - 留言支持最多点亮、最新、最早排序；删除留言时尝试清理相关四叶草并保留回复。
+
+## V15.1.6.5 — 2026-12-15 · Comment Clovers / 留言四叶草
+
+### Changes / 本次更新
+
+- Light or unlight comments using a compact signature Clover. Store comment_id separately in the existing likes table, preserving story reactions and authenticated server-side writes.
+  - 使用轻量专属四叶草点亮或取消点亮留言；在既有 likes 表中通过 comment_id 区分留言点赞，保留故事点赞与服务端认证写入。
+
 ## V15.1.6.4 — 2026-12-15 · Community interaction management / 社区互动管理
 
 ### Changes / 本次更新
