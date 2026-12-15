@@ -1,41 +1,200 @@
-# JETTY & CLOVER — Changelog
+# JETTY & CLOVER — Changelog / 更新日志
 
-All notable website changes are recorded here and mirrored on the website’s **Changelog** page.
+> Every element has a purpose. Every interaction has a meaning.
+> 每一个元素都有存在的意义，每一次交互都有实际的价值。
 
-## [V9] — 2026-12-14 · Publishing Identity Fix
-### Fixed
-- Included the signed-in user's Appwrite ID as the required `author_id` field when creating a story, resolving the missing required attribute error.
-### Next
-- Retest publishing, then continue with profile display and image uploads.
+## V15.1.2.2 — 2026-12-15 · Profile Integration & Precise Time / 个人资料接入与时间精度
 
-## [V8] — 2026-12-14 · Refinement & Transparency
-### Added
-- Added a bilingual Changelog page to the website and a matching repository-level changelog.
-### Improved
-- Restored the earlier airy spiral particle Christmas tree design selected by the site owner; the denser filled triangular tree is not used.
-- Softened the horizon and sea-line details to preserve the calm Blue Hour atmosphere.
-- Refined footer spacing and responsive wrapping.
-### Fixed
-- Prevented footer copyright text from becoming cramped at narrower widths.
-### Next
-- Continue visual polish, then plan community accounts and user publishing.
+### V15 direction / V15 方向
 
-## [V7] — 2026-12-14 · Homepage Visual Refinement
-### Improved
+- Every element has a purpose. Every interaction has a meaning.
+  - 每一个元素都有存在的意义，每一次交互都有实际的价值。
+
+### Added / 新增
+
+- Signed-in members automatically initialize or recover a single profile linked to their account ID; no duplicate rows are created by repeated initialization.
+  - 登录后自动建立或恢复与账户 ID 对应的唯一个人资料；重复初始化不会新增资料行。
+- Display name and biography are read and saved in the profiles table. New stories use the saved profile name.
+  - 显示名称和简介统一由 profiles 表读写；新投稿使用已保存的资料名称。
+- Story timestamps now show seconds and the viewer’s local time zone.
+  - 故事时间精确到秒，并显示浏览者本地时区。
+
+### Fixed & improved / 修复与优化
+
+- Fixed direct loading of account routes and added loading, failure and retry states for profile synchronization.
+  - 修复直接打开账户相关页面时的初始化顺序，并增加资料同步的加载、失败、重试状态。
+- Removed email-derived fallback names for profile creation and publishing; added a public-profile notice. Older stories without stored names use a consistent community label.
+  - 去除初始化和投稿时使用邮箱前缀补昵称的逻辑，并标明资料公开范围；无历史署名的旧故事统一显示社区成员。
+- Hardened the profile initializer and retained the original homepage and particle tree.
+  - 强化资料初始化服务，完整保留原首页与粒子圣诞树。
+
+### Next & verification / 下一步与验证
+
+- Appwrite deployment, table permissions and a two-account live test are required before acceptance.
+  - 正式验收前仍需部署 Appwrite Function、检查表权限并使用两账户实际测试。
+- Next: V15.1.3 — consistent author identity and public member profiles. Optional province/city IP attribution is planned separately; no IP data is collected in this release.
+  - 下一步：V15.1.3 统一作者身份与公开成员资料页。可选省市 IP 属地另行推进；本版本不采集 IP 数据。
+
+## V15.1.2.1 — 2026-12-15 · Profile Backend Foundation / 个人资料后端基础
+
+### Milestone / 阶段成果
+
+- Prepared the profiles table and deployed the authenticated initializer Function; the deployment status was confirmed active.
+  - 建立 profiles 表并部署需要登录的初始化 Function；已确认部署状态为 Active。
+- The initial deployment had not yet been end-to-end verified by the website.
+  - 首次部署尚未通过网站端到端验收。
+
+## V14 — 2026-12-14 · Consistent Author Names / 作者名称跨用户一致显示
+
+### Fixed / 修复
+
+- New stories now save the author's Appwrite account name in author_name alongside author_id.
+  - 新故事在保存 author_id 的同时，也会将作者的 Appwrite 账户名称保存到 author_name。
+- Story cards and detail pages now prefer the saved author_name for every visitor, so different signed-in users see the same author name.
+  - 故事卡片和详情页对所有访客优先显示已保存的 author_name，不同登录用户看到的作者名称保持一致。
+- The V13 author_id identity and per-row permissions remain unchanged.
+  - 保留 V13 的 author_id 身份标识和逐行权限设置。
+
+### Database requirement / 数据库要求
+
+- Add an optional String column named author_name to the Posts table before deploying this version. Existing rows without author_name continue to show a fallback label; new stories will store the author's name.
+  - 部署本版本前，请在 Posts 表新增一个非必填 String 字段 author_name。没有该字段值的旧记录会继续显示默认名称；新故事会保存作者名称。
+
+## V13 — 2026-12-14 · Publishing Compatibility & Community Polish / 投稿兼容性修复与社区体验完善
+
+### Fixed / 修复
+
+- Removed author_name from the create-row payload because that attribute is not present in the current Posts table schema.
+  - 由于当前 Posts 表中不存在 author_name 字段，已从新建记录的数据中移除该字段，修复投稿失败。
+- Kept author_id as the required author identity field and retained row-level read, update, and delete permissions.
+  - 保留必填作者身份字段 author_id，并继续为故事设置行级读取、修改和删除权限。
+- The current user's account name is used when displaying their own stories; older records remain compatible.
+  - 展示自己的故事时使用当前账户名称，旧记录仍保持兼容。
+
+### Compatibility / 兼容性
+
+- No new Posts columns are required for publishing. Profile photos and story cover uploads are not enabled until a Storage bucket and matching image fields are configured.
+  - 投稿不需要新增 Posts 字段。头像和故事封面上传需要先配置 Storage Bucket 及对应图片字段，因此本版本不会显示无法使用的上传入口。
+
+## V12 — 2026-12-14 · My Stories Library / 我的故事管理
+
+### Added / 新增
+
+- Members can view the stories associated with their account in a dedicated My Stories page.
+  - 新增“我的故事”页面，成员可以集中查看自己账户发布的故事。
+- Authors can edit a story's title, category, and content.
+  - 作者可以编辑故事标题、分类和正文。
+- Authors can delete their own stories, with a confirmation step.
+  - 作者可以删除自己发布的故事，删除前会再次确认。
+
+### Note / 说明
+
+- Editing and deletion depend on the Posts table's row-level permissions. If Appwrite rejects an action, review the table and row permissions. Avatar and cover uploads are not enabled yet; they require a confirmed Storage bucket ID and access rules.
+  - 编辑和删除功能取决于 Posts 数据表的行级权限。如果 Appwrite 拒绝操作，请检查数据表及记录权限。头像和封面上传暂未启用，需要先确认 Storage Bucket ID 与访问规则。
+
+## V11 — 2026-12-14 · Member Profiles / 成员个人资料
+
+### Added / 新增
+
+- Added a dedicated Profile page for signed-in members.
+  - 新增独立的个人资料页面，登录成员可以查看和编辑资料。
+- Members can update their display name and a short biography.
+  - 成员可以修改显示名称并填写简短的个人简介。
+- New stories save the author's display name so it can appear on story cards and detail pages.
+  - 新发布的故事会保存作者显示名称，并展示在故事卡片和详情页中。
+
+### Compatibility / 兼容性说明
+
+- Publishing uses the existing required author_id field. It does not require an author_name column; the signed-in account name is shown for your own stories, with a community label for other authors unless a display name is already stored.
+  - 投稿只使用现有必填字段 author_id，不再要求新增 author_name 列。自己的故事会显示当前账户名称；其他作者在未保存显示名称时使用社区成员作为默认名称。
+
+### Next / 下一步
+
+- Cover-image upload is deferred until the Appwrite Storage bucket ID and its access permissions are confirmed.
+  - 封面图片上传暂缓，待确认 Appwrite Storage 的 Bucket ID 与访问权限后再接入。
+
+## V10 — 2026-12-14 · Story Detail Pages / 故事详情页
+
+### Added / 新增
+
+- Stories now open in a dedicated detail view with a clear return path to the Stories feed.
+  - 点击故事卡片即可进入独立详情页，并可随时返回故事列表。
+- Detail pages display the published title, category, author context, publication date, and full story text.
+  - 详情页展示已发布故事的标题、分类、作者说明、发布时间与完整正文。
+- Only published posts are accessible through the public detail route.
+  - 详情页仅允许访问已发布的故事。
+
+### Note / 说明
+
+- The current publishing form does not collect author display names or cover images, so the detail view uses a community author label and omits a cover image until those fields are added.
+  - 当前投稿表单尚未收集作者昵称或封面图片，因此详情页暂以“社区成员”作为作者说明，并在后续增加相应字段后再展示封面。
+
+## V9 — 2026-12-14 · Publishing Identity Fix / 投稿身份字段修复
+
+### Fixed / 修复
+
+- Included the signed-in user's Appwrite ID as the required author_id field when creating a story, resolving the missing required attribute error.
+  - 创建故事时写入当前登录用户的 Appwrite ID（author_id），修复缺少必填字段导致的投稿失败。
+
+### Next / 后续计划
+
+- Retest publishing and then continue with profile display and image uploads.
+  - 重新测试投稿，随后继续完善个人资料展示与图片上传。
+
+## V8 — 2026-12-14 · Refinement & Transparency / 细节优化与透明记录
+
+### Improved / 体验优化
+
+- Retained the original airy spiral particle Christmas tree, as preferred by the community owner.
+  - 保留原先更轻盈的螺旋粒子圣诞树效果。
+- Softened the horizon and sea-line details to keep the hero area calm.
+  - 弱化海平线与海面线条，让首屏更沉静。
+- Refined footer spacing and responsive text wrapping.
+  - 调整页脚间距与响应式文字换行。
+
+### Added / 新增
+
+- A bilingual Changelog page on the website, synchronized with the repository CHANGELOG.md.
+  - 新增中英双语网站更新日志页面，并与仓库 CHANGELOG.md 同步。
+
+### Next / 后续计划
+
+- Continue polishing the experience, then prepare the community publishing and account system.
+  - 继续完善体验，随后规划社区投稿与账户系统。
+
+## V7 — 2026-12-14 · Homepage Visual Refinement / 首页视觉优化
+
+### Improved / 体验优化
+
 - Refined the hero composition and particle-tree density.
+  - 优化首屏构图与粒子树效果。
 - Introduced consistent line icons for the four discovery categories.
+  - 为四个内容分类统一线性图标风格。
 
-## [V6] — 2026-12-13 · Multi-page Structure
-### Added
-- Created Home, Discover, Stories, Collections, and About views.
+## V6 — 2026-12-13 · Multi-page Structure / 多页面结构
+
+### Added / 新增
+
+- Created separate Home, Discover, Stories, Collections, and About views.
+  - 建立 Home、Discover、Stories、Collections 和 About 独立页面。
 - Added bilingual text and seasonal theme switching.
+  - 加入中英双语与季节主题切换。
 
-## [V5] — 2026-12-13 · Typography & Content Refinement
-### Improved
-- Removed stock-photo placeholders and kept initial story areas text-led.
+## V5 — 2026-12-13 · Typography & Content Refinement / 字体与内容调整
+
+### Improved / 体验优化
+
+- Removed stock-photo placeholders and kept the initial story areas text-led.
+  - 移除图库示例照片，初期内容区域以文字为主。
 - Replaced decorative script styling with a cleaner brand wordmark treatment.
+  - 去除装饰性花体，采用更简洁的品牌字体呈现。
 
-## [V1–V4] — 2026-12 · Brand Identity & First Homepage
-### Milestones
+## V1–V4 — 2026-12 · Brand Identity & First Homepage / 品牌识别与首版首页
+
+### Milestones / 阶段成果
+
 - Established the JETTY & CLOVER name, clover-inspired mark, and Icelandic Blue Hour visual direction.
+  - 确定 JETTY & CLOVER 名称、四叶草灵感标识与冰岛蓝调视觉方向。
 - Built and published the first static homepage on GitHub Pages.
+  - 完成首版静态首页，并通过 GitHub Pages 发布。
+

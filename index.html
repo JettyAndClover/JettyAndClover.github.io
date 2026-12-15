@@ -135,7 +135,27 @@ body.spring .hero{background:linear-gradient(180deg,#314c67,#69889a 50%,#24435b)
 
 <section class="page view" id="changelogView"><div class="page-inner"><div class="eyebrow" data-en="A RECORD OF SMALL STEPS" data-zh="记录每一次小小的进步">A RECORD OF SMALL STEPS</div><h1 data-en="Changelog" data-zh="更新日志">Changelog</h1><p class="page-lead" data-en="A transparent record of how JETTY & CLOVER grows — one thoughtful update at a time." data-zh="记录 JETTY & CLOVER 如何一点点成长——每一次更新，都值得被留下。">A transparent record of how JETTY & CLOVER grows — one thoughtful update at a time.</p>
 <div class="changelog-list">
-<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V14</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.2.2</span><time datetime="2026-12-15">2026.12.15</time><span class="status">LATEST</span></div>
+<h2 data-en="Profile Integration &amp; Precise Time" data-zh="个人资料接入与时间精度">Profile Integration &amp; Precise Time</h2>
+<div class="log-group"><h3 data-en="V15 direction" data-zh="V15 方向">V15 direction</h3><ul>
+<li data-en="Every element has a purpose. Every interaction has a meaning." data-zh="每一个元素都有存在的意义，每一次交互都有实际的价值。">Every element has a purpose. Every interaction has a meaning.</li></ul></div>
+<div class="log-group"><h3 data-en="Added" data-zh="新增">Added</h3><ul>
+<li data-en="Signed-in members automatically initialize or recover a single profile linked to their account ID; no duplicate rows are created by repeated initialization." data-zh="登录后自动建立或恢复与账户 ID 对应的唯一个人资料；重复初始化不会新增资料行。">Signed-in members automatically initialize or recover a single profile linked to their account ID; no duplicate rows are created by repeated initialization.</li>
+<li data-en="Display name and biography are read and saved in the profiles table. New stories use the saved profile name." data-zh="显示名称和简介统一由 profiles 表读写；新投稿使用已保存的资料名称。">Display name and biography are read and saved in the profiles table. New stories use the saved profile name.</li>
+<li data-en="Story timestamps now show seconds and the viewer’s local time zone." data-zh="故事时间精确到秒，并显示浏览者本地时区。">Story timestamps now show seconds and the viewer’s local time zone.</li></ul></div>
+<div class="log-group"><h3 data-en="Fixed &amp; improved" data-zh="修复与优化">Fixed &amp; improved</h3><ul>
+<li data-en="Fixed direct loading of account routes and added loading, failure and retry states for profile synchronization." data-zh="修复直接打开账户相关页面时的初始化顺序，并增加资料同步的加载、失败、重试状态。">Fixed direct loading of account routes and added loading, failure and retry states for profile synchronization.</li>
+<li data-en="Removed email-derived fallback names for profile creation and publishing; added a public-profile notice. Older stories without stored names use a consistent community label." data-zh="去除初始化和投稿时使用邮箱前缀补昵称的逻辑，并标明资料公开范围；无历史署名的旧故事统一显示社区成员。">Removed email-derived fallback names for profile creation and publishing; added a public-profile notice. Older stories without stored names use a consistent community label.</li>
+<li data-en="Hardened the profile initializer and retained the original homepage and particle tree." data-zh="强化资料初始化服务，完整保留原首页与粒子圣诞树。">Hardened the profile initializer and retained the original homepage and particle tree.</li></ul></div>
+<div class="log-group"><h3 data-en="Next &amp; verification" data-zh="下一步与验证">Next &amp; verification</h3><ul>
+<li data-en="Appwrite deployment, table permissions and a two-account live test are required before acceptance." data-zh="正式验收前仍需部署 Appwrite Function、检查表权限并使用两账户实际测试。">Appwrite deployment, table permissions and a two-account live test are required before acceptance.</li>
+<li data-en="Next: V15.1.3 — consistent author identity and public member profiles. Optional province/city IP attribution is planned separately; no IP data is collected in this release." data-zh="下一步：V15.1.3 统一作者身份与公开成员资料页。可选省市 IP 属地另行推进；本版本不采集 IP 数据。">Next: V15.1.3 — consistent author identity and public member profiles. Optional province/city IP attribution is planned separately; no IP data is collected in this release.</li></ul></div>
+</article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.2.1</span><time datetime="2026-12-15">2026.12.15</time></div>
+<h2 data-en="Profile Backend Foundation" data-zh="个人资料后端基础">Profile Backend Foundation</h2>
+<div class="log-group"><h3 data-en="Milestone" data-zh="阶段成果">Milestone</h3><ul><li data-en="Prepared the profiles table and deployed the authenticated initializer Function; the deployment status was confirmed active." data-zh="建立 profiles 表并部署需要登录的初始化 Function；已确认部署状态为 Active。">Prepared the profiles table and deployed the authenticated initializer Function; the deployment status was confirmed active.</li><li data-en="The initial deployment had not yet been end-to-end verified by the website." data-zh="首次部署尚未通过网站端到端验收。">The initial deployment had not yet been end-to-end verified by the website.</li></ul></div></article>
+
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V14</span><time datetime="2026-12-14">2026.12.14</time></div>
 <h2 data-en="Consistent Author Names" data-zh="作者名称跨用户一致显示">Consistent Author Names</h2>
 <div class="log-group"><h3 data-en="Fixed" data-zh="修复">Fixed</h3><ul>
 <li data-en="New stories now save the author's Appwrite account name in author_name alongside author_id." data-zh="新故事在保存 author_id 的同时，也会将作者的 Appwrite 账户名称保存到 author_name。">New stories now save the author's Appwrite account name in author_name alongside author_id.</li>
@@ -143,7 +163,7 @@ body.spring .hero{background:linear-gradient(180deg,#314c67,#69889a 50%,#24435b)
 <li data-en="The V13 author_id identity and per-row permissions remain unchanged." data-zh="保留 V13 的 author_id 身份标识和逐行权限设置。">The V13 author_id identity and per-row permissions remain unchanged.</li>
 </ul></div>
 <div class="log-group"><h3 data-en="Database requirement" data-zh="数据库要求">Database requirement</h3><p data-en="Add an optional String column named author_name to the Posts table before deploying this version. Existing rows without author_name continue to show a fallback label; new stories will store the author's name." data-zh="部署本版本前，请在 Posts 表新增一个非必填 String 字段 author_name。没有该字段值的旧记录会继续显示默认名称；新故事会保存作者名称。">Add an optional String column named author_name to the Posts table before deploying this version. Existing rows without author_name continue to show a fallback label; new stories will store the author's name.</p></div></article>
-<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V13</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V13</span><time datetime="2026-12-14">2026.12.14</time></div>
 <h2 data-en="Publishing Compatibility & Community Polish" data-zh="投稿兼容性修复与社区体验完善">Publishing Compatibility &amp; Community Polish</h2>
 <div class="log-group"><h3 data-en="Fixed" data-zh="修复">Fixed</h3><ul>
 <li data-en="Removed author_name from the create-row payload because that attribute is not present in the current Posts table schema." data-zh="由于当前 Posts 表中不存在 author_name 字段，已从新建记录的数据中移除该字段，修复投稿失败。">Removed author_name from the create-row payload because that attribute is not present in the current Posts table schema.</li>
@@ -151,7 +171,7 @@ body.spring .hero{background:linear-gradient(180deg,#314c67,#69889a 50%,#24435b)
 <li data-en="The current user's account name is used when displaying their own stories; older records remain compatible." data-zh="展示自己的故事时使用当前账户名称，旧记录仍保持兼容。">The current user's account name is used when displaying their own stories; older records remain compatible.</li>
 </ul></div>
 <div class="log-group"><h3 data-en="Compatibility" data-zh="兼容性">Compatibility</h3><p data-en="No new Posts columns are required for publishing. Profile photos and story cover uploads are not enabled until a Storage bucket and matching image fields are configured." data-zh="投稿不需要新增 Posts 字段。头像和故事封面上传需要先配置 Storage Bucket 及对应图片字段，因此本版本不会显示无法使用的上传入口。">No new Posts columns are required for publishing. Profile photos and story cover uploads are not enabled until a Storage bucket and matching image fields are configured.</p></div></article>
-<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V12</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V12</span><time datetime="2026-12-14">2026.12.14</time></div>
 <h2 data-en="My Stories Library" data-zh="我的故事管理">My Stories Library</h2>
 <div class="log-group"><h3 data-en="Added" data-zh="新增">Added</h3><ul>
 <li data-en="Members can view the stories associated with their account in a dedicated My Stories page." data-zh="新增“我的故事”页面，成员可以集中查看自己账户发布的故事。">Members can view the stories associated with their account in a dedicated My Stories page.</li>
@@ -160,7 +180,7 @@ body.spring .hero{background:linear-gradient(180deg,#314c67,#69889a 50%,#24435b)
 </ul></div>
 <div class="log-group"><h3 data-en="Note" data-zh="说明">Note</h3><p data-en="Editing and deletion depend on the Posts table's row-level permissions. If Appwrite rejects an action, review the table and row permissions. Avatar and cover uploads are not enabled yet; they require a confirmed Storage bucket ID and access rules." data-zh="编辑和删除功能取决于 Posts 数据表的行级权限。如果 Appwrite 拒绝操作，请检查数据表及记录权限。头像和封面上传暂未启用，需要先确认 Storage Bucket ID 与访问规则。">Editing and deletion depend on the Posts table's row-level permissions. If Appwrite rejects an action, review the table and row permissions. Avatar and cover uploads are not enabled yet; they require a confirmed Storage bucket ID and access rules.</p></div>
 </article>
-<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V11</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V11</span><time datetime="2026-12-14">2026.12.14</time></div>
 <h2 data-en="Member Profiles" data-zh="成员个人资料">Member Profiles</h2>
 <div class="log-group"><h3 data-en="Added" data-zh="新增">Added</h3><ul>
 <li data-en="Added a dedicated Profile page for signed-in members." data-zh="新增独立的个人资料页面，登录成员可以查看和编辑资料。">Added a dedicated Profile page for signed-in members.</li>
@@ -170,8 +190,8 @@ body.spring .hero{background:linear-gradient(180deg,#314c67,#69889a 50%,#24435b)
 <div class="log-group"><h3 data-en="Compatibility" data-zh="兼容性说明">Compatibility</h3><p data-en="Publishing uses the existing required author_id field. It does not require an author_name column; the signed-in account name is shown for your own stories, with a community label for other authors unless a display name is already stored." data-zh="投稿只使用现有必填字段 author_id，不再要求新增 author_name 列。自己的故事会显示当前账户名称；其他作者在未保存显示名称时使用社区成员作为默认名称。">Publishing uses the existing required author_id field. It does not require an author_name column; the signed-in account name is shown for your own stories, with a community label for other authors unless a display name is already stored.</p></div>
 <div class="log-group"><h3 data-en="Next" data-zh="下一步">Next</h3><p data-en="Cover-image upload is deferred until the Appwrite Storage bucket ID and its access permissions are confirmed." data-zh="封面图片上传暂缓，待确认 Appwrite Storage 的 Bucket ID 与访问权限后再接入。">Cover-image upload is deferred until the Appwrite Storage bucket ID and its access permissions are confirmed.</p></div>
 </article>
-<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V10</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div><h2 data-en="Story Detail Pages" data-zh="故事详情页">Story Detail Pages</h2><div class="log-group"><h3 data-en="Added" data-zh="新增">Added</h3><ul><li data-en="Stories now open in a dedicated detail view with a clear return path to the Stories feed." data-zh="点击故事卡片即可进入独立详情页，并可随时返回故事列表。">Stories now open in a dedicated detail view with a clear return path to the Stories feed.</li><li data-en="Detail pages display the published title, category, author context, publication date, and full story text." data-zh="详情页展示已发布故事的标题、分类、作者说明、发布时间与完整正文。">Detail pages display the published title, category, author context, publication date, and full story text.</li><li data-en="Only published posts are accessible through the public detail route." data-zh="详情页仅允许访问已发布的故事。">Only published posts are accessible through the public detail route.</li></ul></div><div class="log-group"><h3 data-en="Note" data-zh="说明">Note</h3><p data-en="The current publishing form does not collect author display names or cover images, so the detail view uses a community author label and omits a cover image until those fields are added." data-zh="当前投稿表单尚未收集作者昵称或封面图片，因此详情页暂以“社区成员”作为作者说明，并在后续增加相应字段后再展示封面。">The current publishing form does not collect author display names or cover images, so the detail view uses a community author label and omits a cover image until those fields are added.</p></div></article>
-<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V9</span><time datetime="2026-12-14">2026.12.14</time><span class="status">LATEST</span></div><h2 data-en="Publishing Identity Fix" data-zh="投稿身份字段修复">Publishing Identity Fix</h2><div class="log-group"><h3 data-en="Fixed" data-zh="修复">Fixed</h3><ul><li data-en="Included the signed-in user's Appwrite ID as the required author_id field when creating a story, resolving the missing required attribute error." data-zh="创建故事时写入当前登录用户的 Appwrite ID（author_id），修复缺少必填字段导致的投稿失败。">Included the signed-in user's Appwrite ID as the required author_id field when creating a story, resolving the missing required attribute error.</li></ul></div><div class="log-group"><h3 data-en="Next" data-zh="后续计划">Next</h3><p data-en="Retest publishing and then continue with profile display and image uploads." data-zh="重新测试投稿，随后继续完善个人资料展示与图片上传。">Retest publishing and then continue with profile display and image uploads.</p></div></article><article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V8</span><time datetime="2026-12-14">2026.12.14</time></div><h2 data-en="Refinement & Transparency" data-zh="细节优化与透明记录">Refinement &amp; Transparency</h2><div class="log-group"><h3 data-en="Improved" data-zh="体验优化">Improved</h3><ul><li data-en="Retained the original airy spiral particle Christmas tree, as preferred by the community owner." data-zh="保留原先更轻盈的螺旋粒子圣诞树效果。">Retained the original airy spiral particle Christmas tree, as preferred by the community owner.</li><li data-en="Softened the horizon and sea-line details to keep the hero area calm." data-zh="弱化海平线与海面线条，让首屏更沉静。">Softened the horizon and sea-line details to keep the hero area calm.</li><li data-en="Refined footer spacing and responsive text wrapping." data-zh="调整页脚间距与响应式文字换行。">Refined footer spacing and responsive text wrapping.</li></ul></div><div class="log-group"><h3 data-en="Added" data-zh="新增">Added</h3><ul><li data-en="A bilingual Changelog page on the website, synchronized with the repository CHANGELOG.md." data-zh="新增中英双语网站更新日志页面，并与仓库 CHANGELOG.md 同步。">A bilingual Changelog page on the website, synchronized with the repository CHANGELOG.md.</li></ul></div><div class="log-group"><h3 data-en="Next" data-zh="后续计划">Next</h3><p data-en="Continue polishing the experience, then prepare the community publishing and account system." data-zh="继续完善体验，随后规划社区投稿与账户系统。">Continue polishing the experience, then prepare the community publishing and account system.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V10</span><time datetime="2026-12-14">2026.12.14</time></div><h2 data-en="Story Detail Pages" data-zh="故事详情页">Story Detail Pages</h2><div class="log-group"><h3 data-en="Added" data-zh="新增">Added</h3><ul><li data-en="Stories now open in a dedicated detail view with a clear return path to the Stories feed." data-zh="点击故事卡片即可进入独立详情页，并可随时返回故事列表。">Stories now open in a dedicated detail view with a clear return path to the Stories feed.</li><li data-en="Detail pages display the published title, category, author context, publication date, and full story text." data-zh="详情页展示已发布故事的标题、分类、作者说明、发布时间与完整正文。">Detail pages display the published title, category, author context, publication date, and full story text.</li><li data-en="Only published posts are accessible through the public detail route." data-zh="详情页仅允许访问已发布的故事。">Only published posts are accessible through the public detail route.</li></ul></div><div class="log-group"><h3 data-en="Note" data-zh="说明">Note</h3><p data-en="The current publishing form does not collect author display names or cover images, so the detail view uses a community author label and omits a cover image until those fields are added." data-zh="当前投稿表单尚未收集作者昵称或封面图片，因此详情页暂以“社区成员”作为作者说明，并在后续增加相应字段后再展示封面。">The current publishing form does not collect author display names or cover images, so the detail view uses a community author label and omits a cover image until those fields are added.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V9</span><time datetime="2026-12-14">2026.12.14</time></div><h2 data-en="Publishing Identity Fix" data-zh="投稿身份字段修复">Publishing Identity Fix</h2><div class="log-group"><h3 data-en="Fixed" data-zh="修复">Fixed</h3><ul><li data-en="Included the signed-in user's Appwrite ID as the required author_id field when creating a story, resolving the missing required attribute error." data-zh="创建故事时写入当前登录用户的 Appwrite ID（author_id），修复缺少必填字段导致的投稿失败。">Included the signed-in user's Appwrite ID as the required author_id field when creating a story, resolving the missing required attribute error.</li></ul></div><div class="log-group"><h3 data-en="Next" data-zh="后续计划">Next</h3><p data-en="Retest publishing and then continue with profile display and image uploads." data-zh="重新测试投稿，随后继续完善个人资料展示与图片上传。">Retest publishing and then continue with profile display and image uploads.</p></div></article><article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V8</span><time datetime="2026-12-14">2026.12.14</time></div><h2 data-en="Refinement & Transparency" data-zh="细节优化与透明记录">Refinement &amp; Transparency</h2><div class="log-group"><h3 data-en="Improved" data-zh="体验优化">Improved</h3><ul><li data-en="Retained the original airy spiral particle Christmas tree, as preferred by the community owner." data-zh="保留原先更轻盈的螺旋粒子圣诞树效果。">Retained the original airy spiral particle Christmas tree, as preferred by the community owner.</li><li data-en="Softened the horizon and sea-line details to keep the hero area calm." data-zh="弱化海平线与海面线条，让首屏更沉静。">Softened the horizon and sea-line details to keep the hero area calm.</li><li data-en="Refined footer spacing and responsive text wrapping." data-zh="调整页脚间距与响应式文字换行。">Refined footer spacing and responsive text wrapping.</li></ul></div><div class="log-group"><h3 data-en="Added" data-zh="新增">Added</h3><ul><li data-en="A bilingual Changelog page on the website, synchronized with the repository CHANGELOG.md." data-zh="新增中英双语网站更新日志页面，并与仓库 CHANGELOG.md 同步。">A bilingual Changelog page on the website, synchronized with the repository CHANGELOG.md.</li></ul></div><div class="log-group"><h3 data-en="Next" data-zh="后续计划">Next</h3><p data-en="Continue polishing the experience, then prepare the community publishing and account system." data-zh="继续完善体验，随后规划社区投稿与账户系统。">Continue polishing the experience, then prepare the community publishing and account system.</p></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V7</span><time datetime="2026-12-14">2026.12.14</time></div><h2 data-en="Homepage Visual Refinement" data-zh="首页视觉优化">Homepage Visual Refinement</h2><div class="log-group"><h3 data-en="Improved" data-zh="体验优化">Improved</h3><ul><li data-en="Refined the hero composition and particle-tree density." data-zh="优化首屏构图与粒子树效果。">Refined the hero composition and particle-tree density.</li><li data-en="Introduced consistent line icons for the four discovery categories." data-zh="为四个内容分类统一线性图标风格。">Introduced consistent line icons for the four discovery categories.</li></ul></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V6</span><time datetime="2026-12-13">2026.12.13</time></div><h2 data-en="Multi-page Structure" data-zh="多页面结构">Multi-page Structure</h2><div class="log-group"><h3 data-en="Added" data-zh="新增">Added</h3><ul><li data-en="Created separate Home, Discover, Stories, Collections, and About views." data-zh="建立 Home、Discover、Stories、Collections 和 About 独立页面。">Created separate Home, Discover, Stories, Collections, and About views.</li><li data-en="Added bilingual text and seasonal theme switching." data-zh="加入中英双语与季节主题切换。">Added bilingual text and seasonal theme switching.</li></ul></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V5</span><time datetime="2026-12-13">2026.12.13</time></div><h2 data-en="Typography & Content Refinement" data-zh="字体与内容调整">Typography &amp; Content Refinement</h2><div class="log-group"><h3 data-en="Improved" data-zh="体验优化">Improved</h3><ul><li data-en="Removed stock-photo placeholders and kept the initial story areas text-led." data-zh="移除图库示例照片，初期内容区域以文字为主。">Removed stock-photo placeholders and kept the initial story areas text-led.</li><li data-en="Replaced decorative script styling with a cleaner brand wordmark treatment." data-zh="去除装饰性花体，采用更简洁的品牌字体呈现。">Replaced decorative script styling with a cleaner brand wordmark treatment.</li></ul></div></article>
@@ -200,7 +220,7 @@ body.spring .hero{background:linear-gradient(180deg,#314c67,#69889a 50%,#24435b)
 <script src="https://sdk.appwrite.io/web/30.1.0/sdk.min.js"></script>
 <script>
 // Appwrite connection for Jetty & Clover.
-const { Client, Account, TablesDB, Storage, ID, Permission, Role } = Appwrite;
+const { Client, Account, TablesDB, Storage, Functions, ID, Permission, Role } = Appwrite;
 const client = new Client()
   .setEndpoint('https://sgp.cloud.appwrite.io/v1')
   .setProject('6b1f581d0001a45b4d71');
@@ -208,7 +228,8 @@ const client = new Client()
 const account = new Account(client);
 const tablesDB = new TablesDB(client);
 const storage = new Storage(client);
-window.JC_APPWRITE = { client, account, tablesDB, storage };
+const functions = new Functions(client);
+window.JC_APPWRITE = { client, account, tablesDB, storage, functions };
 
 console.log('Clover & Jetty: Appwrite connected.');
 
@@ -224,7 +245,7 @@ function formatStoryDate(value) {
   if (Number.isNaN(date.getTime())) return '';
   return new Intl.DateTimeFormat(
     document.documentElement.lang === 'zh-CN' ? 'zh-CN' : 'en',
-    { year: 'numeric', month: 'short', day: 'numeric' }
+    { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZoneName: 'short' }
   ).format(date);
 }
 
@@ -274,7 +295,7 @@ async function loadPosts() {
           <div class="story-content">${escapeHTML(post.content || '')}</div>
         </div>
         <div class="story-meta">
-          <span class="story-author">${escapeHTML((post.author_name || (currentUser && post.author_id===currentUser.$id ? (currentUser.name||'Community member') : (isChinese()?'社区成员':'COMMUNITY MEMBER'))))}</span>
+          <span class="story-author">${escapeHTML((post.author_name || (isChinese()?'社区成员':'Community member')))}</span>
           <time>${escapeHTML(formatStoryDate(post.published_at || post.$createdAt))}</time>
         </div>
       </a>`).join('');
@@ -316,7 +337,7 @@ async function loadStoryDetail(storyId){
         <div class="story-detail-category">${storyCategoryLabel(post.category)}</div>
         <h1 class="story-detail-title">${escapeHTML(post.title||'Untitled story')}</h1>
         <div class="story-detail-meta">
-          <span>${isChinese()?'作者：':'By '}${escapeHTML((post.author_name || (currentUser && post.author_id===currentUser.$id ? (currentUser.name||'Community member') : (isChinese()?'社区成员':'the community'))))}</span>
+          <span>${isChinese()?'作者：':'By '}${escapeHTML((post.author_name || (isChinese()?'社区成员':'Community member')))}</span>
           <time>${escapeHTML(formatStoryDate(post.published_at||post.$createdAt))}</time>
         </div>
         <div class="story-detail-content">${escapeHTML(post.content||'')}</div>
@@ -333,7 +354,7 @@ function fit(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRati
 function frame(){if(!W||!H)return;ctx.clearRect(0,0,W,H);time+=.012;ambient.forEach(s=>{let a=.12+.42*(.5+.5*Math.sin(time+s.p));ctx.fillStyle=`rgba(232,241,248,${a})`;ctx.shadowBlur=4;ctx.shadowColor='#d9eafa';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});particles.forEach(p=>{let a=p.a*(.42+.58*(.5+.5*Math.sin(time*1.6+p.p)));ctx.fillStyle=p.warm?`rgba(255,224,183,${a})`:`rgba(225,239,249,${a})`;ctx.shadowBlur=p.r>1?7:3;ctx.shadowColor=p.warm?'#ffe0b7':'#c9e3f7';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});ctx.save();ctx.translate(W*.5,H*.075);ctx.fillStyle='#fff8e8';ctx.shadowColor='#fff0c8';ctx.shadowBlur=18;ctx.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4-Math.PI/2,r=i%2===0?5:1.8;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore();ctx.shadowBlur=0;raf=requestAnimationFrame(frame)}
 function startTree(){cancelAnimationFrame(raf);fit();frame()}window.addEventListener('resize',startTree);startTree();
 const views={home:'homeView',discover:'discoverView',stories:'storiesView',story:'storyDetailView',profile:'profileView','my-stories':'myStoriesView',collections:'collectionsView',about:'aboutView',changelog:'changelogView'};function route(){
-  const raw=decodeURIComponent(location.hash.slice(1)||'home');
+  let raw; try{raw=decodeURIComponent(location.hash.slice(1)||'home');}catch(_){location.hash='#home';return;}
   const isStory=raw.startsWith('story/');
   const key=isStory?'story':raw;
   const storyId=isStory?raw.slice(6):'';
@@ -351,7 +372,7 @@ const views={home:'homeView',discover:'discoverView',stories:'storiesView',story
   if(key==='my-stories')loadMyStories();
   if(isStory)loadStoryDetail(storyId);
   window.scrollTo(0,0);
-}window.addEventListener('hashchange',route);route();
+}window.addEventListener('hashchange',route);
 let lang='en';document.getElementById('lang').onclick=()=>{lang=lang==='en'?'zh':'en';document.documentElement.lang=lang==='en'?'en':'zh-CN';document.getElementById('lang').textContent=lang==='en'?'中文':'EN';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);renderAuthState();updateAuthModal();if(location.hash==='#stories')loadPosts();if(location.hash==='#profile')renderProfile();if(location.hash==='#my-stories')loadMyStories();else if(location.hash.startsWith('#story/'))route()};
 let theme=0;const themes=['CHRISTMAS','BLUE HOUR','SPRING'];document.getElementById('theme').onclick=()=>{theme=(theme+1)%themes.length;document.body.classList.remove('christmas','spring','default-theme');if(theme===0)document.body.classList.add('christmas');if(theme===2)document.body.classList.add('spring');document.getElementById('theme').textContent='THEME · '+themes[theme]+' ↻'};
 document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
@@ -360,7 +381,80 @@ document.getElementById('menu').onclick=()=>document.getElementById('nav').class
 // ===== Authentication and publishing =====
 const DATABASE_ID = '6b1f58ff0014435d7f91';
 const POSTS_TABLE_ID = '6b1f5fbd000de23de96f';
+const PROFILES_TABLE_ID = 'profiles';
+const PROFILE_FUNCTION_ID = '6b20a5c7002d0b898fc0';
 let currentUser = null;
+let currentProfile = null;
+let authLoading = true;
+let authBusy = false;
+let profileState = 'idle'; // idle, loading, ready, error
+let profileErrorCode = 0;
+let sessionVersion = 0;
+let profileSaving = false;
+let publishBusy = false;
+const sessionIs = (version, id) => sessionVersion === version && currentUser?.$id === id;
+function normalizeProfile(row, uid) {
+  if (!row || row.$id !== uid || typeof row.username !== 'string' || !row.username.trim())
+    throw new Error('Invalid profile response');
+  return {$id:row.$id, username:row.username, bio:row.bio||'', avatar_file_id:row.avatar_file_id||null};
+}
+function resetSession(user) {
+  sessionVersion++;
+  currentUser = user;
+  currentProfile = null;
+  profileState = user ? 'loading' : 'idle';
+  profileErrorCode = 0;
+  profileSaving = false;
+  publishBusy = false;
+  window.JC_MY_POSTS = [];
+  document.getElementById('myStoryEditor').innerHTML='';
+}
+function updateSessionViews() {
+  renderAuthState();
+  renderProfile();
+  if(location.hash==='#my-stories')loadMyStories();
+  else {
+    // Remove any old member-only cards even when the view is hidden.
+    document.getElementById('myStoriesArea').innerHTML='';
+  }
+}
+function profileStatusText(){
+  const zh=isChinese();
+  if(profileState==='loading')return zh?'正在同步个人资料……':'Preparing your profile…';
+  if(profileErrorCode===409)return zh?'资料权限需要管理员检查，暂时无法编辑。':'Profile permissions require administrative review.';
+  return zh?'个人资料暂时无法同步。你仍然处于登录状态，可重试。':'Your profile could not be loaded. You are still signed in; please retry.';
+}
+async function initializeProfile(){
+  if(!currentUser || currentProfile || profileState==='loading' && profileRequestVersion===sessionVersion)return;
+  const uid=currentUser.$id, version=sessionVersion;
+  profileRequestVersion=version;
+  profileState='loading'; profileErrorCode=0;
+  renderAuthState(); renderProfile();
+  try {
+    const execution=await functions.createExecution({
+      functionId:PROFILE_FUNCTION_ID, body:'{}', async:false,
+      method:'POST', headers:{'content-type':'application/json'}
+    });
+    let body;
+    try{body=JSON.parse(execution.responseBody||'{}');}catch(_){body={};}
+    const status=Number(execution.responseStatusCode);
+    if(execution.status!=='completed' || ![200,201].includes(status) || body.ok!==true){
+      const err=new Error('Profile execution failed');err.code=status;throw err;
+    }
+    if(!sessionIs(version,uid))return;
+    currentProfile=normalizeProfile(body.profile,uid);
+    profileState='ready';
+  }catch(err){
+    if(!sessionIs(version,uid))return;
+    profileState='error'; profileErrorCode=Number(err?.code)||0;
+    console.warn('Profile initialization failed',profileErrorCode||'unknown');
+  }finally{
+    if(sessionIs(version,uid)){
+      profileRequestVersion=-1; renderAuthState(); renderProfile();
+    }
+  }
+}
+let profileRequestVersion = -1;
 let authMode = 'login';
 const accountBtn = document.getElementById('accountBtn');
 const authModal = document.getElementById('authModal');
@@ -388,7 +482,10 @@ function updateAuthModal(){
 }
 function renderAuthState(){
   const zh=isChinese();
-  if(currentUser){
+  accountBtn.disabled=authLoading||authBusy;
+  if(authLoading){
+    accountBtn.textContent=zh?'正在连接':'CONNECTING';accountBtn.title='';
+  }else if(currentUser){
     accountBtn.textContent=zh?'退出登录':'SIGN OUT';
     accountBtn.title=currentUser.email||'';
   }else{
@@ -400,9 +497,25 @@ function renderAuthState(){
 function renderPublishArea(){
   const area=document.getElementById('publishArea'); if(!area)return;
   const zh=isChinese();
+  const uid=currentUser?.$id||'';
+  const draft=area.dataset.userId===uid ? {
+    category:document.getElementById('postCategory')?.value,
+    title:document.getElementById('postTitle')?.value,
+    content:document.getElementById('postContent')?.value
+  } : {};
+  area.dataset.userId=uid;
+  if(authLoading){
+    area.innerHTML=`<div class="signin-prompt"><p>${zh?'正在检查登录状态……':'Checking your session…'}</p></div>`;
+    return;
+  }
   if(!currentUser){
     area.innerHTML=`<div class="signin-prompt"><p>${zh?'想分享一个故事？登录或创建账户后即可投稿。':'Have a moment to share? Sign in or create an account to publish a story.'}</p><button class="publish-submit" id="openSignIn" type="button">${zh?'登录 / 注册':'SIGN IN / JOIN'}</button></div>`;
     document.getElementById('openSignIn').onclick=()=>openAuth('login');
+    return;
+  }
+  if(!currentProfile || profileState!=='ready'){
+    area.innerHTML=`<div class="signin-prompt" role="status"><p>${escapeHTML(profileStatusText())}</p>${profileState==='error'?`<button class="publish-submit" id="retryPublishProfile" type="button">${zh?'重试资料同步':'RETRY PROFILE SYNC'}</button>`:''}</div>`;
+    const retry=document.getElementById('retryPublishProfile');if(retry)retry.onclick=initializeProfile;
     return;
   }
   area.innerHTML=`<section class="publish-panel"><h2>${zh?'写下一个小小的瞬间':'Share a little moment'}</h2><p>${zh?'你的故事会在审核状态配置允许后展示给社区成员。':'Your story will be shared with the community once submitted.'}</p>
@@ -412,6 +525,10 @@ function renderPublishArea(){
     <textarea id="postContent" class="wide" maxlength="12000" required placeholder="${zh?'写下你想分享的内容……':'Write a little about the moment you want to share...'}"></textarea>
     <div class="publish-actions wide"><button class="publish-submit" id="publishSubmit" type="submit">${zh?'发布故事':'PUBLISH STORY'}</button><span class="form-note" id="publishMessage" aria-live="polite"></span></div>
   </form></section>`;
+  document.getElementById('postCategory').value=draft.category||'daily';
+  document.getElementById('postTitle').value=draft.title||'';
+  document.getElementById('postContent').value=draft.content||'';
+  document.getElementById('publishSubmit').disabled=publishBusy;
   document.getElementById('publishForm').addEventListener('submit',publishStory);
 }
 
@@ -419,13 +536,27 @@ function renderProfile(){
   const area=document.getElementById('profileArea');
   if(!area)return;
   const zh=isChinese();
+  const uid=currentUser?.$id||'';
+  const draft=area.dataset.userId===uid ? {
+    name:document.getElementById('profileName')?.value,
+    bio:document.getElementById('profileBio')?.value
+  } : {};
+  area.dataset.userId=uid;
+  if(authLoading){
+    area.innerHTML=`<div class="profile-signin" role="status">${zh?'正在检查登录状态……':'Checking your session…'}</div>`;return;
+  }
   if(!currentUser){
     area.innerHTML=`<div class="profile-signin">${zh?'请先登录，之后即可编辑个人资料。':'Please sign in to view and edit your profile.'}<br><button class="publish-submit" id="profileSignIn" type="button" style="margin-top:18px">${zh?'登录 / 注册':'SIGN IN / JOIN'}</button></div>`;
     document.getElementById('profileSignIn').onclick=()=>openAuth('login');
     return;
   }
-  const bio=currentUser.prefs?.bio||'';
-  const displayName=currentUser.name||'';
+  if(!currentProfile || profileState!=='ready'){
+    area.innerHTML=`<div class="profile-signin" role="status">${escapeHTML(profileStatusText())}${profileState==='error'?`<br><button class="publish-submit" id="retryProfile" type="button" style="margin-top:18px">${zh?'重试':'RETRY'}</button>`:''}</div>`;
+    const retry=document.getElementById('retryProfile');if(retry)retry.onclick=initializeProfile;
+    return;
+  }
+  const bio=draft.bio??currentProfile.bio;
+  const displayName=draft.name??currentProfile.username;
   const initial=(displayName.trim()[0]||'J').toUpperCase();
   area.innerHTML=`
     <section class="profile-card">
@@ -438,6 +569,7 @@ function renderProfile(){
         <label>${zh?'个人简介':'ABOUT YOU'}
           <textarea id="profileBio" maxlength="500" placeholder="${zh?'用几句话介绍自己……':'A few words about yourself…'}">${escapeHTML(bio)}</textarea>
         </label>
+        <div class="profile-note">${zh?'显示名称和简介是公开资料。以下邮箱仅在你的账户页面显示。':'Your display name and bio are public. The email below is only shown on your account page.'}</div>
         <div class="profile-note">${zh?'邮箱地址':'EMAIL'}：${escapeHTML(currentUser.email||'')}</div>
         <div class="publish-actions">
           <button class="publish-submit" id="profileSave" type="submit">${zh?'保存资料':'SAVE PROFILE'}</button>
@@ -445,53 +577,59 @@ function renderProfile(){
         </div>
       </form>
     </section>`;
+  document.getElementById('profileSave').disabled=profileSaving;
   document.getElementById('profileForm').addEventListener('submit',saveProfile);
 }
 
 async function saveProfile(event){
   event.preventDefault();
-  const button=document.getElementById('profileSave');
-  const note=document.getElementById('profileMessage');
+  if(!currentUser||!currentProfile||profileSaving)return;
+  const version=sessionVersion, uid=currentUser.$id;
   const name=document.getElementById('profileName').value.trim();
   const bio=document.getElementById('profileBio').value.trim();
-  if(!name){
-    note.textContent=isChinese()?'显示名称不能为空。':'Display name cannot be empty.';
-    note.className='profile-note error';
-    return;
-  }
-  button.disabled=true;
-  note.textContent=isChinese()?'正在保存……':'Saving…';
-  note.className='profile-note';
+  const show=(message,kind='')=>{
+    const note=document.getElementById('profileMessage');if(note){note.textContent=message;note.className='profile-note'+(kind?' '+kind:'');}
+  };
+  if(!name||name.length>80||bio.length>500){show(isChinese()?'请检查名称与简介长度。':'Check display name and bio length.','error');return;}
+  profileSaving=true;
+  document.getElementById('profileSave').disabled=true;
+  show(isChinese()?'正在保存……':'Saving…');
   try{
-    await account.updateName({name});
-    await account.updatePrefs({prefs:{...(currentUser.prefs||{}),bio}});
-    currentUser=await account.get();
+    const row=await tablesDB.updateRow({databaseId:DATABASE_ID,tableId:PROFILES_TABLE_ID,rowId:uid,data:{username:name,bio}});
+    if(!sessionIs(version,uid))return;
+    currentProfile=normalizeProfile(row,uid);
+    // Do not overwrite edits the user made while the request was in flight.
     renderProfile();
-    const refreshedNote=document.getElementById('profileMessage');
-    if(refreshedNote){
-      refreshedNote.textContent=isChinese()?'资料已保存。':'Profile saved.';
-      refreshedNote.className='profile-note success';
-    }
-    renderAuthState();
+    show(isChinese()?'资料已保存。':'Profile saved.','success');
   }catch(error){
-    console.error('Profile update failed:',error);
-    note.textContent=(isChinese()?'保存失败：':'Could not save: ')+(error?.message||'Unknown error');
-    note.className='profile-note error';
+    if(!sessionIs(version,uid))return;
+    console.warn('Profile update failed',error?.code||'unknown');
+    show(isChinese()?'保存失败，请重试。':'Could not save. Please retry.','error');
   }finally{
-    const currentButton=document.getElementById('profileSave');
-    if(currentButton)currentButton.disabled=false;
+    if(sessionIs(version,uid)){
+      profileSaving=false;
+      const button=document.getElementById('profileSave');if(button)button.disabled=false;
+    }
   }
 }
 
 async function refreshCurrentUser(){
-  try{ currentUser=await account.get(); }
-  catch(_){ currentUser=null; }
-  renderAuthState();
+  authLoading=true;renderAuthState();renderProfile();
+  let user=null;
+  try{ user=await account.get(); }catch(_){}
+  resetSession(user);
+  authLoading=false;updateSessionViews();
+  if(user)await initializeProfile();
 }
 accountBtn.addEventListener('click',async()=>{
+  if(authBusy||authLoading)return;
   if(currentUser){
-    try{ await account.deleteSession({sessionId:'current'}); currentUser=null; renderAuthState(); if(location.hash==='#stories')loadPosts(); }
-    catch(error){ console.error('Sign out failed:',error); alert(isChinese()?'退出登录失败，请稍后重试。':'Could not sign out. Please try again.'); }
+    authBusy=true;accountBtn.disabled=true;
+    try{
+      await account.deleteSession({sessionId:'current'});
+      resetSession(null);updateSessionViews();
+    }catch(error){console.warn('Sign out failed',error?.code||'unknown');alert(isChinese()?'退出登录失败，请稍后重试。':'Could not sign out. Please try again.');}
+    finally{authBusy=false;renderAuthState();}
   }else openAuth('login');
 });
 document.getElementById('authClose').addEventListener('click',closeAuth);
@@ -500,6 +638,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!authModal.hidden)c
 document.getElementById('authSwitch').addEventListener('click',()=>{authMode=authMode==='login'?'signup':'login';updateAuthModal()});
 authForm.addEventListener('submit',async e=>{
   e.preventDefault();
+  if(authBusy||authLoading)return;
+  authBusy=true;accountBtn.disabled=true;
   const submit=document.getElementById('authSubmit'); submit.disabled=true;
   setMessage(authMessage,isChinese()?'正在处理……':'Please wait…');
   const email=document.getElementById('authEmail').value.trim();
@@ -507,17 +647,18 @@ authForm.addEventListener('submit',async e=>{
   try{
     if(authMode==='signup'){
       const name=document.getElementById('authName').value.trim();
-      await account.create({userId:ID.unique(),email,password,name:name||email.split('@')[0]});
+      if(!name){setMessage(authMessage,isChinese()?'请输入显示名称。':'Enter a display name.','error');return;}
+      await account.create({userId:ID.unique(),email,password,name});
     }
     await account.createEmailPasswordSession({email,password});
-    currentUser=await account.get(); closeAuth(); renderAuthState();
-    if(location.hash==='#stories')loadPosts();
+    resetSession(await account.get()); closeAuth(); updateSessionViews();
+    void initializeProfile();
   }catch(error){
     console.error('Authentication failed:',error);
     let msg=error?.message||'Authentication failed';
     if(error?.code===409)msg=isChinese()?'该邮箱已注册，请直接登录。':'This email is already registered. Please sign in.';
     setMessage(authMessage,(isChinese()?'操作失败：':'Could not continue: ')+msg,'error');
-  }finally{submit.disabled=false;}
+  }finally{submit.disabled=false;authBusy=false;renderAuthState();}
 });
 
 async function loadMyStories(){
@@ -525,17 +666,20 @@ async function loadMyStories(){
   const editor=document.getElementById('myStoryEditor');
   if(!area)return;
   const zh=isChinese();
+  if(authLoading){area.innerHTML=`<div class="story-detail-state">${zh?'正在检查登录状态……':'Checking your session…'}</div>`;return;}
   if(!currentUser){
     area.innerHTML=`<div class="profile-signin">${zh?'登录后即可查看和管理自己发布的故事。':'Sign in to view and manage the stories you have published.'}<br><button class="publish-submit" id="myStoriesSignIn" type="button" style="margin-top:18px">${zh?'登录 / 注册':'SIGN IN / JOIN'}</button></div>`;
     document.getElementById('myStoriesSignIn').onclick=()=>openAuth('login');
     if(editor)editor.innerHTML='';
     return;
   }
+  const version=sessionVersion,uid=currentUser.$id;
   area.innerHTML=`<div class="story-detail-state">${zh?'正在加载你的故事……':'Loading your stories…'}</div>`;
   if(editor)editor.innerHTML='';
   try{
     const result=await tablesDB.listRows({databaseId:DATABASE_ID,tableId:POSTS_TABLE_ID,queries:[]});
-    const posts=(result.rows||[]).filter(post=>post.author_id===currentUser.$id)
+    if(!sessionIs(version,uid))return;
+    const posts=(result.rows||[]).filter(post=>post.author_id===uid)
       .sort((a,b)=>new Date(b.published_at||b.$createdAt||0)-new Date(a.published_at||a.$createdAt||0));
     window.JC_MY_POSTS=posts;
     if(!posts.length){
@@ -557,6 +701,7 @@ async function loadMyStories(){
     area.querySelectorAll('[data-edit-story]').forEach(button=>button.addEventListener('click',()=>showStoryEditor(button.dataset.editStory)));
     area.querySelectorAll('[data-delete-story]').forEach(button=>button.addEventListener('click',()=>deleteMyStory(button.dataset.deleteStory,button)));
   }catch(error){
+    if(!sessionIs(version,uid))return;
     console.error('Could not load member stories:',error);
     area.innerHTML=`<div class="story-detail-state">${zh?'暂时无法加载你的故事，请稍后重试。':'Your stories could not be loaded. Please try again later.'}<br><small>${escapeHTML(error?.message||'')}</small></div>`;
   }
@@ -623,29 +768,33 @@ async function deleteMyStory(storyId,button){
 async function publishStory(e){
   e.preventDefault();
   if(!currentUser){openAuth('login');return;}
+  if(!currentProfile||profileState!=='ready'||publishBusy)return;
+  const version=sessionVersion,uid=currentUser.$id,authorName=currentProfile.username;
   const submit=document.getElementById('publishSubmit'), note=document.getElementById('publishMessage');
   const title=document.getElementById('postTitle').value.trim();
   const content=document.getElementById('postContent').value.trim();
   const category=document.getElementById('postCategory').value;
   if(!title||!content){setMessage(note,isChinese()?'请填写标题和正文。':'Please enter both a title and story.','error');return;}
-  submit.disabled=true; setMessage(note,isChinese()?'正在发布……':'Publishing…');
+  publishBusy=true;submit.disabled=true; setMessage(note,isChinese()?'正在发布……':'Publishing…');
   try{
     await tablesDB.createRow({
       databaseId:DATABASE_ID,
       tableId:POSTS_TABLE_ID,
       rowId:ID.unique(),
-      data:{author_id:currentUser.$id,author_name:(currentUser.name||currentUser.email?.split('@')[0]||'Community member'),category,title,content,status:'published',published_at:new Date().toISOString()},
-      permissions:[Permission.read(Role.any()),Permission.update(Role.user(currentUser.$id)),Permission.delete(Role.user(currentUser.$id))]
+      data:{author_id:uid,author_name:authorName,category,title,content,status:'published',published_at:new Date().toISOString()},
+      permissions:[Permission.read(Role.any()),Permission.update(Role.user(uid)),Permission.delete(Role.user(uid))]
     });
-    document.getElementById('publishForm').reset();
-    setMessage(note,isChinese()?'发布成功，故事已加入社区。':'Published — your story is now part of the community.','success');
+    if(!sessionIs(version,uid))return;
+    const form=document.getElementById('publishForm');if(form&&document.getElementById('postTitle').value.trim()===title&&document.getElementById('postContent').value.trim()===content&&document.getElementById('postCategory').value===category)form.reset();
+    const activeNote=document.getElementById('publishMessage');if(activeNote)setMessage(activeNote,isChinese()?'发布成功，故事已加入社区。':'Published — your story is now part of the community.','success');
     await loadPosts();
   }catch(error){
     console.error('Publishing failed:',error);
     const detail=error?.message||'Unknown error';
-    setMessage(note,(isChinese()?'发布失败：':'Could not publish: ')+detail,'error');
-  }finally{submit.disabled=false;}
+    if(sessionIs(version,uid)){const activeNote=document.getElementById('publishMessage');if(activeNote)setMessage(activeNote,(isChinese()?'发布失败：':'Could not publish: ')+detail,'error');}
+  }finally{if(sessionIs(version,uid)){publishBusy=false;const activeSubmit=document.getElementById('publishSubmit');if(activeSubmit)activeSubmit.disabled=false;}}
 }
+route();
 refreshCurrentUser();
 
 </script></body></html>
