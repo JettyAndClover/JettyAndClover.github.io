@@ -3,6 +3,15 @@
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
 
+## V15.1.7.6 — 2026-12-15 · Open horizons / 开阔画境
+
+### Improvements / 优化
+
+- Remove the illustrated jetty from Blue Hour and Spring. Both themes now use an open mountain-and-water background with a centered brand composition and generous space.
+  - 移除蓝调冰岛与春日主题中的栈桥插画，采用开阔的山水背景、居中品牌布局与充足留白。
+- Retain the original Christmas and New Year particle trees, countdown, community interactions and Discover. No backend or database change is required from V15.1.7.5.
+  - 保留圣诞和新年原版粒子树、倒计时、社区互动与发现功能。由 V15.1.7.5 升级无需后端或数据库变更。
+
 ## V15.1.7.5 — 2026-12-15 · Blue Hour & festive themes / 蓝调冰岛与节日主题
 
 ### Changes / 本次更新
