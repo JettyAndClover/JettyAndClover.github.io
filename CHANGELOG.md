@@ -3,6 +3,45 @@
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
 
+## V15.1.4.2 — 2026-12-15 · Unified media storage / 统一媒体存储
+
+### Improved / 优化
+
+- Reuse the existing post_images Storage bucket for avatars, so no additional bucket is required on the Free plan.
+  - 头像复用现有 post_images 存储桶，适配免费版单 Bucket 限制。
+
+### Safety / 文件安全
+
+- Avatar IDs use the av_ namespace. Automatic avatar cleanup skips unrelated file IDs; per-file permissions still control access.
+  - 头像 ID 使用 av_ 前缀；自动清理跳过其他文件 ID，访问仍由文件级权限控制。
+
+### Verification / 验收
+
+- Configure the existing bucket and confirm avatar upload, replacement and cross-account viewing. Next: story photos using the same bucket.
+  - 配置现有 Bucket 后验收头像上传、更换与跨账户查看。下一步：复用同一 Bucket 接入故事配图。
+
+## V15.1.4.1 — 2026-12-15 · Public avatars / 公开头像
+
+### Added / 新增
+
+- Preview, publish, replace or remove a public avatar from Profile.
+  - 在个人资料页预览、上传、更换或移除公开头像。
+
+### Improved / 优化
+
+- Images are center cropped locally to 512 × 512 JPEG. Public profiles and story bylines share the same photo.
+  - 本地居中裁剪为 512 × 512 JPEG。公开主页与故事署名共同使用当前头像。
+
+### Fallbacks / 异常处理
+
+- Missing images fall back to initials. Failed old-file removal shows a warning.
+  - 图片不可用时显示昵称首字；无法删除旧文件时提示用户。
+
+### Next / 下一步
+
+- Verify uploads and two-account access on mobile and desktop, then refine cropping.
+  - 在手机和桌面端实测上传与双账户权限，再优化裁剪。
+
 ## V15.1.3.4 — 2026-12-15 · Owner controls & readability / 本人操作与可读性
 
 ### Changes / 本次更新
