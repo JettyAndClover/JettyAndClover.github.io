@@ -3,6 +3,43 @@
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
 
+## V15.1.6.4 — 2026-12-15 · Community interaction management / 社区互动管理
+
+### Changes / 本次更新
+
+- Authors can edit or remove their own comments. Story deletion also attempts to clean up associated Clovers and comments.
+  - 评论作者可编辑或删除自己的留言；删除故事时尝试清理对应四叶草与留言。
+- All interaction mutations go through the existing authenticated Function; no additional bucket or Function is required.
+  - 互动写操作经现有 Function 验证身份执行，无需新增 Bucket 或 Function。
+
+### Next & verification / 下一步与验收
+
+- Verify persistence, duplicate prevention, two-account permissions and story-deletion cleanup. Next: make more homepage modules functional.
+  - 验收数据持久化、防重复点亮、双账号权限及删除故事后的清理。下一步：继续实现首页模块功能。
+
+## V15.1.6.3 — 2026-12-15 · Conversation & identity / 留言与身份
+
+### Changes / 本次更新
+
+- Comments show public profile names, avatars, author links and timestamps to the second; replies reference the original comment.
+  - 留言显示公开名称、头像、作者主页链接和精确到秒的时间；回复引用原留言。
+
+## V15.1.6.2 — 2026-12-15 · Real conversations / 真实留言
+
+### Changes / 本次更新
+
+- Published stories have a comment section with a persistent comment count, sign-in prompt, reply composer and retry states.
+  - 已发布故事拥有真实留言区、持久化评论数量、登录引导、回复及重试状态。
+
+## V15.1.6.1 — 2026-12-15 · Light a Clover / 点亮四叶草
+
+### Changes / 本次更新
+
+- A signature four-leaf Clover replaces the generic Like: an emerald fill, warm gold glow and a brief bloom after a confirmed reaction; tap again to unlight.
+  - 以专属四叶草代替普通点赞：翡翠绿叶片、淡金微光，并在数据库确认后短暂绽放；再次点击可取消点亮。
+- Clover counts and your reaction state persist on story cards, member pages and story details.
+  - 故事卡片、成员主页与故事详情显示真实四叶草数量及当前账户点亮状态。
+
 ## V15.1.5.4 — 2026-12-15 · Story media management / 故事图片管理
 
 ### Changes / 本次更新

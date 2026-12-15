@@ -165,6 +165,41 @@ a.story-author{display:inline-flex;align-items:center;gap:8px;max-width:100%;ver
 .viewer-tools button:disabled{opacity:.35;cursor:default}
 #photoViewer [data-view-close]{position:absolute;top:16px;right:16px;z-index:1}
 @media(max-width:540px){.photo-draft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-draft-controls{gap:2px}.detail-photos{gap:6px}}
+/* Clover: the J&C signature reaction */
+.engagement-bar{position:relative;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:9px 13px;margin-top:15px;padding-top:12px;border-top:1px solid #19395615;cursor:auto}
+.clover-button,.comment-link{font:inherit;font-size:11px;line-height:1.2;display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid #a2afa855;border-radius:24px;background:transparent;color:#516559;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .22s,border-color .22s,color .22s}
+.clover-button:hover,.clover-button:focus-visible{background:#dcebe35c;border-color:#648e78}
+.clover-button.is-lit{color:#1d6549;background:#e1f0e5;border-color:#8db79a;box-shadow:0 0 13px #dfbd7933}
+.clover-button:disabled{cursor:wait;opacity:.63}
+.clover-button:focus-visible,.comment-link:focus-visible,.comment-text-button:focus-visible{outline:2px solid #457d60;outline-offset:3px}
+.engage-count{font-variant-numeric:tabular-nums;font-weight:600;min-width:1ch;text-align:center}
+.clover-icon{width:19px;height:19px;display:inline-block;position:relative;flex:none;transform:rotate(-13deg);color:#769183}
+.clover-icon i{position:absolute;width:8px;height:8px;border:1px solid currentColor;background:transparent;transition:background .25s,box-shadow .25s,border-color .25s;box-sizing:border-box}
+.clover-icon i:nth-child(1){left:1px;top:1px;border-radius:65% 65% 14% 65%}
+.clover-icon i:nth-child(2){left:10px;top:1px;border-radius:65% 65% 65% 14%}
+.clover-icon i:nth-child(3){left:1px;top:10px;border-radius:65% 14% 65% 65%}
+.clover-icon i:nth-child(4){left:10px;top:10px;border-radius:14% 65% 65% 65%}
+.clover-icon b{position:absolute;left:9px;top:16px;width:1px;height:6px;border-radius:2px;background:currentColor;transform:rotate(22deg);transform-origin:top}
+.is-lit .clover-icon{color:#32845a}
+.is-lit .clover-icon i{background:linear-gradient(145deg,#6ab985,#23794f);border-color:#398a5b;box-shadow:0 0 5px #e4c47a8f}
+.clover-spark{position:absolute;left:9px;top:9px;width:1px;height:1px;border-radius:50%;pointer-events:none;opacity:0;color:#c5a058}
+.clover-bloom .clover-icon{animation:clover-bloom .65s cubic-bezier(.18,.8,.3,1.23) both}
+.clover-bloom .clover-spark{animation:clover-sparks .75s ease-out both}
+@keyframes clover-bloom{0%{transform:rotate(-13deg) scale(.85)}40%{transform:rotate(-26deg) scale(1.33);filter:drop-shadow(0 0 5px #d9b965)}100%{transform:rotate(-13deg) scale(1)}}
+@keyframes clover-sparks{0%{opacity:0;box-shadow:0 0 currentColor}25%{opacity:1;box-shadow:0 -10px 0 1px currentColor,10px 0 0 1px currentColor,0 10px 0 1px currentColor,-10px 0 0 1px currentColor}100%{opacity:0;box-shadow:0 -25px 0 1px currentColor,25px 0 0 1px currentColor,0 25px 0 1px currentColor,-25px 0 0 1px currentColor}}
+.comment-link{border-color:#a5b0bf55;color:#596778}.comment-link:hover{background:#e7edf2}
+.comment-icon{width:13px;height:11px;border:1px solid currentColor;border-radius:4px;position:relative;flex:none}
+.comment-icon:after{content:"";position:absolute;bottom:-4px;left:2px;width:4px;height:5px;border-left:1px solid currentColor;transform:skewY(-40deg)}
+.engage-notice{flex-basis:100%;margin:0;font-size:11px;color:#526d60;line-height:1.5}.engage-notice:empty{display:none}
+.comment-panel{margin-top:24px;padding:clamp(20px,4vw,42px);background:#ffffffbd;border:1px solid #1c3c5918;scroll-margin-top:110px}
+.comment-panel>header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.comment-panel h2{margin:0;font-size:clamp(25px,3vw,34px)}
+.comment-form{margin:0 0 22px}.comment-form label{display:block;font-size:12px;color:#3e5750;margin-bottom:8px}.comment-form textarea{font:inherit;line-height:1.6;font-size:14px;display:block;width:100%;padding:12px;border:1px solid #a9b6bf;border-radius:3px;resize:vertical;background:#fcfbf7;color:#24384b;box-sizing:border-box}
+.comment-compose-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:10px}.comment-char{margin-right:auto;font-size:11px;color:#6f7e89}
+.comment-form .engage-notice{margin-top:10px}
+.comment-text-button{font:inherit;font-size:12px;color:#526d60;background:none;border:0;padding:6px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.comment-text-button.danger{color:#9c514d}
+.comment-row{padding:18px 0;border-top:1px solid #19395618;overflow-wrap:anywhere}.comment-row-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.comment-row-top time{font-size:11px;color:#647481}.comment-content{white-space:pre-wrap;line-height:1.7;color:#24384b;font-size:14px;margin-top:9px}.comment-reply{color:#6f7e89;font-size:11px;margin-top:8px}.comment-row-actions{display:flex;gap:17px;margin-top:8px}.comment-hint{font-size:13px;color:#596d79}
+@media(prefers-reduced-motion:reduce){.clover-bloom .clover-icon,.clover-bloom .clover-spark{animation:none!important}.clover-button,.clover-icon i{transition:none!important}}
+
 </style></head>
 <body>
 <header class="header"><a class="brand" href="#home"><img src="data:image/png;base64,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" alt="Jetty & Clover"><span>JETTY &amp; CLOVER</span></a><nav class="nav" id="nav"><a href="#home" data-en="Home" data-zh="首页">Home</a><a href="#discover" data-en="Discover" data-zh="发现">Discover</a><a href="#stories" data-en="Stories" data-zh="故事">Stories</a><a href="#profile" data-en="Profile" data-zh="个人资料">Profile</a><a href="#my-stories" data-en="My Stories" data-zh="我的故事">My Stories</a><a href="#collections" data-en="Collections" data-zh="专题">Collections</a><a href="#about" data-en="About" data-zh="关于">About</a><a href="#changelog" data-en="Changelog" data-zh="更新日志">Changelog</a></nav><div class="tools"><button class="auth-trigger" id="accountBtn" type="button">SIGN IN</button><button class="tool" id="lang">中文</button><button class="menu" id="menu" aria-label="Open menu">☰</button></div></header>
@@ -203,7 +238,11 @@ a.story-author{display:inline-flex;align-items:center;gap:8px;max-width:100%;ver
 
 <section class="page view" id="changelogView"><div class="page-inner"><div class="eyebrow" data-en="A RECORD OF SMALL STEPS" data-zh="记录每一次小小的进步">A RECORD OF SMALL STEPS</div><h1 data-en="Changelog" data-zh="更新日志">Changelog</h1><p class="page-lead" data-en="A transparent record of how JETTY & CLOVER grows — one thoughtful update at a time." data-zh="记录 JETTY & CLOVER 如何一点点成长——每一次更新，都值得被留下。">A transparent record of how JETTY & CLOVER grows — one thoughtful update at a time.</p>
 <div class="changelog-list">
-<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.5.4</span><time datetime="2026-12-15">2026.12.15</time><span class="status">LATEST</span></div><h2 data-en="Story media management" data-zh="故事图片管理">Story media management</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Authors can edit story photos. Removing photos or deleting a story also attempts to remove their files after the database commit. The existing Function checks ownership and commits story/image rows together." data-zh="作者可编辑故事配图；移除图片或删除故事后尝试清理对应文件。现有 Function 验证归属并事务化保存故事与图片关联。">Authors can edit story photos. Removing photos or deleting a story also attempts to remove their files after the database commit. The existing Function checks ownership and commits story/image rows together.</p></div><div class="log-group"><h3 data-en="Next &amp; verification" data-zh="下一步与验收">Next &amp; verification</h3><p data-en="Verify Function deployment, transactions, photo access and cleanup on two accounts. Next: community interactions." data-zh="验收 Function 部署、数据库事务、双账号图片权限和文件清理；下一步：社区互动。">Verify Function deployment, transactions, photo access and cleanup on two accounts. Next: community interactions.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.4</span><time datetime="2026-12-15">2026.12.15</time><span class="status">LATEST</span></div><h2 data-en="Community interaction management" data-zh="社区互动管理">Community interaction management</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Authors can edit or remove their own comments. Story deletion also attempts to clean up associated Clovers and comments." data-zh="评论作者可编辑或删除自己的留言；删除故事时尝试清理对应四叶草与留言。">Authors can edit or remove their own comments. Story deletion also attempts to clean up associated Clovers and comments.</p><p data-en="All interaction mutations go through the existing authenticated Function; no additional bucket or Function is required." data-zh="互动写操作经现有 Function 验证身份执行，无需新增 Bucket 或 Function。">All interaction mutations go through the existing authenticated Function; no additional bucket or Function is required.</p></div><div class="log-group"><h3 data-en="Next &amp; verification" data-zh="下一步与验收">Next &amp; verification</h3><p data-en="Verify persistence, duplicate prevention, two-account permissions and story-deletion cleanup. Next: make more homepage modules functional." data-zh="验收数据持久化、防重复点亮、双账号权限及删除故事后的清理。下一步：继续实现首页模块功能。">Verify persistence, duplicate prevention, two-account permissions and story-deletion cleanup. Next: make more homepage modules functional.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.3</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Conversation &amp; identity" data-zh="留言与身份">Conversation &amp; identity</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Comments show public profile names, avatars, author links and timestamps to the second; replies reference the original comment." data-zh="留言显示公开名称、头像、作者主页链接和精确到秒的时间；回复引用原留言。">Comments show public profile names, avatars, author links and timestamps to the second; replies reference the original comment.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.2</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Real conversations" data-zh="真实留言">Real conversations</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Published stories have a comment section with a persistent comment count, sign-in prompt, reply composer and retry states." data-zh="已发布故事拥有真实留言区、持久化评论数量、登录引导、回复及重试状态。">Published stories have a comment section with a persistent comment count, sign-in prompt, reply composer and retry states.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.6.1</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Light a Clover" data-zh="点亮四叶草">Light a Clover</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="A signature four-leaf Clover replaces the generic Like: an emerald fill, warm gold glow and a brief bloom after a confirmed reaction; tap again to unlight." data-zh="以专属四叶草代替普通点赞：翡翠绿叶片、淡金微光，并在数据库确认后短暂绽放；再次点击可取消点亮。">A signature four-leaf Clover replaces the generic Like: an emerald fill, warm gold glow and a brief bloom after a confirmed reaction; tap again to unlight.</p><p data-en="Clover counts and your reaction state persist on story cards, member pages and story details." data-zh="故事卡片、成员主页与故事详情显示真实四叶草数量及当前账户点亮状态。">Clover counts and your reaction state persist on story cards, member pages and story details.</p></div></article>
+<article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.5.4</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Story media management" data-zh="故事图片管理">Story media management</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Authors can edit story photos. Removing photos or deleting a story also attempts to remove their files after the database commit. The existing Function checks ownership and commits story/image rows together." data-zh="作者可编辑故事配图；移除图片或删除故事后尝试清理对应文件。现有 Function 验证归属并事务化保存故事与图片关联。">Authors can edit story photos. Removing photos or deleting a story also attempts to remove their files after the database commit. The existing Function checks ownership and commits story/image rows together.</p></div><div class="log-group"><h3 data-en="Next &amp; verification" data-zh="下一步与验收">Next &amp; verification</h3><p data-en="Verify Function deployment, transactions, photo access and cleanup on two accounts. Next: community interactions." data-zh="验收 Function 部署、数据库事务、双账号图片权限和文件清理；下一步：社区互动。">Verify Function deployment, transactions, photo access and cleanup on two accounts. Next: community interactions.</p></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.5.3</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Photo galleries" data-zh="故事图片浏览">Photo galleries</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Ordered photo grids on Stories, member pages and My Stories; large gallery with keyboard navigation in story detail." data-zh="故事列表、成员主页及我的故事展示有序图片网格；详情页支持大图查看与键盘切换。">Ordered photo grids on Stories, member pages and My Stories; large gallery with keyboard navigation in story detail.</p></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.5.2</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Multi-photo editing" data-zh="多图与排序">Multi-photo editing</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Add up to six photos, rearrange or remove them before publishing and when editing existing stories." data-zh="每篇故事最多六张图片；发布前及编辑已发布故事时可增删和排序。">Add up to six photos, rearrange or remove them before publishing and when editing existing stories.</p></div></article>
 <article class="page-panel changelog-entry"><div class="changelog-top"><span class="version">V15.1.5.1</span><time datetime="2026-12-15">2026.12.15</time></div><h2 data-en="Visual stories" data-zh="图文故事">Visual stories</h2><div class="log-group"><h3 data-en="Changes" data-zh="本次更新">Changes</h3><p data-en="Preview and compress JPG, PNG or WebP locally before publishing. Reuse post_images storage and its database association table." data-zh="发布前本地预览、压缩 JPG、PNG 或 WebP，复用 post_images 存储桶和图片关联表。">Preview and compress JPG, PNG or WebP locally before publishing. Reuse post_images storage and its database association table.</p></div></article>
@@ -385,7 +424,7 @@ function storyCard(p,names,photos=[]){
   return `<article class="story-card"><div><div class="index">${storyCategoryLabel(p.category)}</div>
   <h3><a class="story-open" href="#story/${encodeURIComponent(p.$id)}">${escapeHTML(p.title||'Untitled story')}</a></h3>
   <div class="story-content">${escapeHTML(p.content)}</div>${photoGallery(photos)}</div>
-  <div class="story-meta">${byline(p,names)}<time>${escapeHTML(formatStoryDate(p.published_at||p.$createdAt))}</time></div></article>`;
+  <div class="story-meta">${byline(p,names)}<time>${escapeHTML(formatStoryDate(p.published_at||p.$createdAt))}</time></div>${engagementBar(p.$id)}</article>`;
 }
 function memberActions(){
   const box=document.getElementById('memberActions');
@@ -423,7 +462,7 @@ async function loadMember(uid){
   ${stories.status==='fulfilled'?`<h2 class="member-count">${count}</h2><div class="text-grid">${posts.map(p=>storyCard(p,names,photos.map.get(p.$id))).join('')}</div>${mediaFailure(photos)}`:
     `<p>${zh?'故事加载失败。':'Could not load stories.'}</p>`}
   ${stories.status==='rejected'||(!row&&!missing)?retryButton:''}`;
-  retry();memberActions();
+  retry();memberActions();void refreshEngagement(posts);
 }
 
 async function loadPosts() {
@@ -447,6 +486,7 @@ async function loadPosts() {
     }
 
     feed.innerHTML=posts.map(p=>storyCard(p,names,photos.map.get(p.$id))).join('')+mediaFailure(photos);
+    void refreshEngagement(posts);
     console.log('Stories loaded:', posts.length);
   } catch (error) {
     if(run!==feedRun)return;
@@ -460,11 +500,11 @@ async function loadPosts() {
   }
 }
 
-async function loadStoryDetail(storyId){
+async function loadStoryDetail(storyId,focusComments=false){
   const run=++detailRun;
   const target=document.getElementById('storyDetailContent');
   if(!target)return;
-  if(!storyId){
+  if(!memberIdOK(storyId)){
     target.innerHTML=`<div class="story-detail-state">${isChinese()?'没有找到这篇故事。':'This story could not be found.'}</div>`;
     return;
   }
@@ -486,7 +526,13 @@ async function loadStoryDetail(storyId){
           <time>${escapeHTML(formatStoryDate(post.published_at||post.$createdAt))}</time>
         </div>
         <div class="story-detail-content">${escapeHTML(post.content||'')}</div>${photoGallery(photos.map.get(post.$id),true)}${mediaFailure(photos)}
-      </article>`;
+        ${engagementBar(post.$id)}
+      </article>${commentSection(post.$id)}`;
+    if(activeComments(post.$id)){
+      renderCommentComposer(post.$id);
+      void refreshEngagement([post]);void loadComments(post.$id);
+      if(focusComments)document.getElementById('storyComments')?.scrollIntoView({block:'start'});
+    }
   }catch(error){
     if(run!==detailRun)return;
     console.error('Failed to load story detail:',error);
@@ -505,7 +551,9 @@ const views={member:'memberView',home:'homeView',discover:'discoverView',stories
   const isStory=raw.startsWith('story/');
   const isMember=raw.startsWith('member/');
   const key=isMember?'member':isStory?'story':raw;
-  const storyId=isStory?raw.slice(6):'';
+  const storyParts=isStory?raw.slice(6).split('/'):[];
+  const storyId=storyParts[0]||'';
+  const focusComments=storyParts[1]==='comments';
   if(!Object.hasOwn(views,key)){location.hash='#home';return;}
   Object.values(views).forEach(id=>{
     const el=document.getElementById(id);
@@ -520,7 +568,7 @@ const views={member:'memberView',home:'homeView',discover:'discoverView',stories
   if(key==='stories')loadPosts();
   if(key==='profile')renderProfile();
   if(key==='my-stories')loadMyStories();
-  if(isStory)loadStoryDetail(storyId);
+  if(isStory)loadStoryDetail(storyId,focusComments);
   window.scrollTo(0,0);
 }window.addEventListener('hashchange',route);
 let lang='en';document.getElementById('lang').onclick=()=>{lang=lang==='en'?'zh':'en';document.documentElement.lang=lang==='en'?'en':'zh-CN';document.getElementById('lang').textContent=lang==='en'?'中文':'EN';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);renderAuthState();updateAuthModal();if(location.hash==='#stories')loadPosts();if(location.hash==='#profile')renderProfile();if(location.hash==='#my-stories')loadMyStories();else if(/^#(story|member)\//.test(location.hash))route()};
@@ -549,6 +597,7 @@ function normalizeProfile(row, uid) {
   return {$id:row.$id, username:row.username, bio:row.bio||'', avatar_file_id:row.avatar_file_id||null};
 }
 function resetSession(user) {
+  resetEngagement();
   resetPhotoDrafts();
   clearAvatarDraft();avatarBusy=false;avatarNotice="";avatarWarning=false;
   sessionVersion++;
@@ -562,6 +611,7 @@ function resetSession(user) {
   document.getElementById('myStoryEditor').innerHTML='';
 }
 function updateSessionViews() {
+  refreshSessionEngagement();
   memberActions();
   renderAuthState();
   renderProfile();
@@ -1181,12 +1231,14 @@ async function loadMyStories(){
         <h3>${escapeHTML(post.title||'Untitled story')}</h3>
         <div class="my-story-excerpt">${escapeHTML(post.content||'')}</div>${photoGallery(photos.map.get(post.$id))}
         <div class="my-story-meta"><span>${escapeHTML(String(post.status||'published').toUpperCase())}</span><time>${escapeHTML(formatStoryDate(post.published_at||post.$createdAt))}</time></div>
+        ${publicStory(post)?engagementBar(post.$id):''}
         <div class="my-story-actions">
           <a class="btn outline" href="#story/${encodeURIComponent(post.$id)}" style="padding:8px 13px;font-size:10px">${zh?'阅读':'READ'}</a>
           <button type="button" data-edit-story="${escapeHTML(post.$id)}">${zh?'编辑':'EDIT'}</button>
           <button type="button" class="danger" data-delete-story="${escapeHTML(post.$id)}">${zh?'删除':'DELETE'}</button>
         </div>
       </article>`).join('')}</div>`+mediaFailure(photos);
+    void refreshEngagement(posts.filter(publicStory));
     area.querySelectorAll('[data-edit-story]').forEach(button=>button.addEventListener('click',()=>showStoryEditor(button.dataset.editStory)));
     area.querySelectorAll('[data-delete-story]').forEach(button=>button.addEventListener('click',()=>deleteMyStory(button.dataset.deleteStory,button)));
   }catch(error){
@@ -1282,7 +1334,7 @@ async function saveMyStory(event){
 async function deleteMyStory(storyId,button){
   if(mediaIsBusy()||!currentUser)return;
   const zh=isChinese(),uid=currentUser.$id,version=sessionVersion;
-  if(!window.confirm(zh?'确定删除这篇故事及其关联图片吗？此操作无法撤销。':'Delete this story and its linked photos? This cannot be undone.'))return;
+  if(!window.confirm(zh?'确定删除这篇故事及其关联图片、四叶草与留言吗？此操作无法撤销。':'Delete this story, linked photos, Clovers and comments? This cannot be undone.'))return;
   if(editPhotos?.postId===storyId&&!await cancelEditor())return;
   storyMutating=true;button.disabled=true;accountBtn.disabled=true;
   try{
@@ -1290,7 +1342,7 @@ async function deleteMyStory(storyId,button){
     if(!sessionIs(version,uid))return;
     if(editPhotos?.postId===storyId){disposePhotoDraft(editPhotos);editPhotos=null;document.getElementById('myStoryEditor').innerHTML=''}
     window.JC_POSTS_CACHE=[];
-    if(result.cleanupWarning)alert(zh?'故事已删除，但旧文件可能仍可访问，请检查 Storage。':'Story deleted. Some old files may still be accessible; check Storage.');
+    if(result.cleanupWarning)alert(zh?'故事已删除，但部分图片或互动记录可能未清理，请检查 Storage 和相关表。':'Story deleted. Some old files or interactions may remain; check Storage and related tables.');
     await loadMyStories();if(location.hash==='#stories')await loadPosts();
   }catch(error){if(sessionIs(version,uid)){alert(zh?'删除未确认。请刷新核对故事是否仍然存在。':'Deletion not confirmed. Refresh to check whether the story still exists.');button.disabled=false;}}
   finally{if(sessionIs(version,uid)){storyMutating=false;accountBtn.disabled=authLoading||authBusy;refreshMediaDraft(publishPhotos);if(editPhotos)refreshMediaDraft(editPhotos)}}
@@ -1322,6 +1374,223 @@ async function publishStory(e){
       reportStoryFailure(draft,error);const n=document.getElementById('publishMessage');if(n)setMessage(n,isChinese()?'发布未完成，请查看图片区域提示。':'Publication not completed; see the photo notice.','error');
     }
   }finally{if(sessionIs(version,uid)){publishBusy=false;draft.busy=false;lockDraftFields(publishPhotos,true);refreshMediaDraft(publishPhotos);}}
+}
+
+// Community interactions — V15.1.6
+const LIKE_TABLE_ID='6b1f6493002e1ba93785', COMMENT_TABLE_ID='6b1f63a300265e84fdc6';
+const tr=(en,zh)=>isChinese()?zh:en;
+const engageState=new Map(),engageToken=new Map(),likeBusy=new Set(),likeNotices=new Map(),commentDrafts=new Map();
+let commentRun=0;
+const emptyEngage=()=>({likes:null,comments:null,liked:null});
+function resetEngagement(){
+  engageState.clear();engageToken.clear();likeBusy.clear();likeNotices.clear();commentDrafts.clear();commentRun++;
+  document.querySelectorAll('[data-engagement]').forEach(el=>{el.innerHTML=engagementInner(el.dataset.engagement)});
+}
+async function interactionRows(tableId,ids){
+  const result=new Map();
+  for(let i=0;i<ids.length;i+=20){
+    let cursor;
+    const group=ids.slice(i,i+20);
+    do{
+      const queries=[Query.equal('post_id',group),Query.limit(100)];
+      if(cursor)queries.push(Query.cursorAfter(cursor));
+      const rows=(await tablesDB.listRows({databaseId:DATABASE_ID,tableId,queries})).rows||[];
+      for(const row of rows)if(group.includes(row.post_id))result.set(row.$id,row);
+      if(rows.length<100)break;
+      const last=rows.at(-1).$id;
+      if(!last||last===cursor)throw Error('Interaction pagination stalled');
+      cursor=last;
+    }while(true);
+  }
+  return [...result.values()];
+}
+async function refreshEngagement(posts){
+  const ids=[...new Set(posts.map(p=>typeof p==='string'?p:p.$id).filter(memberIdOK))];
+  if(!ids.length)return;
+  const version=sessionVersion,uid=currentUser?.$id;
+  const tokens=new Map(ids.map(id=>{const n=(engageToken.get(id)||0)+1;engageToken.set(id,n);return [id,n]}));
+  const [likes,comments]=await Promise.allSettled([interactionRows(LIKE_TABLE_ID,ids),interactionRows(COMMENT_TABLE_ID,ids)]);
+  if(!sessionIs(version,uid))return;
+  for(const id of ids){
+    if(engageToken.get(id)!==tokens.get(id)||likeBusy.has(id))continue;
+    const localLikes=likes.status==='fulfilled'?likes.value.filter(r=>r.post_id===id):null;
+    const localComments=comments.status==='fulfilled'?comments.value.filter(r=>r.post_id===id):null;
+    engageState.set(id,{likes:localLikes?localLikes.length:null,comments:localComments?localComments.length:null,liked:localLikes?localLikes.some(r=>r.author_id===uid):null});
+    updateEngagementDOM(id);
+  }
+}
+function cloverIcon(){return '<span class="clover-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span class="clover-spark"></span></span>'}
+function engagementInner(id){
+  const state=engageState.get(id)||emptyEngage(),lit=state.liked===true,busy=likeBusy.has(id),note=likeNotices.get(id);
+  const label=lit?tr('Clover lit','已点亮'):tr('Light a Clover','点亮四叶草');
+  return `<button type="button" class="clover-button${lit?' is-lit':''}" data-clover="${escapeHTML(id)}" aria-pressed="${lit}" aria-label="${label}" ${busy||authLoading?'disabled':''}>${cloverIcon()}<span>${label}</span><span class="engage-count" data-like-count>${state.likes??'—'}</span></button>
+  <a class="comment-link" href="#story/${encodeURIComponent(id)}/comments"><span aria-hidden="true" class="comment-icon"></span><span>${tr('Comments','评论')}</span><span class="engage-count">${state.comments??'—'}</span></a>
+  <span class="engage-notice" role="status">${note?escapeHTML(tr(note[0],note[1])):''}</span>`;
+}
+function engagementBar(id){return `<div class="engagement-bar" data-engagement="${escapeHTML(id)}">${engagementInner(id)}</div>`}
+function updateEngagementDOM(id,bloom=false){
+  for(const el of document.querySelectorAll('[data-engagement]')){
+    if(el.dataset.engagement!==id)continue;
+    const focused=el.contains(document.activeElement)&&document.activeElement?.matches('[data-clover]');
+    // Restore keyboard focus after rendering a changed reaction state.
+    const btn=el.querySelector('[data-clover]');
+    const previous=btn?.getAttribute('aria-pressed')==='true';
+    el.innerHTML=engagementInner(id);
+    const button=el.querySelector('[data-clover]');
+    if(focused&&!button.disabled)button.focus({preventScroll:true});
+    if(bloom&&!previous&&button?.classList.contains('is-lit')){
+      button.classList.add('clover-bloom');
+      setTimeout(()=>button.classList.remove('clover-bloom'),850);
+    }
+  }
+}
+async function toggleClover(id){
+  if(authLoading||likeBusy.has(id)||!memberIdOK(id))return;
+  if(!currentUser){openAuth('login');return}
+  const uid=currentUser.$id,version=sessionVersion;
+  let state=engageState.get(id);
+  if(!state||state.liked===null){
+    likeNotices.set(id,['Checking your Clover…','正在确认点亮状态……']);updateEngagementDOM(id);
+    await refreshEngagement([id]);
+    if(!sessionIs(version,uid))return;
+    state=engageState.get(id);
+    if(!state||state.liked===null){likeNotices.set(id,['Could not load. Tap to retry.','暂时无法加载，点击重试。']);updateEngagementDOM(id);return}
+  }
+  if(likeBusy.has(id)||!sessionIs(version,uid))return;
+  const desired=!state.liked;
+  likeBusy.add(id);engageToken.set(id,(engageToken.get(id)||0)+1);likeNotices.delete(id);updateEngagementDOM(id);
+  try{
+    const result=await runStoryAction({action:'setLike',postId:id,liked:desired});
+    if(!sessionIs(version,uid))return;
+    if(result.postId!==id||result.liked!==desired)throw Error('Unexpected response');
+    // The glow is a receipt of a successful database write, never a fake reaction.
+    engageState.set(id,{...engageState.get(id),liked:desired,likes:Number.isSafeInteger(result.count)?result.count:null});
+    likeBusy.delete(id);engageToken.set(id,(engageToken.get(id)||0)+1);
+    updateEngagementDOM(id,desired);
+    if(!Number.isSafeInteger(result.count))await refreshEngagement([id]);
+  }catch(e){
+    if(!sessionIs(version,uid))return;
+    likeBusy.delete(id);
+    likeNotices.set(id,['Not confirmed. Checking again…','操作未确认，正在核对……']);updateEngagementDOM(id);
+    await refreshEngagement([id]);
+    if(!sessionIs(version,uid))return;
+    const checked=typeof engageState.get(id)?.liked==='boolean';
+    likeNotices.set(id,checked?['State refreshed; tap to retry if needed.','已重新核对，必要时点击重试。']:['State still unavailable. Tap to retry.','暂时无法核对，点击重试。']);updateEngagementDOM(id);
+  }
+}
+const newCommentDraft=()=>({text:'',parentId:null,parentName:'',editId:null,updatedAt:null,busy:false,retry:null,notice:null});
+function draftFor(id){if(!commentDrafts.has(id))commentDrafts.set(id,newCommentDraft());return commentDrafts.get(id)}
+function commentSection(id){
+  return `<section class="comment-panel" id="storyComments" data-comment-post="${escapeHTML(id)}"><header><h2>${tr('Conversation','故事留言')}</h2><button class="comment-text-button" type="button" data-comment-refresh>${tr('Refresh','刷新')}</button></header><div id="commentComposer"></div><div id="commentList" aria-live="polite">${tr('Loading comments…','正在加载留言……')}</div></section>`;
+}
+function activeComments(id){const panel=document.getElementById('storyComments');try{return panel?.dataset.commentPost===id&&location.hash.startsWith('#story/')&&decodeURIComponent(location.hash.slice(7)).split('/')[0]===id}catch(_){return false}}
+function renderCommentComposer(id){
+  if(!activeComments(id))return;
+  const box=document.getElementById('commentComposer'),d=draftFor(id);
+  if(authLoading){box.textContent=tr('Checking your session…','正在检查登录状态……');return}
+  if(!currentUser){box.innerHTML=`<p class="comment-hint">${tr('Join the conversation.','登录后加入交流。')} <button class="comment-text-button" type="button" data-comment-signin>${tr('Sign in','登录')}</button></p>`;return}
+  const state=d.editId?tr('Editing your comment','正在编辑留言'):d.parentId?tr('Replying to ','回复 ')+d.parentName:tr('Leave a little note','留下一句话');
+  const locked=d.busy||!!d.retry;
+  box.innerHTML=`<form data-comment-form="${escapeHTML(id)}" class="comment-form">
+    <label for="commentText">${escapeHTML(state)}</label><textarea id="commentText" name="content" maxlength="1000" required rows="3" placeholder="${tr('What would you like to say?','想说些什么？')}" ${locked?'readonly':''}>${escapeHTML(d.text)}</textarea>
+    <div class="comment-compose-actions"><span class="comment-char" id="commentChars">${d.text.length} / 1000</span><button class="publish-submit" ${d.busy?'disabled':''} type="submit">${d.busy?tr('Saving…','保存中……'):d.retry?tr('Retry unchanged','原样重试'):d.editId?tr('Save changes','保存编辑'):tr('Post comment','发布留言')}</button>
+    ${d.editId||d.parentId||d.retry?`<button class="comment-text-button" type="button" data-comment-cancel ${d.busy?'disabled':''}>${tr('Cancel','取消')}</button>`:''}</div>
+    <p class="engage-notice" role="status">${d.notice?escapeHTML(tr(...d.notice)):''}</p></form>`;
+}
+function commentName(row,names){return names.get(row.author_id)?.name||(tr('Community member','社区成员'))}
+async function loadComments(id){
+  const run=++commentRun,version=sessionVersion,uid=currentUser?.$id;
+  if(!activeComments(id))return;
+  const box=document.getElementById('commentList');
+  box.textContent=tr('Loading comments…','正在加载留言……');
+  try{
+    const rows=(await interactionRows(COMMENT_TABLE_ID,[id])).sort((a,b)=>new Date(a.$createdAt)-new Date(b.$createdAt)||a.$id.localeCompare(b.$id));
+    const names=await authorNames(rows);
+    if(run!==commentRun||!sessionIs(version,uid)||!activeComments(id))return;
+    const map=new Map(rows.map(r=>[r.$id,r]));
+    box.innerHTML=rows.length?rows.map(row=>{
+      const mine=currentUser?.$id===row.author_id, name=commentName(row,names),parent=map.get(row.parent_comment_id);
+      const rowId=escapeHTML(row.$id);
+      const reply=row.parent_comment_id?`<div class="comment-reply">${escapeHTML(parent?tr('Reply to ','回复 ')+commentName(parent,names):tr('Reply to a removed comment','回复的留言已删除'))}</div>`:'';
+      return `<article class="comment-row"><div class="comment-row-top">${byline(row,names)}<time>${escapeHTML(formatStoryDate(row.$createdAt))}</time></div>${reply}<div class="comment-content">${escapeHTML(row.content||'')}</div><div class="comment-row-actions">
+        <button class="comment-text-button" data-reply-comment="${rowId}" type="button">${tr('Reply','回复')}</button>
+        ${mine?`<button class="comment-text-button" data-edit-comment="${rowId}" type="button">${tr('Edit','编辑')}</button><button class="comment-text-button danger" data-delete-comment="${rowId}" type="button">${tr('Delete','删除')}</button>`:''}</div></article>`;
+    }).join(''):`<p class="comment-hint">${tr('No comments yet. Start the conversation.','还没有留言，欢迎分享你的想法。')}</p>`;
+    box._commentRows=map;box._commentNames=names;
+    const prev=engageState.get(id)||emptyEngage();engageState.set(id,{...prev,comments:rows.length});updateEngagementDOM(id);
+  }catch(e){
+    if(run===commentRun&&sessionIs(version,uid)&&activeComments(id))box.textContent=tr('Comments could not be loaded. Use Refresh to retry.','留言加载失败，请点击刷新重试。');
+  }
+}
+async function saveComment(id){
+  if(!activeComments(id)||!currentUser)return;
+  const d=draftFor(id);if(d.busy)return;
+  const content=d.text.trim();if(!content||content.length>1000)return;
+  const uid=currentUser.$id,version=sessionVersion;
+  const body=d.retry||(d.editId?{action:'editComment',postId:id,commentId:d.editId,content,expectedUpdatedAt:d.updatedAt}:{action:'createComment',postId:id,commentId:randomMediaId('cm_'),content,parentId:d.parentId});
+  d.busy=true;d.notice=null;renderCommentComposer(id);
+  try{
+    const r=await runStoryAction(body);
+    if(!sessionIs(version,uid))return;
+    const next=newCommentDraft();next.notice=[d.editId?'Comment updated.':'Comment posted.',d.editId?'留言已更新。':'留言已发布。'];commentDrafts.set(id,next);
+    if(Number.isSafeInteger(r.count)){engageState.set(id,{...(engageState.get(id)||emptyEngage()),comments:r.count});updateEngagementDOM(id)}
+    renderCommentComposer(id);await Promise.all([loadComments(id),refreshEngagement([id])]);
+  }catch(e){
+    if(!sessionIs(version,uid))return;
+    d.busy=false;d.retry=e.uncertain?body:null;d.notice=e.uncertain?['Result not confirmed. Retry unchanged to avoid duplicates.','提交未确认，请原样重试，避免重复留言。']:['Could not save. Check the reply or refresh before retrying.','保存失败，请检查回复对象或刷新后重试。'];renderCommentComposer(id);
+  }
+}
+async function deleteComment(id,row,button){
+  const d=draftFor(id);if(d.busy||d.retry||!currentUser||row.author_id!==currentUser.$id)return;
+  if(!confirm(tr('Delete this comment? Replies will remain.','删除这条留言？其回复将保留。')))return;
+  const version=sessionVersion,uid=currentUser.$id;
+  d.busy=true;button.disabled=true;renderCommentComposer(id);
+  try{
+    await runStoryAction({action:'deleteComment',postId:id,commentId:row.$id});
+    if(!sessionIs(version,uid))return;
+    if(d.editId===row.$id)commentDrafts.set(id,newCommentDraft());
+    draftFor(id).notice=['Comment removed.','留言已删除。'];
+  }catch(e){if(sessionIs(version,uid))d.notice=['Deletion not confirmed. Refresh to check.','删除未确认，请刷新核对。']}
+  finally{if(sessionIs(version,uid)){draftFor(id).busy=false;renderCommentComposer(id);await Promise.all([loadComments(id),refreshEngagement([id])])}}
+}
+document.addEventListener('input',e=>{
+  const form=e.target.closest?.('[data-comment-form]');if(!form||e.target.name!=='content')return;
+  const d=draftFor(form.dataset.commentForm);if(!d.busy&&!d.retry)d.text=e.target.value;
+  const count=document.getElementById('commentChars');if(count)count.textContent=d.text.length+' / 1000';
+});
+document.addEventListener('submit',e=>{const form=e.target.closest?.('[data-comment-form]');if(!form)return;e.preventDefault();void saveComment(form.dataset.commentForm)});
+document.addEventListener('click',e=>{
+  const like=e.target.closest?.('[data-clover]');if(like){void toggleClover(like.dataset.clover);return}
+  const btn=e.target.closest?.('button'),panel=btn?.closest('#storyComments');
+  if(!panel)return;
+  const id=panel.dataset.commentPost,d=draftFor(id);
+  if(btn.hasAttribute('data-comment-refresh')){void loadComments(id);return}
+  if(btn.hasAttribute('data-comment-signin')){openAuth('login');return}
+  if(d.busy)return;
+  if(btn.hasAttribute('data-comment-cancel')){
+    if(d.retry&&!confirm(tr('Result unconfirmed. Discard the draft and check the comments?','结果尚未确认，丢弃草稿并核对留言？')))return;
+    commentDrafts.set(id,newCommentDraft());renderCommentComposer(id);void loadComments(id);return;
+  }
+  const rowId=btn.dataset.replyComment||btn.dataset.editComment||btn.dataset.deleteComment;
+  if(!rowId||d.retry)return;
+  if(authLoading)return;
+  if(!currentUser){openAuth('login');return}
+  const list=document.getElementById('commentList'),row=list?._commentRows?.get(rowId);
+  if(!row)return;
+  if(btn.dataset.deleteComment){void deleteComment(id,row,btn);return}
+  if(btn.dataset.editComment&&row.author_id!==currentUser.$id)return;
+  if(d.text.trim()&&!confirm(tr('Replace your current draft?','替换当前留言草稿？')))return;
+  const next=newCommentDraft();
+  if(btn.dataset.replyComment){next.parentId=row.$id;next.parentName=commentName(row,list._commentNames)}
+  else{next.editId=row.$id;next.text=row.content;next.updatedAt=row.$updatedAt}
+  commentDrafts.set(id,next);renderCommentComposer(id);document.getElementById('commentText')?.focus();
+});
+function refreshSessionEngagement(){
+  const visible=[...document.querySelectorAll('.view.active [data-engagement], #storiesView.active [data-engagement], #memberView.active [data-engagement], #storyDetailView.active [data-engagement], #myStoriesView.active [data-engagement]')].map(el=>el.dataset.engagement);
+  for(const id of visible)updateEngagementDOM(id);
+  void refreshEngagement(visible);
+  const panel=document.getElementById('storyComments'),id=panel?.dataset.commentPost;
+  if(id&&activeComments(id)){renderCommentComposer(id);void loadComments(id)}
 }
 
 route();
