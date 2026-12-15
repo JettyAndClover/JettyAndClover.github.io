@@ -1,5 +1,29 @@
 # JETTY & CLOVER — Changelog / 更新日志
 
+## V15.1.8.3 — 2026-12-15 · Personal Space & Story Timeline / 个人空间与创作时间线
+
+### Added / 新增
+
+- Public member pages now support optional activity statistics, a featured published story, and a chronological story timeline.
+  - 公开成员主页新增可选互动统计、个人精选故事与按时间排列的创作时间线。
+- Members can choose whether public visitors see their activity statistics and story timeline. Saved-story totals remain private and appear only in the owner’s own profile.
+  - 成员可以自主决定是否向访客展示互动统计与故事时间线；私藏数量始终仅本人可见。
+- Add a private personal overview with published-story, received story Clover and saved-story counts, plus controls to feature or unfeature one of the member’s own published stories.
+  - 个人资料页新增仅本人可见的故事、获赞与私藏概览，并可将自己已发布的公开故事设为精选或取消精选。
+
+### Privacy & deployment / 隐私与部署
+
+- Add optional `profiles` attributes `show_stats`, `show_timeline` and `featured_post_id`. Existing rows default to showing public statistics and timelines; no saved-story IDs or private bookmark data are exposed.
+  - `profiles` 表新增可选字段 `show_stats`、`show_timeline`、`featured_post_id`。旧资料默认展示公开统计与时间线；不会公开私藏记录或收藏列表。
+- Reuse the existing Appwrite Function and Storage bucket. Create the three optional profile attributes before deploying the matching website and Function.
+  - 继续复用现有 Appwrite Function 与 Storage Bucket；部署前需为 `profiles` 表创建三个可选字段，再更新网页与 Function。
+
+### Next / 下一步
+
+- Proceed to the five agreed community modules: interaction refinements, Discover experience, suggestion box, community bulletin and further personal-space polish.
+  - 下一阶段按已确定的五个模块推进：社区互动优化、探索体验、意见箱、公告牌与个人空间完善。
+
+
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
 

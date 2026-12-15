@@ -1,27 +1,47 @@
-# JETTY & CLOVER — V15.1.2.2 部署与验收
+# JETTY & CLOVER V15.1.8.3 — Deployment & Acceptance
+
 Release candidate · 2026-12-15
 
-## 本次文件
-- index.html：替换 GitHub Pages 根目录原有 index.html。
-- CHANGELOG.md：放到同一仓库根目录；内容与网页 Changelog 同步。
-- profile-initializer-V15.1.2.2.tar.gz：上传至已存在的 Appwrite Function。不要解压上传，也不要放进 GitHub Pages。
+## Files
+1. `index.html` — replace the GitHub Pages root file.
+2. `CHANGELOG.md` — upload to the same repository root; the in-site Changelog is synchronized.
+3. `profile-initializer-V15.1.8.3.tar.gz` — upload to the existing Appwrite Function. Do not extract it and do not put it in GitHub Pages.
+4. `README.md` — repository/release notes.
 
-## 一次完成这六项
-1. **备份与检查**：保留当前 GitHub 的 index.html 和原先 Active 的 Function deployment。检查 Appwrite → Databases → Jetty & Clover → profiles → Rows。若已经有数据，核对每行 ID 对应合法的 Auth 用户及权限；有可疑行时先停止上线，不要直接删除数据。
-2. **收紧 profiles 权限**：profiles → Security，保留 Row Security 开启及 Any 的 Read；取消 All users 的 Create，不设置表级 Update/Delete。只调整 profiles，不改 Posts 表。
-3. **上传新 Function**：Functions → profile-initializer (ID: 6b20a5c7002d0b898fc0) → Deployments → Create deployment → Manual；选择 tar.gz，Entry point = src/main.js，Build command = npm install，Node.js 24，等待 Active；保留 All users 执行权限以及 rows.read、rows.write 两项 scopes。无需新建 Function、API key 或环境变量。
-4. **上传网页与日志**：把 index.html、CHANGELOG.md 一并提交至 GitHub Pages 原仓库根目录。等 Pages 构建完成，然后 Ctrl+F5 强制刷新。Commit message 建议：release: V15.1.2.2 profile integration and precise timestamps。
-5. **单账户验收**：先退出登录，直接打开 #profile 与 #my-stories，确认无脚本错误且显示登录入口；登录账号 A，确认 profiles 出现唯一资料行，行 ID 等于 Auth user ID，权限为公共 Read、该用户 Update。修改昵称/简介后刷新，确认仍是新资料且没有新行；发一条测试故事，检查作者名和时间（本地时区精确到秒），查看网站 Changelog。
-6. **双账户验收**：退出 A 后登录 B（已有或新测试账号），确认新增独立资料行，未读取 A 的私有账户页或覆盖 A 的资料；重复刷新不新增行，退出后个人资料与故事管理不可见。确认 Function Executions 中对应执行已完成且 HTTP 200/201。若初始化失败，网页应显示重试而非假成功。A/B 均测试后再宣布正式验收。
+## Important: prepare the existing profiles table first
+Appwrite → Databases → Jetty & Clover → `profiles` → Columns/Attributes. Add three **optional** attributes:
+- `show_stats`: Boolean, default `true`
+- `show_timeline`: Boolean, default `true`
+- `featured_post_id`: String, size 36, optional
 
-## 设计约定
-- Profile 行以 Appwrite 用户 ID 为行 ID，昵称/简介以 profiles 为准；旧 Auth 中简介迁移一次，之后不回写 Auth。名称恰等于邮箱或邮箱前缀时，初始化使用 Community member，可由用户重新编辑。
-- 昵称和简介是公开资料；邮箱不写入 profiles，此版不记录 IP。新故事使用发布时保存的昵称；旧故事仍保持发布时保存的名称，若无则显示 Community member/社区成员。
-- 登录后的新投稿与资料编辑需要成功初始化 Profile；失败可重试，已有故事仍可浏览。
-- 时间按浏览设备本地时区显示，精确到秒，原始数据库 ISO 时间不变。
+Do not make these fields required. Existing rows without values are treated as visible by default. Do not change row security or table permissions.
 
-## 回滚
-出现异常时先记录 Function Executions 响应及错误（不要截图 JWT/API key），恢复 GitHub 上一版 index.html 与相应 CHANGELOG.md，必要时将上一份 Function deployment 重新设为 Active。不要删除 profiles 行，不要重新开放 profiles 表的公共创建权限。新版本已编辑的 profiles 名称/简介不会同步回旧版 Auth，因此回滚页面可能暂时显示旧昵称，数据本身仍保留。
+## Deploy the existing Function
+- Functions → existing `profile-initializer` (ID `6b20a5c7002d0b898fc0`) → Deployments → Create deployment → Manual.
+- Upload `profile-initializer-V15.1.8.3.tar.gz` (not extracted).
+- Entry point: `src/main.js`; Build command: `npm install`; Runtime: Node.js 24.
+- Preserve existing execute permissions and scopes. Wait for the deployment to become Active. Keep the previous Active deployment available for rollback.
 
-## 验证状态
-本地 JavaScript 语法检查、模拟后端测试（认证、幂等、并发冲突、权限、邮箱回退）和前端状态逻辑测试已通过；原 CSS、粒子树动画及首页静态内容保持不变。执行环境没有可用的完整 Chromium 浏览器二进制，真实浏览器和 Appwrite 云端端到端验收仍待完成。Active 是部署成功，不代表网站端到端测试已通过。
+## Upload website
+Upload `index.html`, `CHANGELOG.md`, and `README.md` to the GitHub Pages repository root. Suggested commit message:
+`release: V15.1.8.3 personal space and public story timeline`
+
+Suggested description:
+`Add member activity statistics, featured stories, chronological public timelines and privacy controls while keeping saved-story counts private. Reuse the existing Appwrite Function and Storage bucket.`
+
+## Acceptance checklist
+1. Confirm anonymous visitors can still browse public pages.
+2. Account A: open Profile; confirm published-story, received story Clover and private saved-story counts render.
+3. Toggle public statistics and timeline off, save, then open A's public member page in a signed-out/incognito session; both sections should be hidden.
+4. Turn visibility back on; confirm the timeline contains only A's published stories in newest-first order.
+5. Set one of A's published stories as Featured; confirm it appears on A's public member page. Unfeature it and confirm the section disappears.
+6. Account B must not be able to set a story owned by A as B's featured story.
+7. Confirm A's saved-story count and bookmark list are never visible to B or signed-out visitors.
+8. Test mobile layout, language switching, all four seasonal themes, existing likes/comments/notifications, Collections and Changelog.
+9. Check Function Executions for successful requests. Do not share screenshots containing JWTs, API keys or session tokens.
+
+## Rollback
+Restore the previous `index.html` and matching `CHANGELOG.md`, then reactivate the previous Function deployment if needed. Do not delete profile rows or private bookmarks. The three added profile attributes can remain in place; older code ignores them.
+
+## Verification status
+Local JavaScript syntax checks and static integrity checks are required before release. Cloud deployment and real two-account acceptance must be completed by the site owner before calling this release fully verified.
