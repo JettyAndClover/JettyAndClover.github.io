@@ -3,6 +3,39 @@
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
 
+## V15.1.5.4 — 2026-12-15 · Story media management / 故事图片管理
+
+### Changes / 本次更新
+
+- Authors can edit story photos. Removing photos or deleting a story also attempts to remove their files after the database commit. The existing Function checks ownership and commits story/image rows together.
+  - 作者可编辑故事配图；移除图片或删除故事后尝试清理对应文件。现有 Function 验证归属并事务化保存故事与图片关联。
+
+### Next & verification / 下一步与验收
+
+- Verify Function deployment, transactions, photo access and cleanup on two accounts. Next: community interactions.
+  - 验收 Function 部署、数据库事务、双账号图片权限和文件清理；下一步：社区互动。
+
+## V15.1.5.3 — 2026-12-15 · Photo galleries / 故事图片浏览
+
+### Changes / 本次更新
+
+- Ordered photo grids on Stories, member pages and My Stories; large gallery with keyboard navigation in story detail.
+  - 故事列表、成员主页及我的故事展示有序图片网格；详情页支持大图查看与键盘切换。
+
+## V15.1.5.2 — 2026-12-15 · Multi-photo editing / 多图与排序
+
+### Changes / 本次更新
+
+- Add up to six photos, rearrange or remove them before publishing and when editing existing stories.
+  - 每篇故事最多六张图片；发布前及编辑已发布故事时可增删和排序。
+
+## V15.1.5.1 — 2026-12-15 · Visual stories / 图文故事
+
+### Changes / 本次更新
+
+- Preview and compress JPG, PNG or WebP locally before publishing. Reuse post_images storage and its database association table.
+  - 发布前本地预览、压缩 JPG、PNG 或 WebP，复用 post_images 存储桶和图片关联表。
+
 ## V15.1.4.2 — 2026-12-15 · Unified media storage / 统一媒体存储
 
 ### Improved / 优化
