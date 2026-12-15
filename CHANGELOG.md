@@ -3,6 +3,29 @@
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
 
+## V15.1.8.2 — 2026-12-15 · Collections & Keepsakes / 时光集与私藏篇章
+
+### Added / 新增
+
+- Turn Collections into living themed shelves: A Blue Hour Winter, Campus Diaries, Everyday Notes, Somewhere Far Away and A Way of Seeing. Each shelf draws from real published community stories and updates as new stories arrive.
+  - 将时光集升级为真实主题小集：冬日蓝调、校园手记、日常拾光、在远方与光影之间。每本小集均从社区已发布故事中动态选取，并随新故事持续更新。
+- Add private bookmarks to story cards and story detail pages. Members can save and remove stories, then revisit them in My saved stories.
+  - 故事卡片与详情页新增私藏入口。成员可以收藏或移除故事，并在「私藏时光」中随时重读。
+- Use one private bookmarks table and the existing authenticated Function; no additional bucket or Function is required.
+  - 仅新增一张私有 bookmarks 表并复用现有身份验证 Function，无需新增 Bucket 或 Function。
+
+### Privacy & verification / 隐私与验收
+
+- Bookmark rows are readable only by their owner. Curated shelves contain only published public stories; bookmarks do not alter Clover counts or Community Pulse scores.
+  - 私藏记录仅本人可读；主题小集只展示公开故事。收藏不会改变四叶草数量，也不会影响社区微光积分。
+- Create the bookmarks table with owner_id and post_id, add the owner and unique owner/post indexes, enable row-level security, deploy the updated Function and upload the website files. Cloud acceptance is pending.
+  - 创建 bookmarks 表及 owner_id、owner_id + post_id 索引，开启行级安全，部署更新后的 Function 并上传网站文件；云端验收待完成。
+
+### Next / 下一步
+
+- Next: privacy controls, mobile refinement and final V15 verification.
+  - 下一步：隐私设置、移动端细节优化与 V15 最终验收。
+
 ## V15.1.8.1 — 2026-12-15 · Community Pulse & Echoes / 社区微光与消息回响
 
 ### Added / 新增
