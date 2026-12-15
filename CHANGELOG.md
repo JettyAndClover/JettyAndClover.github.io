@@ -3,6 +3,32 @@
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
 
+## V15.1.7.7 — 2026-12-15 · Clover reliability & Chinese editorial refinement / 四叶草稳定性与中文润色
+
+### Fixes / 修复
+
+- Replace the legacy unique_post_author index on (post_id, author_id) with a non-unique Key index on post_id. The old index prevents the same member from lighting a story and its comments; deterministic reaction row IDs retain per-target duplicate protection.
+  - 将旧的 unique_post_author（post_id + author_id 唯一索引）替换为 post_id 的普通 Key 索引。旧索引会阻止同一个成员分别点亮故事和留言；确定性的互动行 ID 继续防止同一对象被重复点亮。
+
+- Reconcile story and comment Clover writes against the returned receipt and stored state. Preserve reaction intent when retrying; lock pending requests to prevent double submission. Successful writes no longer depend on a separate count query.
+  - 故事与留言的四叶草以实际保存结果和数据状态为准；锁定进行中的操作，按原意重试，避免重复提交。计数查询异常不再被误当成点赞失败。
+- Normalize legacy empty or null comment references, count distinct authors, preserve existing reactions, and show actionable diagnostics for configuration and permission errors.
+  - 兼容旧记录中为空或缺失的留言引用，按不同作者计数，保留既有四叶草；配置或权限出错时给出明确提示。
+
+### Improvements / 优化
+
+- Refine simplified Chinese navigation, topics, homepage writing, profile and conversation copy; use clear wording for privacy, errors and destructive controls. Chinese timestamps retain seconds and place the time zone after the time.
+  - 统一中文导航、分类、首页、个人主页和留言文案，温柔自然；隐私、错误与删除操作仍清晰明确。中文时间精确到秒，时区移至时间之后。
+- Preserve the open Nordic landscape, original festive particle trees, countdown and the existing free-tier architecture.
+  - 保留冰岛开阔山水、原版节日粒子树、倒计时及免费版架构。
+
+### Verification & next / 验收与下一步
+
+- Deploy the updated existing Function, then the matching website files; confirm the optional comment_id column and verify story/comment reactions from two accounts. Live Appwrite verification is pending.
+  - 先部署现有 Function 的新版本，再上传对应网站文件；确认 comment_id 为可选字段，并用两个账户实测故事与留言互动。正式云端验收待完成。
+- Next: themed and personal collections after reaction stability is confirmed.
+  - 四叶草稳定后，继续推进主题时光集和个人收藏。
+
 ## V15.1.7.6 — 2026-12-15 · Open horizons / 开阔画境
 
 ### Improvements / 优化
