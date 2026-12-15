@@ -3,6 +3,31 @@
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
 
+## V15.1.8.1 — 2026-12-15 · Community Pulse & Echoes / 社区微光与消息回响
+
+### Added / 新增
+
+- Show the seven-day Community Pulse member list on Home, with public profile links, distinct participation counts, tied ranks and expandable members.
+  - 首页新增「社区微光」七日活跃榜，展示成员公开主页、去重参与次数、并列名次及可展开名单。
+- Score published stories at 3 points each, commenting on distinct other authors’ stories at 2 points each, and lighting another author’s story or comment at 1 point per story. Exclude self-interactions and orphan records.
+  - 每篇公开故事 +3；在他人的不同故事中留言 +2；每篇故事下点亮他人的故事或留言 +1。排除自我互动、重复对象和失效关联。
+- Add a private notification inbox for story likes, story comments, comment likes and replies, with an unread badge, refresh, read controls and deep links to the original story or comment.
+  - 新增私人「消息回响」中心，接收故事点亮、故事留言、留言点亮及回复；支持未读提醒、刷新、已读操作与原文定位。
+
+### Security & reliability / 安全与稳定性
+
+- Recipient-only row permissions, authenticated read-state updates, deterministic duplicate protection, and no notifications for self-interactions. Repeated unlight/re-light does not spam the recipient. A separate notification failure does not undo a saved interaction.
+  - 通知记录仅收件人可读，通过已验证账户修改已读状态；防止重复及自我通知，反复点亮不会刷屏。通知单独失败不会撤销已保存的互动。
+- Reuse the existing Function, bucket and database; add only the private notifications table. Keep all original seasonal themes, countdown and story interactions.
+  - 复用现有 Function、Bucket 和数据库，仅新增私有 notifications 表。保留原季节主题、倒计时和故事互动。
+
+### Verification & next / 验收与下一步
+
+- Create notifications with recipient-only RLS, activate the new Function, and test from two accounts. Inbox updates approximately once per minute while visible; no historical backfill, email or system push notifications in this release. Cloud acceptance remains pending.
+  - 建立仅收件人可读的 notifications 表并激活新 Function，使用两个账户验收。站内通知在页面可见时约每分钟检查一次；本版不补发历史互动、不发送邮件或系统推送，云端验收待完成。
+- Next: themed and personal collections, followed by privacy and final V15 verification.
+  - 下一步：主题时光集与个人收藏，随后推进隐私设置与 V15 最终验收。
+
 ## V15.1.7.7 — 2026-12-15 · Clover reliability & Chinese editorial refinement / 四叶草稳定性与中文润色
 
 ### Fixes / 修复
