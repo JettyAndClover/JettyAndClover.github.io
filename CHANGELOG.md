@@ -3,6 +3,39 @@
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
 
+## V15.1.3.4 — 2026-12-15 · Owner controls & readability / 本人操作与可读性
+
+### Changes / 本次更新
+
+- Owners can edit their profile or manage stories from their public page. Improved Read buttons and headings. The theme switch now appears only on Home.
+  - 本人可从公开主页编辑资料或管理故事。加深阅读按钮和页眉小标题，主题切换仅在首页显示，避免遮挡时间。
+
+### Next / 下一步
+
+- V15.1.3.5: mobile and two-account testing, then avatars.
+  - V15.1.3.5：移动端及双账户实测，之后接入头像。
+
+## V15.1.3.3 — 2026-12-15 · Author archive / 作者故事集
+
+### Changes / 本次更新
+
+- Public profiles show a bio and published stories, newest first. Counts include all retrieved pages.
+  - 公开主页展示简介、已发布故事总数与倒序故事列表，跨页统计。
+
+## V15.1.3.2 — 2026-12-15 · Public profiles / 公开主页
+
+### Changes / 本次更新
+
+- Open a member page from a byline or preview your own from Profile. Account email is excluded.
+  - 从故事署名进入成员主页，也可在资料页预览自己的主页；不展示账户邮箱。
+
+## V15.1.3.1 — 2026-12-15 · Consistent bylines / 统一故事署名
+
+### Changes / 本次更新
+
+- Resolve current names by account ID. Keep the original byline when a profile is unavailable, without rewriting older posts.
+  - 按账户 ID 读取当前昵称，资料不可用时保留旧署名，不改写历史故事。
+
 ## V15.1.2.2 — 2026-12-15 · Profile Integration & Precise Time / 个人资料接入与时间精度
 
 ### V15 direction / V15 方向
