@@ -1,5 +1,10 @@
 # JETTY & CLOVER — Changelog / 更新日志
 
+## V15.1.12.2 — 2026-12-16 · Bulletin form stability fix / 公告表单稳定性修复
+
+- Guard feedback-review form submissions with explicit named-field checks to prevent an undefined control from throwing a JavaScript TypeError. Frontend-only patch; Function and database schema unchanged.
+  - 为反馈处理表单增加明确的字段存在性校验，避免因控件未定义触发 JavaScript TypeError。仅修复前端，Function 与数据库结构不变。
+
 ## V15.1.12.1 — 2026-12-16 · Friends of the community / 友情网站
 
 - Add a Friends section to About with a link to Whistling Snow. No backend or database changes.
