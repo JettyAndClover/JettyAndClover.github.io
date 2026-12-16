@@ -1,62 +1,110 @@
-# JETTY & CLOVER — V15.1.10.6 部署与验收
-2026-12-16 · 累积发布 V15.1.10.1–V15.1.10.6 · 基线 V15.1.9.5（用户确认通过验收）
+# V15.1.12.1 · 友情网站小更新
 
-## 1. 基线核验
-从 Jetty&Clover 已保存文件读取 2026-12-15 同批的真实源文件：
-- index(20261215-141056).html：308804 bytes；SHA-256 4b91dd7c1ae2078134f224b3e24949506584f2fe8ccd3307cd8d4099d06c9a69；站内最新日志 V15.1.9.5。
-- profile-initializer-V15.1.9.5.tar.gz：19550 bytes；SHA-256 fd94db7a4f19bf73d4472dc3acade86c82cf63078de41cba32050f5903597e8a；package version 15.1.9.5。
-- 同期 CHANGELOG、DEPLOYMENT、README；保留日志历史，增量编辑原 HTML，不从模板重建。
+若已完成 V15.1.12 部署，仅需替换仓库 index.html、CHANGELOG.md、DEPLOYMENT.md、README.md；无需新增表、修改权限或再次部署 Function。Function 继续使用原 profile-initializer-V15.1.12.tar.gz。若尚未部署 V15.1.12，继续按下方原完整指南操作。
 
-## 2. Appwrite：无数据库迁移
-保持 V15.1.9.5 已验收的所有配置、数据、RLS、索引、列及权限。不要新建、删除或重建任何资源。
-- 数据库 6b1f58ff0014435d7f91；现有 profiles、handles（唯一索引）、posts、likes、comments、notifications、bookmarks 等保持不变。Discover 只使用已有公开读权限；查询 profiles 与 handles 的现有数据。保留通知/私藏私有权限。
-- Storage 仍为 post_images，保持文件级安全与原设置。
-- Function profile-initializer（6b20a5c7002d0b898fc0）的 src/ 业务代码完全沿用 V15.1.9.5，现有线上版本已兼容新版前端，**无需重新部署 Function**。如希望归档统一，才在原 Function → Deployments → Manual 上传 profile-initializer-V15.1.10.6.tar.gz（不解压）；沿用 Node.js 24、入口 src/main.js、Build command npm install、原有 Execute 权限与 scopes。不要新增 API key 或 Scope。
-- 新功能没有引入付费资源依赖；实际 Free 配额/速率仍取决于真实用量。公开故事、成员和互动按现有分页查询读取，20 秒页面缓存、搜索防抖和每屏 12 项渲染；不是服务端全文索引或无限规模方案，数据量增长后需升级分页和服务端聚合。刷新从源重新查询。
+Commit message: `feat: V15.1.12.1 add friends section to About`
 
-## 3. GitHub Pages（人工部署，未执行）
-先备份 V15.1.9.5 仓库文件或保存当前 commit SHA。把新版 index.html、CHANGELOG.md、DEPLOYMENT.md、README.md 替换原仓库根目录文件。Function 压缩包不要上传 Pages。检查文件内容不是旧版、底部版本为 V15.1.10.6 且站内 Changelog 最新六条匹配仓库。等待 Pages 构建完成，必要时刷新缓存。
+Description: Add a bilingual Friends section to About, link to Whistling Snow in a new tab, synchronize changelogs, preserve all existing community features. No backend changes.
+
+验收：进入 About，切换中英双语，确认 Friends / 友情网站标题、Whistling Snow 链接、移动端不溢出、新标签打开以及站内外最新版本。外部站点内容及可用性未验证。静态结构及原有 JavaScript 无改动；前端 VM 回归通过，真实浏览器待验收。
+
+---
+
+# JETTY & CLOVER · V15.1.12 部署与验收
+2026-12-16 · V15.1.11 / V15.1.12 累积版本
+
+## 0. 基线核验与备份
+用户已确认 V15.1.10.6 验收通过。开发使用同版实际交付文件：
+- index.html 326169 bytes，SHA-256 cc1e98a6b712bba8cfa83e915fdb0fe1c2899bf876a2f5f35874bf4d583fc08b
+- profile-initializer-V15.1.10.6.tar.gz 21109 bytes，SHA-256 53ddc02fc686afaae4c074e26db350ef89cb1471c0c678b4a92d5a38c31df57e
+备份线上仓库及原 Function Deployment，原表、Bucket、数据不要删除。新增功能需要先配置两张表和管理员 ID，再部署 Function 与网页。
+
+## 1. Appwrite Console：在原数据库新增两张表
+数据库 ID 6b1f58ff0014435d7f91。**不要新建数据库、Bucket 或 Function。**
+使用准确的 Table ID，不是自动生成的 ID。新表不要尝试修改当前业务表。
+
+### 表一 feedback
+Name：Feedback；Table ID：feedback。
+Settings: Row Security ON；Table Permissions **全部留空**（不向 Any、Users 或其他客户端角色授予读取/创建/修改/删除）。Function 使用既有 rows.read/rows.write 服务端权限；由经过 JWT 验证的身份筛选本人反馈和管理员。所有新反馈行 permissions=[]，必须通过 Function 读取。禁止手动给反馈行添加公开权限。
+
+| 列名 | 类型 | 长度 | Required | Default |
+|---|---|---:|---|---|
+| owner_id | Varchar | 36 | Yes | 无 |
+| category | Varchar | 16 | Yes | 无 |
+| title | Varchar | 100 | Yes | 无 |
+| content | Varchar | 1500 | Yes | 无 |
+| status | Varchar | 16 | Yes | 无 |
+| response | Varchar | 1000 | No | 留空 |
+
+全部非 Array。创建 Key index `feedback_owner`，字段 owner_id ASC；等待 Available。系统 $createdAt 用于排序，无需创建同名列。分类 suggestion/bug/other、状态 received/reviewing/resolved/closed 由服务端限定。不要使用邮箱作为 owner_id。
+
+### 表二 bulletins
+Name：Bulletins；Table ID：bulletins。
+Settings: Row Security ON；Table Permissions 只允许 **Any: Read**；不要授予任何客户端角色 Create / Update / Delete。这个表只保存正式公开公告（含历史公告），不存草稿、私密公告或管理员 ID。新增行也设置 read(any)。
+
+| 列名 | 类型 | 长度 | Required |
+|---|---|---:|---|
+| title | Varchar | 120 | Yes |
+| content | Varchar | 3000 | Yes |
+| pinned | Boolean | — | Yes |
+| archived | Boolean | — | Yes |
+
+全部非 Array。创建 Key index `bulletins_pinned`，字段 pinned ASC；等待 Available。系统 $createdAt 用于排序。归档公告仍公开可读，自动取消置顶；不需要为归档新增表。
+
+若 Appwrite Console 实际版本要求显式组合索引来执行 owner_id/pinned 筛选与创建时间排序，先查看真实错误并按 Console 的索引提示添加支持组合查询的索引（不可自建 $createdAt 列）。本环境未在真实云端验证索引需求。
+
+## 2. Function 管理员配置（必须）
+1. Appwrite Console → Auth → Users，找到你自己的现有账户，复制 User ID（不是 Email、昵称、用户名或 project ID）。
+2. Functions → 现有 profile-initializer（ID 6b20a5c7002d0b898fc0）→ Settings/Variables，添加：
+   - Key: JC_ADMIN_USER_IDS
+   - Value: 你的真实 User ID
+   - 可选多个管理员，英文逗号分隔，例如 YOUR_ID,OTHER_ADMIN_ID（不要用示例值）。
+3. 变量留空或拼错时不会开放管理员功能。管理员权限仅由服务器对已验证账户 ID 判断，不依赖客户端提交的 admin 字段、URL 或昵称。不要把管理员配置写入网页，不需要另建 API Key。变量修改后重新部署才生效。
+4. 保留已验收的 Node.js 24、入口 src/main.js、Build command npm install 和原 Execute 权限（已登录用户）；保留现已有的所有 scopes，确认 rows.read、rows.write 仍开启。切勿开放匿名执行或降低旧表 RLS。
+5. 在原 Function 手动上传 profile-initializer-V15.1.12.tar.gz（无需解压），等待 Active。保留旧部署以回滚。
+
+官方参考：
+- https://appwrite.io/docs/products/databases/tablesdb/permissions
+- https://appwrite.io/docs/products/functions/environment-variables
+- https://appwrite.io/docs/partners/project/api-keys
+- https://appwrite.io/pricing
+本次只复用原数据库、一个 Bucket 和一个 Function，无新增付费资源依赖。真实 Free 项目配额和实际使用量仍须在 Console 核查。
+
+## 3. GitHub Pages
+替换原仓库根目录 index.html、CHANGELOG.md、README.md、DEPLOYMENT.md；Function 包只上传 Appwrite。确认底部版本 V15.1.12，站内更新日志新两条与仓库同步。
 
 Commit message:
 ```
-release: V15.1.10.6 discover and personal spaces
+release: V15.1.12 feedback and community bulletin
 ```
 
 Description:
 ```
-Complete V15.1.10.1–V15.1.10.6 on the accepted V15.1.9.5 baseline.
-Rework Discover into story and member views with query/topic/date filters,
-weekly and lifetime popularity, and privacy-aware community participation.
-Improve member navigation, paginated public timelines and stale-request handling.
-Keep Blue Hour and seasonal themes, all existing community interactions and data.
-Reuse existing database, bucket and Function; no schema or permission changes.
-Synchronize the site and repository changelogs; include updated regression tests.
-Local syntax and mocked frontend/backend checks passed. Live cloud and browser
-visual acceptance remain pending. No production deployment performed.
+Complete V15.1.11 private member feedback and V15.1.12 public community bulletin.
+Add server-verified role checks, feedback status and private replies, withdrawal,
+and administrator-only bulletin publishing, editing, pinning and archiving.
+Reuse the existing database, storage bucket and Function with two new tables.
+Preserve V15.1.10.6 functionality, seasonal themes and legacy data.
+Synchronize site and repository changelogs; include governance regression tests.
+Local syntax and mocked regression passed; live browser and cloud acceptance pending.
 ```
 
-## 4. 用户验收清单
-1. 打开 Discover；切换 Stories / Members；通过首页、分类卡片、成员链接导航，刷新、返回、前进；移动端检查布局与长标题。
-2. 用两账户分别发布不同主题公开故事；标题、正文、中文昵称、@用户名（含大小写）搜索；类别、近7天/30天/不限、最新/最早组合；无结果、清除筛选、加载更多和刷新。草稿、未公开故事不出现在搜索。
-3. 两账户对故事点亮与留言：本周热度=非作者独立故事点赞人 + 2×非作者独立留言人；累计热门同规则但不限时间；同一人多次评论不重复计分；评论点赞不计入故事热度。无正分时隐藏首页精选区并按最新显示。用旧故事的近期互动验证；不可控历史时间可通过已存在的数据核对。
-4. Discover Members 按名称或社区微光排序，带头像、昵称、@用户名、简介摘要；关闭统计后，个人微光与资料建立月份隐藏，首页微光榜也排除该成员；关闭时间线后，主页不显示个人精选或时间线。公开故事依旧公开可访问（此设置不是撤回公开故事）。重新启用并刷新；确认别人看不到私藏和邮箱。
-5. 通过作者、@提及、Members 进入个人主页，自己的主页保留编辑/管理入口；超过 12 篇故事点击继续翻阅。缺失/服务异常时不把私密统计误当公开。
-6. 真实两账户全回归：登录注册、唯一用户名、发帖、照片、点赞、收藏、Collections、图片评论、嵌套回复、排序、@通知、已读、原有个人资料及退出；检查原 Logo、Blue Hour、Christmas、New Year、Spring、倒计时、中英切换。检查 Appwrite Console 的执行错误及权限，不公开 JWT 或 API key。
-7. 刷新、断网重试；检查搜索不显示旧结果、头像及中文文本、没有横向溢出。浏览器 DevTools 检查控制台。
+## 4. 两账户及游客验收
+1. 游客打开首页/页脚，能进入 Bulletin 公开浏览；Feedback 提示登录。手机与电脑检查布局、中英切换。
+2. 普通账户 B 提交建议、Bug、其他；查看本人历史及“已收到”。输入 HTML 标签确认仅文本呈现。空白、超长、快速重复提交不会产生意外记录。反馈不包含用户名以外的私人联系方式；避免输入敏感信息。
+3. 普通用户 B 看不到管理员面板，也不能读取另一用户反馈或修改状态。管理员 A 在 Feedback 下见到管理员区，处理 B 反馈、填写回复；B 看见状态及回复，其他账户不见该记录。A 退出/切换账户后刷新，无上一账户私有列表。B 可撤回本人测试反馈，A 不能通过撤回动作删除 B 记录。不要使用真实私密投诉做测试。
+4. A 在 Bulletin 发布测试公告、编辑、置顶、归档（仍公开，置顶自动取消）与移除。B/游客都能读取正式公告，但不能管理。检查列表加载更多；置顶查询最多预取 20 条并与普通分页去重，超出仍可在历史分页中查看。
+5. 通过 Appwrite Console 检查 feedback 表无客户端权限，行 permissions=[]；bulletins 表 Any Read only，行 read(any)。不要给普通账户直接写权限。清空测试数据只针对本次测试记录；保留旧数据。
+6. 检查登录、注册、退出、原有个人资料、Stories、照片、评论、四叶草、楼中楼、@通知、私藏、Discover、四套主题、站内日志等。完成 V15.1 全量验收再标记封版。
+7. 如果 Function 正常但管理员入口未出现，检查 Auth User ID、Function 变量和部署后是否重新登录；如果页面加载失败，查看 Console Function 执行状态、列及索引是否 Available。不要截图或分享 token/API key。
 
-## 5. 测试记录（实际执行）
-- Node v24：完整前端脚本以及全部 Function JS 语法检查通过。
-- tests/community.cjs：后端 mock 的通知四类事件与隐私权限、用户名、提及、图片归属、清理和嵌套回复等通过。
-- tests/frontend.cjs：完整前端 VM + 实际 Canvas；旧功能回归通过。新用例覆盖本周精选、@用户名、分类与发布时间过滤、累计/周热度、草稿排除、成员查询、HTML 转义、隐藏统计和时间线、部分 API 故障和时间线分页。
-- HTML 静态检查：无重复 ID，Discover 新控件均存在；站内日志六条与仓库同步。Function src 文件与基线逐字节一致。
-- Chromium 尝试启动失败：/usr/bin/chromium 包装器存在，但真实二进制缺失；**未**完成真实浏览器交互、视觉、移动端、无障碍布局及真实 Appwrite SDK/权限/配额测试。所有模拟均不连接生产环境。
-- 无生产部署。只有完成第4节后才能确认本版本云端验收通过。
-- 会员信息为现有公开资料；统计开关限制站内显示，不改变现有公开故事及数据权限。其他设备的更新受短缓存影响，刷新可重新加载。资料建立月份来自公开 profiles 的创建时间，不是认证账号创建日。
+## 5. 本地验证与限制
+- 实际执行：Node 24 完整前端及全部 Function JS 语法检查；旧版社区服务 mock；新增治理 mock（认证、授权、跨账户拒绝、服务端 owner、重复请求、回复、分页、撤回、公告发布/编辑/归档/移除）；完整前端 VM + 真实 Canvas 主题测试；新页面游客/普通用户/管理员、XSS 转义、退出清理及重试 ID 测试。
+- 沿用 V15.1.10.6 基线源文件；除新增 governance.js 和 main.js 的 action 路由外，其余 Function 业务文件与基线一致。
+- 当前未真实连接 Appwrite 项目、未测试真实浏览器 UI、网络异常后的云端实际效果、移动端与真实权限，也没有执行生产部署。
+- 反馈仅文本；不提供匿名反馈、附件、邮件、自动推送或反垃圾速率限制；登录用户提交请求具有重试去重机制，但不是完整反滥用防护。关注用量和滥用；后续可加入限流、举报与反馈保留政策。撤回会删除反馈记录，未实现回收站。
+- 公告正文当前为单份管理员输入文本，不自动翻译；界面中英双语。归档不是私密隐藏，误发敏感内容要立即移除；公告发布前请审阅。新的管理员以系统变量为准。
+- 两表通过控制台手动配置；本次不修改实际云端状态。回滚：恢复原 V15.1.10.6 HTML 和文档，切回原 Function Deployment；保留两个新表的已有数据与限制权限，不删除任何旧表。
 
-## 6. 回滚
-直接恢复 V15.1.9.5 的仓库 HTML 和文档（备份或 revert）。无需调整数据库或数据；若选择部署了新版 Function，可以恢复旧 Deployment，但两个版本业务代码相同。保留所有旧数据和 RLS，不删除任何行。
-
-
-
-## 7. 后续
-用户验收 V15.1.10.6 后完成 V15.1 整体回归，再推进 V15.2.0 意见箱及 V15.2.1 公告牌。
+## 6. 后续
+用户确认 V15.1.12 云端通过后，重新完成 V15.1 最终回归及封版。V15.2 专注主题体验和粉丝/关注系统。

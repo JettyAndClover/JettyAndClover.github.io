@@ -1,5 +1,25 @@
 # JETTY & CLOVER — Changelog / 更新日志
 
+## V15.1.12.1 — 2026-12-16 · Friends of the community / 友情网站
+
+- Add a Friends section to About with a link to Whistling Snow. No backend or database changes.
+  - 在关于我们页面新增友情网站栏目，提供 Whistling Snow 链接。不修改后端及数据库。
+
+## V15.1.12 — 2026-12-16 · Community Bulletin / 社区公告
+
+- Public announcements with administrator publishing, editing, pinning, archiving and removal. Reuse the existing Function and add two tables for governance. Local verification documented; cloud acceptance pending.
+  - 访客可阅读公告，管理员可发布、编辑、置顶、归档及移除。复用原云函数，新增两张社区管理表。本地测试见部署文档，云端验收待完成。
+
+## V15.1.11 — 2026-12-16 · Feedback / 心声信箱
+
+- Private feedback with categories, personal history, withdrawal and administrator status and responses. Server verifies every identity and admin action.
+  - 私密意见箱支持分类、个人历史、撤回及管理员处理状态与回复。服务端逐次验证身份及管理权限。
+
+### Deployment and verification / 部署与验收
+
+- Feedback and bulletins reuse the original database and Function. Feedback is server-only with no client permissions; published announcements are publicly readable. Configure JC_ADMIN_USER_IDS server-side and preserve existing scopes, storage and rows. Node syntax, mock and frontend VM tests passed; live browser and Appwrite remain pending. Next: V15.1 final acceptance; V15.2 themes and following.
+- 意见箱与公告牌复用原数据库和云函数。反馈表禁止客户端直接访问；正式公告公开可读。服务端配置 JC_ADMIN_USER_IDS，原权限、存储及数据保持不变。Node 语法、本地模拟和前端 VM 测试通过，真实浏览器和云端验收待完成。下一步：V15.1 封版验收；V15.2 主题体验与关注系统。
+
 ## V15.1.10.6 — 2026-12-16 · Discover release consolidation / 探索体验整合
 
 - Reuse existing Appwrite resources, improve stale-result handling and synchronize both changelogs. Local tests documented; cloud acceptance pending. Next: V15.1 regression, then V15.2 feedback and bulletin.
