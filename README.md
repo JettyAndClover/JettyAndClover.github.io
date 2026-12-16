@@ -1,13 +1,17 @@
-# JETTY & CLOVER — V15.1.8.3
+# JETTY & CLOVER — V15.1.9.5
+**Community Conversations / 社区回响** · 2026-12-15
 
-Personal Space & Story Timeline.
+> Every element has a purpose. Every interaction has a meaning.
 
-This release adds public member activity statistics (optional), one featured published story, a chronological public story timeline, and member-controlled visibility settings. The saved-story count and bookmark records remain private to the account owner.
+Cumulative release V15.1.9.1–V15.1.9.5, based on the owner-accepted V15.1.8.3. One website file and one existing Appwrite Function, with no paid-plan dependency introduced. See DEPLOYMENT.md before upgrading.
 
-## Release files
-- `index.html` — website
-- `profile-initializer-V15.1.8.3.tar.gz` — existing Appwrite Function source package
-- `CHANGELOG.md` — synchronized repository and in-site update log
-- `DEPLOYMENT.md` — database, Function, website deployment and acceptance steps
+- Public unique @username, independent of display name.
+- Mention suggestions, stable profile links, private mention notifications.
+- One image with a text comment; preview, JPEG compression, authenticated ownership checks.
+- Nested reply threads with expand/collapse and deep links; three sibling/root sorting modes.
+- Preserve all four themes, original festive trees, countdown, stories, Clover, Discover, bookmarks, Collections, activity and privacy controls.
 
-Read `DEPLOYMENT.md` before deploying. The existing `profiles` table needs three optional attributes: `show_stats` (Boolean, default true), `show_timeline` (Boolean, default true), and `featured_post_id` (String, size 36). No new Function, API key, Storage bucket or table is required.
+Deploy in order: database schema → existing Function → GitHub Pages files. Do not upload the Function archive to Pages. Keep V15.1.8.3 for rollback. No live deployment was performed by the developer.
+
+Current status: local checks passed as specified in DEPLOYMENT.md; real browser and Appwrite cloud acceptance pending.
+Next: V15.1.10 Discover; V15.2.0 suggestion box; V15.2.1 community bulletin.

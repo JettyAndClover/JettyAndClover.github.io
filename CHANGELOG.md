@@ -1,5 +1,39 @@
 # JETTY & CLOVER — Changelog / 更新日志
 
+## V15.1.9.5 — 2026-12-15 · Conversations in order / 留言秩序
+
+- Sort root comments and sibling replies by most Clovers, newest or oldest without breaking their thread structure. Preserve existing story interactions and seasonal themes. Local mock verification completed; live acceptance pending. Next: V15.1.10 Discover refinements.
+  - 按四叶草数量、最新或最早排序主留言及同级回复，保持对话串结构。保留既有故事互动和季节主题。本地模拟验收通过，云端验收待完成。下一步：V15.1.10 探索体验优化。
+
+## V15.1.9.4 — 2026-12-15 · Threads of conversation / 楼中楼
+
+- Replies are grouped beneath their original conversation, with bounded visual indentation and expand/collapse controls; deleted parents do not erase replies. Notification links expand the target thread.
+  - 将回复归入原本的对话串，支持逐层缩进和展开收起；删除父留言不抹去后续回复，消息链接可展开并定位原留言。
+
+## V15.1.9.3 — 2026-12-15 · A photo alongside words / 图文回响
+
+- Attach one photo to a text comment with local preview and JPEG compression. Reuse the existing Storage bucket; validate file ownership and clean up attached files on deletion where possible.
+  - 留言可附一张照片，本地预览并压缩为 JPEG；复用原存储桶，校验图片归属，删除留言时尽可能同步清理附件。
+
+## V15.1.9.2 — 2026-12-15 · Across the conversation / 回响与提及
+
+- Type @username for suggestions and mention links. Verified mentions create private, deduplicated inbox receipts; existing links keep their original member target after a rename.
+  - 输入 @用户名可获得候选提示与成员链接；经服务端核验的提及将发送私人通知，并防止重复提醒。用户名更改后，旧留言链接仍指向原成员。
+
+## V15.1.9.1 — 2026-12-15 · A name of your own / 专属用户名
+
+- A case-insensitive unique @username, distinct from your display name. Claim or change it from Profile; new registrations check availability. Existing members can opt in without renaming their profiles.
+  - 新增不区分大小写的唯一 @用户名，与中文昵称分离。注册时检查是否可用，个人主页可认领或修改；旧用户无需改动原昵称。
+
+### Deployment & verification / 部署与验收
+
+- One new `handles` table with unique index; two optional comment columns; no new database, Storage bucket or Function. Retain previously accepted database rows and permissions except where the deployment guide requires server-only writes.
+  - 一张新增 `handles` 表、一个唯一索引、两个留言可选字段；不新建数据库、存储桶或云函数。保留旧记录。按部署说明检查服务端写入权限。
+- One image per text comment; image replacement after posting is not supported in this release. Upload uncertainty may leave orphan files for administrative review. No historical mention backfill.
+  - 每条文字留言最多一张图片，发布后暂不支持替换图片；结果未确认时可能留下需管理者核对的孤立文件。不补发历史提及通知。
+- Verification: local Node syntax checks, mock service tests and VM frontend smoke tests. Live Appwrite and real-browser acceptance pending.
+  - 已运行 Node 语法检查、模拟服务测试及前端 VM 冒烟测试，真实浏览器与 Appwrite 云端仍待验收。
+
 ## V15.1.8.3 — 2026-12-15 · Personal Space & Story Timeline / 个人空间与创作时间线
 
 ### Added / 新增
