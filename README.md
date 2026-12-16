@@ -1,5 +1,5 @@
-# JETTY & CLOVER — V15.1.12.1
-**Feedback & Community Bulletin / 心声信箱与社区公告** · 2026-12-16
+# JETTY & CLOVER — V15.1.12.2
+**Bulletin form stability fix / 公告发布表单稳定性修复** · 2026-12-16
 
 > Every element has a purpose. Every interaction has a meaning.
 > 每一个元素都有存在的意义，每一次交互都有实际的价值。
@@ -17,3 +17,6 @@
 
 ## V15.1.12.1
 About 新增 Friends / 友情网站：[Whistling Snow](https://whistling-snow.github.io)。该链接在新标签页打开。仅前端与文档更新，沿用 V15.1.12 Function；原配置与验收要求不变。
+
+## V15.1.12.2
+修复 Community Bulletin 发布表单触发的 JavaScript TypeError。公告发布、反馈提交和管理员处理表单改为显式分支，字段读取前进行存在性检查。仅更新 `index.html` 与文档；沿用现有 V15.1.12 Function、数据库表和权限配置。部署及验收步骤见 `DEPLOYMENT.md`。本版本尚待真实线上 Appwrite 验收。

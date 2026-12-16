@@ -1,3 +1,42 @@
+# V15.1.12.2 · 公告发布表单修复
+
+本补丁针对线上控制台报错：
+`Uncaught TypeError: Cannot read properties of undefined (reading 'value')`
+原提交监听器在未识别为反馈提交或公告发布的情况下，会将匹配到的表单继续按管理员反馈处理表单读取 `status`、`response`。修复后改为三个明确分支，并通过 `form.elements.namedItem()` 获取字段；字段缺失时显示提示或安全退出，不再直接读取未定义对象。
+
+## 部署步骤
+
+1. 先备份 GitHub 仓库当前 `index.html`。
+2. 用本版本 `index.html` 替换仓库根目录的 `index.html`。
+3. 同步替换 `CHANGELOG.md`、`DEPLOYMENT.md`、`README.md`。
+4. 提交并推送，等待 GitHub Pages 构建完成。
+5. 打开 `https://jettyandclover.github.io/#bulletin`，按 `Ctrl + Shift + R` 强制刷新。
+
+**无需重新部署 Function、修改 Appwrite 表结构、权限、Bucket 或环境变量。** 本次仅修改前端表单事件分发与字段防护。
+
+Commit message: `fix: V15.1.12.2 prevent bulletin form TypeError`
+
+Description: `Route feedback, bulletin, and staff-review submissions explicitly; validate named form controls before access. Fixes the undefined status/response field TypeError on the Community Bulletin page. Frontend-only; no Function or database changes.`
+
+## 验收步骤
+
+- [ ] 登录管理员账号，进入 Community Bulletin。
+- [ ] 输入标题与公告正文，点击 Publish / save。
+- [ ] 确认出现保存成功提示，公告显示在列表中。
+- [ ] 刷新页面，确认公告仍存在。
+- [ ] 检查 Console，不再出现 `index.html:2692` 的 TypeError。
+- [ ] 进入 Feedback，确认普通提交和管理员回复流程仍可用。
+- [ ] 使用普通账号确认只能阅读公告，不能看到管理员发布表单。
+
+## 测试记录与边界
+
+- 已对修改后的内联 JavaScript 执行 `node --check`，语法检查通过。
+- 已检查提交监听器分支：公告表单、反馈表单和管理员反馈处理表单均有独立路由；字段读取前有存在性检查。
+- 尚未连接真实 Appwrite 环境执行线上发布；GitHub Pages 缓存刷新、管理员权限、Function 返回结果及真实数据库写入仍需部署后验收。
+- `favicon.ico 404` 与本次表单异常无关，可另行补充站点图标，不影响公告写入。
+
+---
+
 # V15.1.12.1 · 友情网站小更新
 
 若已完成 V15.1.12 部署，仅需替换仓库 index.html、CHANGELOG.md、DEPLOYMENT.md、README.md；无需新增表、修改权限或再次部署 Function。Function 继续使用原 profile-initializer-V15.1.12.tar.gz。若尚未部署 V15.1.12，继续按下方原完整指南操作。

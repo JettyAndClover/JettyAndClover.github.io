@@ -2,8 +2,8 @@
 
 ## V15.1.12.2 — 2026-12-16 · Bulletin form stability fix / 公告表单稳定性修复
 
-- Guard feedback-review form submissions with explicit named-field checks to prevent an undefined control from throwing a JavaScript TypeError. Frontend-only patch; Function and database schema unchanged.
-  - 为反馈处理表单增加明确的字段存在性校验，避免因控件未定义触发 JavaScript TypeError。仅修复前端，Function 与数据库结构不变。
+- Route bulletin publishing, feedback submission, and feedback-review forms through separate explicit branches; validate named controls before reading values. Prevents a bulletin submission from falling through to feedback-review fields (`status` / `response`) and throwing `Cannot read properties of undefined (reading 'value')`. Frontend-only patch; Function and database schema unchanged.
+  - 将公告发布、意见提交和管理员处理表单分别路由，并在读取字段前校验控件。避免公告提交误入意见处理分支，读取不存在的 `status` / `response` 字段而触发 `Cannot read properties of undefined (reading 'value')`。仅修复前端，Function 与数据库结构不变。
 
 ## V15.1.12.1 — 2026-12-16 · Friends of the community / 友情网站
 
