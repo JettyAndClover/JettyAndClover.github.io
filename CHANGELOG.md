@@ -1,5 +1,40 @@
 # JETTY & CLOVER — Changelog / 更新日志
 
+## V15.1.10.6 — 2026-12-16 · Discover release consolidation / 探索体验整合
+
+- Reuse existing Appwrite resources, improve stale-result handling and synchronize both changelogs. Local tests documented; cloud acceptance pending. Next: V15.1 regression, then V15.2 feedback and bulletin.
+  - 复用原 Appwrite 资源，改进过期请求处理并同步站内外日志。本地测试见部署文档，云端验收待完成。下一步：V15.1 回归验收，再进入 V15.2 意见箱与公告牌。
+
+## V15.1.10.5 — 2026-12-16 · Personal spaces / 同行者的小天地
+
+- Improve public member navigation and paginated timelines; respect statistics and timeline visibility and show profile creation month only when stats are enabled.
+  - 优化成员主页入口与时间线分页；尊重统计及时间线展示设置，仅在允许统计时展示资料建立月份。
+
+## V15.1.10.4 — 2026-12-16 · Community Pulse / 社区微光
+
+- Browse public members by name or weekly activity; hide individual activity when statistics are disabled.
+  - 按昵称或本周微光探索公开成员；关闭统计展示时不展示个人活跃值。
+
+## V15.1.10.3 — 2026-12-16 · Stories in bloom / 故事绽放
+
+- Offer weekly and all-time popularity by distinct reactions and commenters; fall back to newest when data is unavailable.
+  - 提供本周与累计热度，按独立点赞者、留言者计算；数据不可用时按最新发布呈现。
+
+## V15.1.10.2 — 2026-12-16 · Find your next story / 寻觅故事
+
+- Search titles, text, display names and @usernames; combine topic, publication window and sorting.
+  - 支持标题、正文、昵称与 @用户名搜索，可组合主题、发布时间与排序。
+
+## V15.1.10.1 — 2026-12-16 · Discover, reimagined / 探索新章
+
+- Separate story and member discovery views with weekly highlights and responsive controls.
+  - 故事与同行者分栏探索，新增本周绽放栏目与响应式操作区。
+
+## V15.1.10 — Implementation and verification / 实施与验证
+
+- Baseline V15.1.9.5 accepted by owner; preserve all prior history below. Backend implementation unchanged, archive metadata and regression harness updated. No new tables, schemas, buckets, functions or permissions. Mocked Node tests passed; Chromium runtime missing, no live deployment.
+- 以用户确认验收的 V15.1.9.5 为基线；保留全部历史。后端业务代码未修改，重新打包并更新测试。无新增表、字段、Bucket、Function 或权限。本地 Node 模拟通过，Chromium 缺少可执行文件，未真实部署。
+
 ## V15.1.9.5 — 2026-12-15 · Conversations in order / 留言秩序
 
 - Sort root comments and sibling replies by most Clovers, newest or oldest without breaking their thread structure. Preserve existing story interactions and seasonal themes. Local mock verification completed; live acceptance pending. Next: V15.1.10 Discover refinements.
